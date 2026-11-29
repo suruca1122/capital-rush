@@ -298,7 +298,7 @@ setInterval(() => {
 }, 10 * 60e3);
 
 server.listen(PORT, () => {
-  console.log(`\n👑 LA CARRERA DEL REY en marcha`);
+  console.log(`\n👑 SKILLS REY DON GARCÍA en marcha`);
   console.log(`   Profesor:  http://localhost:${PORT}/profe`);
   for (const list of Object.values(os.networkInterfaces())) for (const n of list || []) if (n.family === 'IPv4' && !n.internal) console.log(`   Alumnos:   http://${n.address}:${PORT}`);
   console.log('');

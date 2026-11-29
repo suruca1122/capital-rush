@@ -1,4 +1,4 @@
-# 👑 LA CARRERA DEL REY: matemática financiera, contabilidad e IVA
+# 👑 SKILLS REY DON GARCÍA: matemática financiera, contabilidad e IVA
 
 [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/suruca1122/capital-rush)
 
