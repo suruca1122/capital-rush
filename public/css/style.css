@@ -124,3 +124,7 @@ input, select { font-family: inherit; }
 .crown-hero { font-size: clamp(48px, 7vw, 110px); text-align: center; line-height: 1; animation: bob 2s ease-in-out infinite; filter: drop-shadow(0 0 24px #ffd400aa); }
 .sub { display: block; margin-top: 0.4em; font-size: 0.85em; color: var(--muted); font-weight: 600; }
 .big-num { font-family: var(--title); font-size: 1.5em; color: var(--yellow); letter-spacing: 0.06em; }
+
+/* Nivel de la pregunta */
+.lv-basic { color: #39ff88; border-color: #39ff88 !important; background: #39ff8818; }
+.lv-adv { color: #ff3b5c; border-color: #ff3b5c !important; background: #ff3b5c18; }

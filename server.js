@@ -5,7 +5,7 @@ const path = require('path');
 const crypto = require('crypto');
 const QRCode = require('qrcode');
 const { Server } = require('socket.io');
-const { generateQuestion, TOPICS } = require('./questions');
+const { generateQuestion, TOPICS, shuffle } = require('./questions');
 
 const PORT = process.env.PORT || 3000;
 const TRACK = 1000;           // longitud de la pista (metros)
@@ -60,10 +60,37 @@ function clearTimers(room) {
   clearTimeout(room.timer); clearTimeout(room.earlyTimer);
 }
 
+// Rotación de bloques: se pregunta una vez de cada bloque seleccionado, en orden aleatorio,
+// antes de volver a repetir ninguno (y nunca el mismo bloque dos veces seguidas).
+function nextTopic(room) {
+  if (!room.topicBag.length) {
+    const bag = shuffle(room.settings.topics);
+    if (bag.length > 1 && bag[0] === room.lastTopic) {
+      const j = 1 + Math.floor(Math.random() * (bag.length - 1));
+      [bag[0], bag[j]] = [bag[j], bag[0]];
+    }
+    room.topicBag = bag;
+  }
+  room.lastTopic = room.topicBag.shift();
+  return room.lastTopic;
+}
+
+// Nivel de la pregunta. En "mezcladas" depende de lo avanzada que va la carrera (posición del líder):
+//   primer tercio -> fáciles · segundo tercio -> cada vez más avanzadas · último tercio -> avanzadas
+function levelFor(room) {
+  const d = room.settings.difficulty;
+  if (d === 'basic' || d === 'advanced') return d;
+  const leader = Math.max(0, ...[...room.players.values()].map((p) => p.pos));
+  const progress = Math.min(1, leader / TRACK);
+  if (progress < 1 / 3) return 'basic';
+  if (progress >= 2 / 3) return 'advanced';
+  return Math.random() < (progress - 1 / 3) * 3 ? 'advanced' : 'basic';
+}
+
 function nextQuestion(room) {
   clearTimers(room);
   room.round++;
-  const q = generateQuestion(room.settings.topics, room.settings.difficulty, room.recent, room.used, room.settings.discountTypes);
+  const q = generateQuestion({ topic: nextTopic(room), level: levelFor(room), avoid: room.recent, used: room.used, discountTypes: room.settings.discountTypes });
   room.recent = [...room.recent.slice(-4), q.sig];
   room.question = q;
   room.answers = new Map();
@@ -71,7 +98,7 @@ function nextQuestion(room) {
   room.qStart = Date.now();
   const duration = room.settings.time * 1000;
   const payload = {
-    round: room.round, topic: q.topic, topicName: q.topicName, topicIcon: q.topicIcon, topicColor: q.topicColor, group: q.group,
+    round: room.round, topic: q.topic, topicName: q.topicName, topicIcon: q.topicIcon, topicColor: q.topicColor, group: q.group, level: q.level,
     text: q.text, options: q.options, duration, remaining: duration,
   };
   io.to(room.code).emit('question', payload);
@@ -164,7 +191,7 @@ io.on('connection', (socket) => {
           return [k, ['both', 'commercial', 'rational'].includes(v) ? v : 'both'];
         })),
       },
-      players: new Map(), state: 'lobby', round: 0, recent: [], used: new Set(), answers: new Map(), created: Date.now(), lastActivity: Date.now(),
+      players: new Map(), state: 'lobby', round: 0, recent: [], used: new Set(), topicBag: [], lastTopic: null, answers: new Map(), created: Date.now(), lastActivity: Date.now(),
     };
     rooms.set(code, room);
     socket.join(code); socket.join(room.hostRoom);
@@ -192,7 +219,7 @@ io.on('connection', (socket) => {
     const room = hostRoom(); if (!room) return;
     if (room.players.size < MIN_PLAYERS) return cb && cb({ ok: false, error: `Se necesitan al menos ${MIN_PLAYERS} jugadores` });
     for (const p of room.players.values()) { p.pos = 0; p.correct = 0; p.streak = 0; p.totalTime = 0; }
-    room.round = 0; room.used = new Set();
+    room.round = 0; room.used = new Set(); room.topicBag = []; room.lastTopic = null; room.recent = [];
     emitLobby(room);
     nextQuestion(room);
     cb && cb({ ok: true });
@@ -245,7 +272,7 @@ io.on('connection', (socket) => {
       const q = room.question;
       const duration = room.settings.time * 1000;
       socket.emit('question', {
-        round: room.round, topic: q.topic, topicName: q.topicName, topicIcon: q.topicIcon, topicColor: q.topicColor, group: q.group,
+        round: room.round, topic: q.topic, topicName: q.topicName, topicIcon: q.topicIcon, topicColor: q.topicColor, group: q.group, level: q.level,
         text: q.text, options: q.options, duration, remaining: Math.max(0, duration - (Date.now() - room.qStart)),
         alreadyAnswered: room.answers.has(p.id),
       });

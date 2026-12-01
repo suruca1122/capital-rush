@@ -82,3 +82,4 @@ h2 { font-family: var(--title); margin: 0; font-size: 1.5rem; }
 .final-medal { font-size: 110px; animation: pop 0.6s cubic-bezier(.3,1.6,.5,1); }
 .p-opts.long .p-opt { font-size: 1rem; line-height: 1.25; }
 .crown-hero { font-size: 56px; margin-bottom: -8px; }
+.p-level { flex: none; font-size: 0.75rem; font-weight: 800; padding: 3px 8px; border-radius: 99px; border: 1.5px solid; }

@@ -225,18 +225,28 @@ const GROUP_NAMES = {
   6: 'Grupo 6 · Compras y gastos', 7: 'Grupo 7 · Ventas e ingresos',
 };
 
-// Distractores: cuentas "vecinas" (mismo subgrupo primero, luego mismo grupo)
-function nearbyAccounts(acc, n = 3) {
+// ---------- Niveles ----------
+// Fácil: cuentas muy habituales y distractores de otros subgrupos (más fáciles de descartar).
+// Avanzado: el resto de cuentas y distractores del mismo subgrupo (muy parecidos).
+const EASY_ACCOUNTS = new Set(['100', '102', '112', '113', '129', '170', '171', '173', '206', '210', '211', '213', '215', '216', '217', '218',
+  '280', '281', '300', '310', '350', '400', '401', '410', '430', '431', '440', '465', '470', '472', '473', '475', '476', '477',
+  '520', '523', '570', '572', '600', '601', '621', '622', '623', '624', '625', '626', '627', '628', '629', '640', '642', '662', '681',
+  '700', '701', '705', '752', '769']);
+const accountsFor = (level) => ACCOUNTS.filter((a) => (level === 'advanced') !== EASY_ACCOUNTS.has(a.num));
+
+function nearbyAccounts(acc, level, n = 3) {
   const sameSub = shuffle(ACCOUNTS.filter((a) => a !== acc && a.num.slice(0, 2) === acc.num.slice(0, 2)));
   const sameGroup = shuffle(ACCOUNTS.filter((a) => a !== acc && a.num[0] === acc.num[0] && a.num.slice(0, 2) !== acc.num.slice(0, 2)));
-  return [...sameSub, ...sameGroup].slice(0, n);
+  const order = level === 'advanced' ? [...sameSub, ...sameGroup] : [...sameGroup, ...sameSub];
+  return order.slice(0, n);
 }
+
 
 const accountGens = [
   // Nombre -> número
-  (used) => {
-    const acc = pickUnused(ACCOUNTS, used, (a) => 'acc:' + a.num);
-    const options = shuffle([acc, ...nearbyAccounts(acc)]).map((a) => a.num);
+  (used, level = 'basic') => {
+    const acc = pickUnused(accountsFor(level), used, (a) => 'acc:' + a.num);
+    const options = shuffle([acc, ...nearbyAccounts(acc, level)]).map((a) => a.num);
     return {
       text: `¿Qué <b>número</b> tiene en el PGC de Pymes la cuenta <b>«${acc.name}»</b>?`,
       options, correctIndex: options.indexOf(acc.num),
@@ -245,9 +255,9 @@ const accountGens = [
     };
   },
   // Número -> nombre
-  (used) => {
-    const acc = pickUnused(ACCOUNTS, used, (a) => 'acc:' + a.num);
-    const options = shuffle([acc, ...nearbyAccounts(acc)]).map((a) => a.name);
+  (used, level = 'basic') => {
+    const acc = pickUnused(accountsFor(level), used, (a) => 'acc:' + a.num);
+    const options = shuffle([acc, ...nearbyAccounts(acc, level)]).map((a) => a.name);
     return {
       text: `¿Cómo se llama en el PGC de Pymes la cuenta <b class="big-num">${acc.num}</b>?`,
       options, correctIndex: options.indexOf(acc.name),
@@ -277,9 +287,15 @@ function fourOf(order, correct) {
 }
 
 const balanceAccounts = ACCOUNTS.filter((a) => a.mass);
+// Avanzado: cuentas "trampa" (compensadoras, anticipos, impuestos diferidos, signo negativo…)
+// y las que solo se distinguen por el plazo (largo/corto plazo, fianzas, depósitos, provisiones).
+const TRICKY_MASS = new Set(['141', '142', '143', '145', '171', '173', '174', '175', '177', '180', '185', '251', '252', '253', '254', '258', '260', '265',
+  '499', '521', '523', '524', '525', '529', '541', '542', '543', '544', '548', '560', '561', '565', '566', '567', '568']);
+const isTricky = (a) => !!a.note || TRICKY_MASS.has(a.num);
 const massGens = [
-  (used) => {
-    const acc = pickUnused(balanceAccounts, used, (a) => 'mass:' + a.num);
+  (used, level = 'basic') => {
+    const list = balanceAccounts.filter((a) => (level === 'advanced') === isTricky(a));
+    const acc = pickUnused(list, used, (a) => 'mass:' + a.num);
     const keys = fourOf(MASS_ORDER, acc.mass);
     return {
       text: `¿En qué <b>masa patrimonial</b> del balance se incluye la cuenta <b>${acc.num} «${acc.name}»</b>?`,
@@ -301,6 +317,13 @@ const IVA_CATS = {
   ND: { label: 'IVA no deducible', why: 'El IVA soportado no se puede deducir (arts. 95-97 LIVA): bienes no afectos, atenciones a clientes, joyas, alimentos, tabaco, espectáculos o facturas sin requisitos.' },
 };
 const IVA_ORDER = ['S', 'NS', 'EL', 'EP', 'ND'];
+
+// Operaciones de nivel avanzado: casos menos evidentes o que requieren conocer un artículo concreto
+const ADVANCED_IVA = ['Un promotor', 'Una empresa española importa', 'Una empresa española compra mercancías', 'El dueño de un supermercado',
+  'Un empresario vende todo su negocio', 'Una empresa reparte gratuitamente', 'Un ayuntamiento', 'Una empresa regala a sus clientes bolígrafos',
+  'Una empresa recibe una indemnización', 'Una empresa vende un piso usado', 'Una empresa vende un terreno rústico', 'Un club deportivo',
+  'Una administración de lotería', 'Una tienda vende un bolso a un turista', 'Una empresa transporta hasta el puerto', 'Una empresa suministra combustible',
+  'Un médico compra material', 'Una empresa paga el IVA de un gasto', 'Una empresa compra entradas para un concierto'];
 
 const IVA_OPS = [
   // Sujetas y no exentas
@@ -353,11 +376,11 @@ const IVA_OPS = [
   ['ND', 'Una empresa compra cartones de tabaco y paga el IVA.', 'El IVA del tabaco no es deducible (art. 96.1.3º LIVA).'],
   ['ND', 'Un médico compra material para su consulta y paga el IVA correspondiente.', 'El médico solo realiza operaciones exentas limitadas, así que no puede deducir el IVA que soporta.'],
   ['ND', 'Una empresa paga el IVA de un gasto, pero solo tiene un tique sin sus datos fiscales.', 'Sin factura completa con los datos del destinatario no se puede deducir el IVA (art. 97 LIVA).'],
-].map(([cat, text, note], i) => ({ id: 'iva:' + i, cat, text, note: note || '' }));
+].map(([cat, text, note], i) => ({ id: 'iva:' + i, cat, text, note: note || '', advanced: ADVANCED_IVA.some((p) => text.startsWith(p)) }));
 
 const ivaGens = [
-  (used) => {
-    const op = pickUnused(IVA_OPS, used, (o) => o.id);
+  (used, level = 'basic') => {
+    const op = pickUnused(IVA_OPS.filter((o) => (level === 'advanced') === o.advanced), used, (o) => o.id);
     const keys = fourOf(IVA_ORDER, op.cat);
     const q = `${op.text}<br><span class="sub">¿Cómo se califica a efectos de IVA?</span>`;
     return {
@@ -369,4 +392,7 @@ const ivaGens = [
   },
 ];
 
-module.exports = { accountGens, massGens, ivaGens, ACCOUNTS, IVA_OPS };
+// Estos generadores reciben el nivel ('basic' | 'advanced') como segundo parámetro
+[...accountGens, ...massGens, ...ivaGens].forEach((g) => (g.leveled = true));
+
+module.exports = { accountGens, massGens, ivaGens, ACCOUNTS, IVA_OPS, EASY_ACCOUNTS, isTricky };

@@ -475,38 +475,36 @@ const TOPICS = {
 
 // Probamos cada generador una vez para saber cuáles son "avanzados"
 for (const t of Object.values(TOPICS)) {
-  t.gens = t.gens.map((g) => { const s = g(new Set()); return { g, advanced: !!s.advanced, dtype: s.dtype || null }; });
+  t.gens = t.gens.map((g) => { const s = g(new Set()); return { g, advanced: g.leveled ? null : !!s.advanced, dtype: s.dtype || null }; });
   t.group = t.group || 'fin';
 }
 
-// discountTypes: { sdiscount: 'both'|'commercial'|'rational', cdiscount: ... }
-function generateQuestion(topics, difficulty = 'mix', avoid = [], used = new Set(), discountTypes = {}) {
-  const keys = topics && topics.length ? topics : Object.keys(TOPICS);
-  for (let tries = 0; tries < 30; tries++) {
-    const key = pick(keys);
-    const topic = TOPICS[key];
-    let pool = topic.gens;
-    // descuento: solo comercial ('c'), solo racional ('r') o ambos
-    const dt = discountTypes[key] || 'both';
-    if (dt === 'commercial') pool = pool.filter((x) => !x.dtype || x.dtype === 'c');
-    else if (dt === 'rational') pool = pool.filter((x) => !x.dtype || x.dtype === 'r');
-    const adv = pool.filter((x) => x.advanced), basic = pool.filter((x) => !x.advanced);
-    if (difficulty === 'basic' && basic.length) pool = basic;
-    else if (difficulty === 'advanced' && adv.length) pool = adv.concat(basic.slice(0, 1));
-    const idx = Math.floor(Math.random() * pool.length);
-    const sig = key + ':' + topic.gens.indexOf(pool[idx]);
-    // en los temas numéricos evitamos repetir el mismo tipo de pregunta seguido
-    if (topic.group === 'fin' && avoid.includes(sig) && tries < 25) continue;
-    const q = pool[idx].g(used);
-    let options = q.options, correctIndex = q.correctIndex;
-    if (!options) ({ options, correctIndex } = buildOptions(q.answer, q.unit, q.candidates));
-    return {
-      sig,
-      topic: key, topicName: topic.name, topicIcon: topic.icon, topicColor: topic.color, group: topic.group,
-      text: q.text, options, correctIndex,
-      formula: q.formula, steps: q.steps,
-    };
-  }
+// Genera una pregunta de un tema concreto y de un nivel concreto.
+//   topic: clave del tema · level: 'basic' (fácil) | 'advanced' (avanzado)
+//   discountTypes: { sdiscount: 'both'|'commercial'|'rational', cdiscount: ... }
+function generateQuestion({ topic: key, level = 'basic', avoid = [], used = new Set(), discountTypes = {} }) {
+  const topic = TOPICS[key];
+  let pool = topic.gens;
+  // descuento: solo comercial ('c'), solo racional ('r') o ambos
+  const dt = discountTypes[key] || 'both';
+  if (dt === 'commercial') pool = pool.filter((x) => !x.dtype || x.dtype === 'c');
+  else if (dt === 'rational') pool = pool.filter((x) => !x.dtype || x.dtype === 'r');
+  // advanced === null: el generador admite los dos niveles (bancos de contabilidad e IVA)
+  const byLevel = pool.filter((x) => x.advanced === null || x.advanced === (level === 'advanced'));
+  if (byLevel.length) pool = byLevel;
+  let chosen = pick(pool);
+  // en los temas numéricos evitamos repetir el mismo tipo de pregunta seguido
+  for (let tries = 0; tries < 20 && pool.length > 1 && avoid.includes(key + ':' + topic.gens.indexOf(chosen)); tries++) chosen = pick(pool);
+  const sig = key + ':' + topic.gens.indexOf(chosen);
+  const q = chosen.g(used, level);
+  let options = q.options, correctIndex = q.correctIndex;
+  if (!options) ({ options, correctIndex } = buildOptions(q.answer, q.unit, q.candidates));
+  return {
+    sig, level,
+    topic: key, topicName: topic.name, topicIcon: topic.icon, topicColor: topic.color, group: topic.group,
+    text: q.text, options, correctIndex,
+    formula: q.formula, steps: q.steps,
+  };
 }
 
-module.exports = { generateQuestion, TOPICS };
+module.exports = { generateQuestion, TOPICS, shuffle };

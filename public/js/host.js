@@ -206,6 +206,7 @@ socket.on('question', (q) => {
   const tc = $('topicChip');
   tc.style.setProperty('--tc', q.topicColor);
   tc.textContent = `${q.topicIcon} ${q.topicName}`;
+  setLevel($('levelChip'), q.level);
   $('qText').innerHTML = '<div>' + q.text + '</div>';
   const longOpts = q.options.some((o) => o.length > 34);
   $('qOpts').classList.toggle('long', longOpts);

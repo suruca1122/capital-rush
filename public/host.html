@@ -69,16 +69,16 @@
           </select>
         </div>
         <div class="field">
-          <label>🧠 Dificultad</label>
+          <label>🧠 Nivel de las preguntas</label>
           <select id="difficulty">
-            <option value="basic">Básica</option>
-            <option value="mix" selected>Mezcla</option>
-            <option value="advanced">Avanzada (tipos, tiempo, TAE…)</option>
+            <option value="basic">🟢 Fácil</option>
+            <option value="mix" selected>🟡 Mezcladas (de fácil a avanzada)</option>
+            <option value="advanced">🔴 Avanzada</option>
           </select>
         </div>
       </div>
       <button id="createBtn" class="btn pink big">🚀 Crear partida</button>
-      <p class="muted small">En matemática financiera los alumnos necesitarán calculadora (año comercial de 360 días). La dificultad solo afecta a los temas de matemática financiera.</p>
+      <p class="muted small">El nivel se aplica a todos los bloques. En «Mezcladas» la carrera empieza con preguntas fáciles y sube a avanzadas a medida que el líder se acerca al trono. Se pregunta de cada bloque elegido, por turnos, sin repetir bloque hasta haber pasado por todos. En matemática financiera hace falta calculadora (año comercial de 360 días).</p>
     </div>
   </div>
 </section>
@@ -121,7 +121,7 @@
   <div class="q-panel">
     <div class="q-main card">
       <div class="q-top">
-        <span class="topic-chip" id="topicChip"></span>
+        <div class="q-chips"><span class="topic-chip" id="topicChip"></span><span class="level-chip" id="levelChip"></span></div>
         <div class="timer" id="timer">
           <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" class="t-bg"/><circle cx="50" cy="50" r="44" class="t-fg" id="timerRing"/></svg>
           <span id="timerTxt">60</span>

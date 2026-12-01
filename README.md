@@ -32,7 +32,7 @@ En la configuración puedes elegir cualquier combinación de temas. Los botones 
 #### Matemática financiera
 Todas se generan con **datos aleatorios**, así que nunca se repiten. Los distractores son **errores típicos**: confundir simple con compuesto, comercial con racional, no pasar meses o días a años, usar 365 días…
 
-| Tema | Básica | Avanzada (se añade) |
+| Tema | Fácil | Avanzada |
 |---|---|---|
 | Interés simple | Cn, intereses, C0 | tipo de interés, tiempo |
 | Interés compuesto | Cn, intereses, C0 | tipo, tiempo (logaritmos), capitalización fraccionada, TAE, tipos equivalentes |
@@ -41,7 +41,7 @@ Todas se generan con **datos aleatorios**, así que nunca se repiten. Los distra
 
 Al marcar *Descuento simple* y/o *Descuento compuesto* aparece, **para cada uno por separado**, un selector para preguntar por **descuento comercial y racional**, **solo comercial** o **solo racional**. Por ejemplo, puedes pedir el descuento simple solo comercial y el compuesto solo racional. Todas las opciones tienen preguntas básicas y avanzadas.
 
-Convenio: año comercial de 360 días. La opción *Dificultad* solo afecta a estos temas.
+Convenio: año comercial de 360 días.
 
 #### Contabilidad e IVA
 | Tema | Preguntas |
@@ -50,7 +50,18 @@ Convenio: año comercial de 360 días. La opción *Dificultad* solo afecta a est
 | ⚖️ Masas patrimoniales | Decidir si una cuenta es activo no corriente, activo corriente, patrimonio neto, pasivo no corriente o pasivo corriente. Incluye casos con trampa: amortizaciones y deterioros, anticipos a proveedores y de clientes, activos y pasivos por impuesto diferido, dividendo a cuenta… |
 | 🧾 Operaciones de IVA | 45 operaciones para calificar como sujeta (y no exenta), no sujeta, exenta limitada, exenta plena o IVA no deducible, con el artículo de la Ley 37/1992 en la solución. |
 
+Niveles en contabilidad e IVA:
+- **Cuentas:** en fácil salen las cuentas más habituales y las opciones incorrectas son de otros subgrupos. En avanzada sale el resto de cuentas y las opciones incorrectas son del mismo subgrupo, muy parecidas.
+- **Masas patrimoniales:** en fácil salen las cuentas evidentes. En avanzada salen las cuentas trampa (compensadoras, anticipos, impuestos diferidos, partidas con signo negativo) y las que solo se distinguen por el plazo.
+- **IVA:** en fácil salen los casos de manual. En avanzada, los que requieren conocer un artículo concreto: autoconsumo, unidad económica, muestras, operaciones asimiladas a exportaciones, tique sin datos…
+
 Dentro de una misma partida no se repite ninguna cuenta ni ninguna operación.
+
+### Nivel de las preguntas y orden de los bloques
+- **🟢 Fácil**, **🟡 Mezcladas** o **🔴 Avanzada**: el nivel elegido se aplica a **todos** los bloques.
+- En **Mezcladas**, la carrera empieza con preguntas fáciles y sube de nivel según avanza. Mientras el líder no ha hecho un tercio del recorrido, todas son fáciles. En el tercio central son cada vez más avanzadas. En el último tercio, todas son avanzadas.
+- Cada pregunta muestra su nivel en el proyector y en el móvil.
+- **Rotación de bloques:** se hace una pregunta de cada bloque seleccionado, en orden aleatorio, sin repetir bloque hasta haber preguntado de todos. Después empieza otra vuelta, y nunca sale el mismo bloque dos veces seguidas.
 
 ### Controles del profesor
 - **⏩ Cerrar tiempo**: termina la pregunta antes de tiempo.

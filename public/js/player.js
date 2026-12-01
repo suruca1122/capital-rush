@@ -75,6 +75,7 @@ socket.on('question', (q) => {
   if (answered) { showSent(null, null); return; }
   $('pRound').textContent = 'P' + q.round;
   const t = $('pTopic'); t.style.setProperty('--tc', q.topicColor); t.textContent = `${q.topicIcon} ${q.topicName}`;
+  setLevel($('pLevel'), q.level);
   $('pText').innerHTML = q.text;
   $('pOpts').classList.toggle('long', q.options.some((o) => o.length > 34));
   $('pOpts').innerHTML = q.options.map((o, i) => `<button class="p-opt opt-${LETTERS[i]}" data-i="${i}"><span class="letter">${LETTERS[i]}</span><span>${o}</span></button>`).join('');

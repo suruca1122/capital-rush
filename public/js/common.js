@@ -23,6 +23,12 @@ function avatarHTML(avatar, acc, extra = '') {
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const fmtSec = (ms) => (ms / 1000).toFixed(1).replace('.', ',') + ' s';
 const LETTERS = ['A', 'B', 'C', 'D'];
+const LEVELS = { basic: { label: 'Fácil', icon: '🟢', cls: 'lv-basic' }, advanced: { label: 'Avanzada', icon: '🔴', cls: 'lv-adv' } };
+function setLevel(el, level) {
+  const l = LEVELS[level] || LEVELS.basic;
+  el.className = el.className.replace(/\blv-\S+/g, '').trim() + ' ' + l.cls;
+  el.textContent = `${l.icon} ${l.label}`;
+}
 
 // ---------- Sonidos sintetizados (sin archivos) ----------
 const Sfx = (() => {
