@@ -75,7 +75,7 @@ $('createBtn').onclick = () => {
   });
 };
 
-// Reconexión del profesor (si recarga la página)
+// Reconexión de la pantalla del profesorado (si se recarga la página)
 function tryRejoin() {
   const saved = JSON.parse(sessionStorage.getItem('cr-host') || 'null');
   if (!saved) return;
@@ -124,7 +124,7 @@ socket.on('lobby', (l) => {
 function renderLobby() {
   $('playerCount').textContent = players.length;
   $('startBtn').disabled = players.length < 2;
-  $('startHint').textContent = players.length < 2 ? 'Se necesitan al menos 2 jugadores' : '¡Todo listo! Pulsa para arrancar';
+  $('startHint').textContent = players.length < 2 ? 'Se necesitan al menos 2 participantes' : '¡Todo listo! Pulsa para arrancar';
   const box = $('lobbyPlayers');
   const existing = new Map([...box.children].map((el) => [el.dataset.id, el]));
   players.forEach((p) => {
@@ -363,7 +363,7 @@ function showPodium(list) {
     const p = top[i];
     return `<div class="pod p${i + 1}">
       ${avatarHTML(p.avatar, p.acc)}<div class="nm">${i === 0 ? '👑 ' : ''}${esc(p.name)}</div>
-      <div class="meta">${Math.min(p.pos, track)} m · ${p.correct} aciertos</div>
+      <div class="meta">${Math.min(p.pos, track)} m · ${p.correct} ${p.correct === 1 ? 'acierto' : 'aciertos'}</div>
       <div class="block">${i + 1}</div></div>`;
   }).join('');
   $('restList').innerHTML = list.slice(3).map((p, i) => `<div class="ri"><span class="muted">${i + 4}º</span>${avatarHTML(p.avatar, p.acc)}${esc(p.name)} <span class="muted">${Math.min(p.pos, track)} m</span></div>`).join('');

@@ -3,30 +3,30 @@
 [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/suruca1122/capital-rush)
 
 > **Publicarlo gratis:** pulsa el botón de arriba, entra en Render con tu cuenta de GitHub y pulsa **Deploy Blueprint**. En unos minutos tendrás una dirección tipo `https://capital-rush-xxxx.onrender.com`.
-> - Profesor: `…onrender.com/profe`
-> - Alumnos: `…onrender.com` (o escanean el QR)
+> - Profesorado: `…onrender.com/profe`
+> - Alumnado: `…onrender.com` (o escanea el QR)
 
 Juego multijugador en tiempo real para repasar **matemática financiera** (interés simple y compuesto, descuento simple y compuesto) y **contabilidad e IVA** (cuentas del PGC de Pymes, masas patrimoniales y calificación de operaciones de IVA).
-Juegan de 2 a 14 alumnos a la vez desde el móvil o el ordenador. El profesor proyecta la carrera en la pantalla grande.
+Juegan de 2 a 14 personas a la vez desde el móvil o el ordenador. El profesorado proyecta la carrera en la pantalla grande.
 
 ## Cómo se juega
-1. El profesor abre **`/profe`**, elige temas, tiempo por pregunta, longitud de la carrera y dificultad, y pulsa **Crear partida**.
-2. En pantalla aparecen un **código de 4 letras** y un **QR**. Los alumnos entran desde el móvil, escriben su nombre y eligen un **avatar gracioso** con un complemento (gafas, corona, chistera…).
-3. Cuando están todos, el profesor pulsa **¡Empezar carrera!**: cuenta atrás 3, 2, 1, ¡YA!
+1. Desde **`/profe`**, se eligen los temas, el tiempo por pregunta, la duración de la carrera y el nivel, y se pulsa **Crear partida**.
+2. En pantalla aparecen un **código de 4 letras** y un **QR**. El alumnado entra desde el móvil, escribe su nombre y eligen un **avatar gracioso** con un complemento (gafas, corona, chistera…).
+3. Cuando ha entrado todo el alumnado, se pulsa **¡Empezar carrera!**: cuenta atrás 3, 2, 1, ¡YA!
 4. Cada pregunta aparece a la vez en el proyector y en los móviles, con 4 opciones y **tiempo límite**.
 5. Al acabar el tiempo (o cuando han respondido todos):
    - se muestra la respuesta correcta con la **fórmula y la resolución paso a paso**;
-   - los que aciertan **avanzan en la pista**. **Cuanto más rápido responden, más avanzan**, y el más rápido recibe un **bonus ⚡**;
-   - los que fallan se quedan en el sitio.
-6. **Gana quien llega antes al trono 👑.** Si varios la cruzan en la misma pregunta, gana el que ha llegado más lejos. Al final hay podio, confeti y opción de revancha.
+   - quienes aciertan **avanzan en la pista**: **cuanto antes aciertan, más avanzan** (según el orden de acierto, ver abajo);
+   - quienes fallan o no responden se quedan en el sitio.
+6. **Gana quien llega antes al trono 👑.** Si llegan varias personas en la misma pregunta, gana quien ha llegado más lejos. Al final hay podio, confeti y opción de revancha.
 
 **Duración de la carrera**, que es el **mínimo de aciertos para poder ganar**: Super Sprint (5), **Sprint (10, por defecto)**, Media distancia (15), Larga distancia (20), Maratón (25) y Super Maratón (30). No hay límite de preguntas.
 
-**Puntuación por orden de acierto.** En cada pregunta, el primero en pulsar la respuesta correcta avanza el valor completo de la pregunta. El segundo avanza el 90 %, el tercero el 80 %, y así sucesivamente, con un mínimo del 50 %. El orden cuenta solo entre los que aciertan. Fallar o no responder deja al alumno en el sitio. No hay bonus ni premio por rachas.
+**Puntuación por orden de acierto.** En cada pregunta, quien pulsa antes la respuesta correcta avanza el valor completo de la pregunta. El 2.º puesto avanza el 90 %, el 3.º el 80 %, y así sucesivamente, con un mínimo del 50 %. El orden cuenta solo entre quienes aciertan. Fallar o no responder no hace avanzar. No hay bonus ni premio por rachas.
 
-Llegar al trono exige, como mínimo, los aciertos elegidos, y solo se consigue con ese mínimo siendo el primero en acertar todas las veces. Por ejemplo, en un Sprint quien sea el primero en acertar 10 preguntas gana. Quien acierta más tarde necesita más aciertos.
+Llegar al trono exige, como mínimo, los aciertos elegidos, y solo se consigue con ese mínimo acertando siempre antes que nadie. Por ejemplo, en un Sprint gana quien acierte 10 preguntas antes que nadie. Quien acierta más tarde necesita más aciertos.
 
-**Fin de la carrera.** Gana el primero en llegar al trono, y el resto queda en la posición en que esté. Si llegan varios en la misma pregunta, gana el que más ha avanzado y, si siguen empatados, el que respondió antes esa última pregunta. El botón *Terminar* cierra la carrera con las posiciones de ese momento y muestra el podio.
+**Fin de la carrera.** Gana quien llegue antes al trono, y el resto queda en la posición en que esté. Si llegan varias personas en la misma pregunta, gana quien más ha avanzado y, si sigue el empate, quien respondió antes esa última pregunta. El botón *Terminar* cierra la carrera con las posiciones de ese momento y muestra el podio.
 
 **En pantalla:**
 - Cada carril muestra los metros recorridos y los aciertos ("7/10 ✔").
@@ -82,11 +82,11 @@ Dentro de una misma partida no se repite ninguna cuenta, operación ni pregunta 
 
 ### Nivel de las preguntas y orden de los bloques
 - **🟢 Fácil**, **🟡 Progresivas** o **🔴 Avanzada**: el nivel elegido se aplica a **todos** los bloques.
-- En **Progresivas**, el nivel sube según los aciertos del alumno que más lleva, respecto al mínimo. Hasta un tercio del mínimo, todas son fáciles. En el tercio central son cada vez más avanzadas. A partir de dos tercios, todas son avanzadas. Por ejemplo, en un Sprint: hasta el 3.er acierto, fáciles; del 4.º al 6.º, mezcladas; desde el 7.º, avanzadas.
+- En **Progresivas**, el nivel sube según los aciertos de quien va en cabeza, respecto al mínimo. Hasta un tercio del mínimo, todas son fáciles. En el tercio central son cada vez más avanzadas. A partir de dos tercios, todas son avanzadas. Por ejemplo, en un Sprint: hasta el 3.er acierto, fáciles; del 4.º al 6.º, mezcladas; desde el 7.º, avanzadas.
 - Cada pregunta muestra su nivel en el proyector y en el móvil.
 - **Rotación de bloques:** se hace una pregunta de cada bloque seleccionado, en orden aleatorio, sin repetir bloque hasta haber preguntado de todos. Después empieza otra vuelta, y nunca sale el mismo bloque dos veces seguidas.
 
-### Controles del profesor
+### Controles del profesorado
 - **⏩ Cerrar tiempo**: termina la pregunta antes de tiempo.
 - **Siguiente ▶** (o tecla Espacio / Intro): pasa a la siguiente pregunta, así puedes explicar la resolución con calma.
 - **🏁 Terminar**: acaba la carrera y gana quien vaya primero.
@@ -111,8 +111,8 @@ npm start
 ```
 
 - Abre en tu ordenador `http://localhost:3000/profe` y proyéctalo.
-- La pantalla muestra automáticamente la dirección para los alumnos (algo como `192.168.1.25:3000`) y el QR.
-- Los alumnos deben estar **en la misma red wifi** que tu ordenador. Algunas redes de centros aíslan los dispositivos entre sí; si no conectan, usa la opción B.
+- La pantalla muestra automáticamente la dirección para el alumnado (algo como `192.168.1.25:3000`) y el QR.
+- El alumnado debe estar **en la misma red wifi** que tu ordenador. Algunas redes de centros aíslan los dispositivos entre sí; si no conectan, usa la opción B.
 
 ## Opción B: publicarlo en Internet gratis (Render.com)
 Así funciona desde cualquier red, incluidos los datos móviles.
@@ -121,8 +121,8 @@ Así funciona desde cualquier red, incluidos los datos móviles.
    - Build: `npm install`
    - Start: `npm start`
 3. Te dará una URL tipo `https://capital-rush.onrender.com`.
-   - El profesor entra en `https://capital-rush.onrender.com/profe`.
-   - Los alumnos entran en `https://capital-rush.onrender.com` o escanean el QR.
+   - El profesorado entra en `https://capital-rush.onrender.com/profe`.
+   - El alumnado entra en `https://capital-rush.onrender.com` o escanea el QR.
 
 > En el plan gratuito, el servidor "se duerme" tras 15 minutos sin uso. Ábrelo un minuto antes de clase para despertarlo.
 
@@ -138,7 +138,7 @@ rrhh.js          bloque Recursos Humanos (contratos y nóminas)
 marketing.js     bloque Comunicación y Marketing
 bank-utils.js    utilidades comunes para bancos de preguntas y preguntas de clasificar
 public/
-  host.html      pantalla del profesor (proyector)
-  index.html     app del alumno (móvil)
+  host.html      pantalla del profesorado (proyector)
+  index.html     app del alumnado (móvil)
   css/, js/      estilos, lógica, avatares, sonidos y confeti
 ```

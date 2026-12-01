@@ -157,7 +157,7 @@ socket.on('result', (r) => {
     if (navigator.vibrate) navigator.vibrate(300);
   }
   $('resFast').classList.toggle('hidden', !r.correct);
-  if (r.correct) $('resFast').textContent = r.place === 1 ? '⚡ ¡Primero en acertar!' : `Fuiste el ${r.place}.º en acertar`;
+  if (r.correct) $('resFast').textContent = r.place === 1 ? '⚡ ¡Has acertado antes que nadie!' : `Has acertado en ${r.place}.º lugar`;
   $('resCorrect').innerHTML = `${LETTERS[r.correctIndex]}) ${r.correctText}`;
   $('resSteps').innerHTML = `${r.formula}<br>${r.steps}`;
   $('mtMe').innerHTML = avatarHTML(me.avatar, me.acc);
@@ -179,7 +179,7 @@ socket.on('gameover', (g) => showFinal(g.position, g.total));
 function showFinal(position, total) {
   const medals = { 1: '🥇', 2: '🥈', 3: '🥉' };
   $('finalMedal').textContent = medals[position] || '🏁';
-  $('finalTitle').textContent = position === 1 ? '👑 ¡ERES EL REY! 👑' : position <= 3 ? '¡Al podio de la corte!' : '¡Carrera terminada!';
+  $('finalTitle').textContent = position === 1 ? '👑 ¡LA CORONA ES TUYA! 👑' : position <= 3 ? '¡Al podio de la corte!' : '¡Carrera terminada!';
   $('finalAvatar').innerHTML = avatarHTML(me.avatar, me.acc);
   $('finalTxt').innerHTML = `Has quedado <b>${position}º</b> de ${total}`;
   show('final');

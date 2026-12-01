@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Skills Rey Don García · Pantalla del profesor</title>
+<title>Skills Rey Don García · Pantalla del profesorado</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/style.css">
@@ -23,10 +23,10 @@
         <summary>👋 ¿Es tu primera vez? Así funciona una partida</summary>
         <ol>
           <li><b>Configura</b> los temas y las opciones de abajo y pulsa <b>Crear partida</b>.</li>
-          <li>En la pantalla aparecerán un <b>código</b> y un <b>QR</b>. Los alumnos entran desde el móvil o el ordenador, escriben su nombre y eligen un avatar (de 2 a 14 jugadores).</li>
+          <li>En la pantalla aparecerán un <b>código</b> y un <b>QR</b>. El alumnado entra desde el móvil o el ordenador, escribe su nombre y elige un avatar (de 2 a 14 participantes).</li>
           <li>Pulsa <b>¡Empezar carrera!</b> Cada pregunta sale a la vez en el proyector y en los móviles, con cuatro opciones y un tiempo límite.</li>
           <li>Al acabar el tiempo (o cuando todos han respondido) se muestra la <b>solución</b> y los que han acertado <b>avanzan en la pista</b>. Pulsa <b>Siguiente</b> (o la barra espaciadora) cuando quieras pasar a la siguiente pregunta.</li>
-          <li>Gana el primero en llegar al <b>trono 👑</b>. Con el botón <b>Terminar</b> puedes cerrar la carrera en cualquier momento: sale el podio con las posiciones de ese momento.</li>
+          <li>Gana quien llegue antes al <b>trono 👑</b>. Con el botón <b>Terminar</b> puedes cerrar la carrera en cualquier momento: sale el podio con las posiciones de ese momento.</li>
         </ol>
       </details>
       <div class="field">
@@ -93,7 +93,7 @@
             <option value="25">Maratón (25 aciertos)</option>
             <option value="30">Super Maratón (30 aciertos)</option>
           </select>
-          <p class="help"><b>Aciertos mínimos</b> para llegar al trono. Avanza más quien acierta antes: el 1.º en acertar se lleva el 100 % de la pregunta, el 2.º el 90 %, el 3.º el 80 %… y nadie menos del 50 %. Fallar no avanza. Solo quien sea siempre el primero en acertar llega con el mínimo exacto; los demás necesitan más aciertos.</p>
+          <p class="help"><b>Aciertos mínimos</b> para llegar al trono. Avanza más quien acierta antes: el 1.er puesto en acertar se lleva el 100 % de la pregunta, el 2.º el 90 %, el 3.º el 80 %… y nadie menos del 50 %. Fallar no avanza. Solo quien acierte siempre antes que nadie llega con el mínimo exacto; el resto necesita más aciertos.</p>
         </div>
         <div class="field">
           <label>🧠 Nivel de las preguntas</label>
@@ -102,7 +102,7 @@
             <option value="mix">🟡 Progresivas</option>
             <option value="advanced">🔴 Avanzada</option>
           </select>
-          <p class="help">Se aplica a todos los bloques. <b>Fácil:</b> solo preguntas básicas. <b>Progresivas:</b> empieza con preguntas fáciles y sube a avanzadas a medida que el alumno que va primero suma aciertos. <b>Avanzada:</b> solo preguntas avanzadas.</p>
+          <p class="help">Se aplica a todos los bloques. <b>Fácil:</b> solo preguntas básicas. <b>Progresivas:</b> empieza con preguntas fáciles y sube a avanzadas a medida que quien va en cabeza suma aciertos. <b>Avanzada:</b> solo preguntas avanzadas.</p>
         </div>
       </div>
       <button id="createBtn" class="btn pink big">🚀 Crear partida</button>
@@ -125,9 +125,9 @@
     </div>
     <div class="lobby-side">
       <div class="crown-sm">👑</div><h1 class="logo">SKILLS<br>REY DON GARCÍA</h1>
-      <div class="count-big"><span id="playerCount">0</span><small>/ 14 jugadores</small></div>
+      <div class="count-big"><span id="playerCount">0</span><small>/ 14 participantes</small></div>
       <button id="startBtn" class="btn pink big" disabled>🏁 ¡Empezar carrera!</button>
-      <div id="startHint" class="muted">Se necesitan al menos 2 jugadores</div>
+      <div id="startHint" class="muted">Se necesitan al menos 2 participantes</div>
     </div>
   </div>
   <div id="lobbyPlayers" class="lobby-players"></div>
@@ -174,11 +174,11 @@
 
 <!-- ============ PODIO ============ -->
 <section id="podium" class="screen">
-  <h1 class="winner-title"><span class="wt-crown">👑</span><span class="logo">¡LARGA VIDA AL REY!</span><span class="wt-crown">👑</span></h1>
+  <h1 class="winner-title"><span class="wt-crown">👑</span><span class="logo">¡LARGA VIDA AL REY O A LA REINA!</span><span class="wt-crown">👑</span></h1>
   <div class="podium-wrap" id="podiumWrap"></div>
   <div class="rest card" id="restList"></div>
   <div class="podium-btns">
-    <button class="btn pink" id="againBtn">🔁 Revancha (mismos jugadores)</button>
+    <button class="btn pink" id="againBtn">🔁 Revancha (mismo grupo)</button>
     <button class="btn ghost" id="newBtn">✨ Nueva partida</button>
   </div>
 </section>
