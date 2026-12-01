@@ -55,7 +55,12 @@ Niveles en contabilidad e IVA:
 - **Masas patrimoniales:** en fácil salen las cuentas evidentes. En avanzada salen las cuentas trampa (compensadoras, anticipos, impuestos diferidos, partidas con signo negativo) y las que solo se distinguen por el plazo.
 - **IVA:** en fácil salen los casos de manual. En avanzada, los que requieren conocer un artículo concreto: autoconsumo, unidad económica, muestras, operaciones asimiladas a exportaciones, tique sin datos…
 
-Dentro de una misma partida no se repite ninguna cuenta ni ninguna operación.
+#### Ofimática
+| Tema | Preguntas |
+|---|---|
+| 📊 Funciones de Excel | Preguntas básicas (celdas, rangos, operadores, errores) y sobre las funciones SI, Y, O, SUMAR.SI, SUMAR.SI.CONJUNTO, CONTAR, CONTARA, MAX, MIN, PROMEDIO y BUSCARV. También referencias absolutas y mixtas, formato condicional y tablas dinámicas. Hay preguntas de teoría y de cálculo: se muestra una mini hoja con datos aleatorios y hay que decir qué devuelve la fórmula o cómo queda al copiarla. Se usa la sintaxis de Excel en español (separador «;»). |
+
+Dentro de una misma partida no se repite ninguna cuenta, operación ni pregunta de teoría.
 
 ### Nivel de las preguntas y orden de los bloques
 - **🟢 Fácil**, **🟡 Mezcladas** o **🔴 Avanzada**: el nivel elegido se aplica a **todos** los bloques.
@@ -110,6 +115,7 @@ También funciona en cualquier servicio que ejecute Node.js con WebSockets, como
 server.js        servidor en tiempo real (Express + Socket.IO)
 questions.js     generador de preguntas de matemática financiera
 content.js       bancos de preguntas: cuentas del PGC Pymes, masas patrimoniales e IVA
+excel.js         bloque Funciones de Excel (teoría y cálculo con mini hoja)
 public/
   host.html      pantalla del profesor (proyector)
   index.html     app del alumno (móvil)

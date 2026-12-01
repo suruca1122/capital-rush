@@ -68,7 +68,7 @@
 .timer.warn .t-fg { stroke: var(--red); filter: drop-shadow(0 0 8px var(--red)); }
 .timer.warn { animation: pulse 0.5s ease-in-out infinite; }
 #timerTxt { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--title); font-weight: 900; font-size: 1.7rem; }
-.q-text { font-size: clamp(18px, 1.75vw, 38px); line-height: 1.35; font-weight: 600; flex: 1; display: flex; align-items: center; }
+.q-text { font-size: clamp(18px, 1.75vw, 38px); line-height: 1.35; font-weight: 600; flex: 1; display: flex; align-items: center; min-height: 0; overflow: hidden; }
 .q-text b { color: var(--yellow); }
 .q-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .q-opt {
@@ -188,3 +188,11 @@
 .seg input:checked + label { background: var(--yellow); color: #1a0b3d; }
 .q-chips { display: flex; gap: 10px; align-items: center; }
 .level-chip { padding: 8px 16px; border-radius: 999px; font-weight: 800; font-size: 1rem; border: 2px solid; }
+/* Excel: hoja a la izquierda y pregunta a la derecha */
+.q-text > div:has(.xl-sheet) { display: flex; align-items: center; gap: 1.2em; }
+.q-text .xl-sheet { font-size: 0.5em; flex: none; }
+.q-panel.tall { height: 52vh; }
+.q-panel.tall .q-main { gap: 10px; padding-top: 14px; padding-bottom: 14px; }
+.q-text .xl-ask { margin-top: 0; }
+.q-opt code.xl { background: none; color: #fff; padding: 0; white-space: normal; }
+.ex-formula code.xl, .res-correct code.xl { background: none; color: inherit; padding: 0; }

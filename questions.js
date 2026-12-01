@@ -1,4 +1,5 @@
 const { accountGens, massGens, ivaGens } = require('./content');
+const { excelGens } = require('./excel');
 
 // Generador de preguntas de matemática financiera con datos aleatorios.
 // Convenciones: año comercial de 360 días, 1 año = 12 meses.
@@ -471,6 +472,7 @@ const TOPICS = {
   pgc: { name: 'Cuentas del PGC Pymes', icon: '📒', color: '#ff9f1c', gens: accountGens, group: 'cont' },
   masses: { name: 'Masas patrimoniales', icon: '⚖️', color: '#b388ff', gens: massGens, group: 'cont' },
   iva: { name: 'Operaciones de IVA', icon: '🧾', color: '#ff5d73', gens: ivaGens, group: 'cont' },
+  excel: { name: 'Funciones de Excel', icon: '📊', color: '#21d07a', gens: excelGens, group: 'ofi' },
 };
 
 // Probamos cada generador una vez para saber cuáles son "avanzados"

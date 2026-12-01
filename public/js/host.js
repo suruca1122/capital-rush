@@ -32,8 +32,9 @@ fetch('/api/info').then((r) => r.json()).then((d) => {
     <input type="checkbox" id="tp-${k}" value="${k}" data-g="${t.group}" checked>
     <label for="tp-${k}" style="--tc:${t.color}"><span class="ic">${t.icon}</span>${t.name}</label>`;
   const entries = Object.entries(d.topics);
-  $('topicPickFin').innerHTML = entries.filter(([, t]) => t.group !== 'cont').map(tile).join('');
+  $('topicPickFin').innerHTML = entries.filter(([, t]) => t.group === 'fin').map(tile).join('');
   $('topicPickCont').innerHTML = entries.filter(([, t]) => t.group === 'cont').map(tile).join('');
+  $('topicPickOfi').innerHTML = entries.filter(([, t]) => t.group === 'ofi').map(tile).join('');
   document.querySelectorAll('.topic-pick input').forEach((i) => i.addEventListener('change', updateDtypeRow));
   updateDtypeRow();
 });
@@ -208,9 +209,12 @@ socket.on('question', (q) => {
   tc.textContent = `${q.topicIcon} ${q.topicName}`;
   setLevel($('levelChip'), q.level);
   $('qText').innerHTML = '<div>' + q.text + '</div>';
-  const longOpts = q.options.some((o) => o.length > 34);
+  document.querySelector('.q-panel').classList.toggle('tall', q.text.includes('xl-sheet'));
+  requestAnimationFrame(() => { sizeLanes(); fitQuestion(); });
+  const plain = (o) => o.replace(/<[^>]+>/g, '');
+  const longOpts = q.options.some((o) => plain(o).length > 34);
   $('qOpts').classList.toggle('long', longOpts);
-  $('exTitle').textContent = q.group === 'cont' ? '💡 Solución' : '📐 Resolución';
+  $('exTitle').textContent = q.group === 'fin' ? '📐 Resolución' : '💡 Solución';
   $('qOpts').innerHTML = q.options.map((o, i) => `
     <div class="q-opt opt-${LETTERS[i]}"><span class="bar"></span><span class="letter">${LETTERS[i]}</span><span>${o}</span><span class="cnt"></span></div>`).join('');
   document.querySelector('.q-main').classList.remove('revealed');
@@ -220,6 +224,19 @@ socket.on('question', (q) => {
   startTimer(q.duration, q.remaining);
   Sfx.whoosh();
 });
+
+// Ajusta el tamaño de letra del enunciado para que la pregunta y las opciones quepan en el panel
+function fitQuestion() {
+  const main = document.querySelector('.q-main'), txt = $('qText');
+  txt.style.fontSize = '';
+  const overflow = () => {
+    const bottom = Math.max(...[...document.querySelectorAll('.q-opt')].map((e) => e.getBoundingClientRect().bottom));
+    return bottom > main.getBoundingClientRect().bottom - 4 || txt.scrollHeight > txt.clientHeight + 2;
+  };
+  let size = parseFloat(getComputedStyle(txt).fontSize);
+  for (let i = 0; i < 25 && overflow() && size > 11; i++) { size *= 0.92; txt.style.fontSize = size + 'px'; }
+}
+window.addEventListener('resize', () => { if ($('game').classList.contains('active')) fitQuestion(); });
 
 function startTimer(duration, remaining) {
   cancelAnimationFrame(timerRAF);
@@ -274,6 +291,7 @@ socket.on('reveal', (r) => {
     ? `⚡ Más rápido: ${avatarHTML(fast.avatar, fast.acc)} <b>${esc(fast.name)}</b> (${fmtSec(r.results[fastId].time)})`
     : '😱 ¡Nadie ha acertado!';
   $('explain').classList.remove('hidden');
+  requestAnimationFrame(fitQuestion);
   Sfx.reveal();
 
   // Animar la carrera

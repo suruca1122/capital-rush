@@ -83,3 +83,7 @@ h2 { font-family: var(--title); margin: 0; font-size: 1.5rem; }
 .p-opts.long .p-opt { font-size: 1rem; line-height: 1.25; }
 .crown-hero { font-size: 56px; margin-bottom: -8px; }
 .p-level { flex: none; font-size: 0.75rem; font-weight: 800; padding: 3px 8px; border-radius: 99px; border: 1.5px solid; }
+.p-text .xl-sheet { font-size: 0.85rem; margin: 0 auto 4px; }
+.p-text code.xl { white-space: normal; word-break: break-word; }
+.p-opt code.xl { white-space: normal; word-break: break-all; background: #0000; padding: 0; color: #fff; }
+.res-correct code.xl { background: none; color: inherit; padding: 0; white-space: normal; }
