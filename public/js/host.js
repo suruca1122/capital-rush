@@ -34,6 +34,7 @@ fetch('/api/info').then((r) => r.json()).then((d) => {
   const entries = Object.entries(d.topics);
   $('topicPickFin').innerHTML = entries.filter(([, t]) => t.group === 'fin').map(tile).join('');
   $('topicPickCont').innerHTML = entries.filter(([, t]) => t.group === 'cont').map(tile).join('');
+  $('topicPickEmp').innerHTML = entries.filter(([, t]) => t.group === 'emp').map(tile).join('');
   $('topicPickOfi').innerHTML = entries.filter(([, t]) => t.group === 'ofi').map(tile).join('');
   document.querySelectorAll('.topic-pick input').forEach((i) => i.addEventListener('change', updateDtypeRow));
   updateDtypeRow();

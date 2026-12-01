@@ -55,6 +55,12 @@ Niveles en contabilidad e IVA:
 - **Masas patrimoniales:** en fácil salen las cuentas evidentes. En avanzada salen las cuentas trampa (compensadoras, anticipos, impuestos diferidos, partidas con signo negativo) y las que solo se distinguen por el plazo.
 - **IVA:** en fácil salen los casos de manual. En avanzada, los que requieren conocer un artículo concreto: autoconsumo, unidad económica, muestras, operaciones asimiladas a exportaciones, tique sin datos…
 
+#### Recursos humanos, comunicación y marketing
+| Tema | Preguntas |
+|---|---|
+| 👥 Recursos Humanos | **Teoría** sobre contratos (modalidades tras la reforma laboral de 2021, período de prueba, indemnizaciones, descansos, vacaciones, encadenamiento) y nóminas (estructura, devengos, deducciones, bases y tipos de cotización). **Casos prácticos:** elegir el contrato adecuado y clasificar conceptos de la nómina (percepción salarial, no salarial, deducción o cotización de la empresa). **Cálculos de nómina** con datos aleatorios: líquido, prorrata de pagas extra, IRPF, bases de cotización, cuota por contingencias comunes y desempleo. |
+| 📣 Comunicación y Marketing | **Teoría** sobre los elementos y flujos de la comunicación, la escucha activa, la kinésica, la proxémica y la paralingüística, las distancias de Hall, los documentos de la comunicación empresarial (circular, acta, convocatoria, certificado, saluda, oficio, instancia, burofax, carta comercial…) y conceptos de marketing (4 P, segmentación, ciclo de vida, matriz BCG, precios, posicionamiento, canales, CAME). **Casos prácticos:** clasificar en el DAFO, en el marketing mix y como comunicación verbal o no verbal. |
+
 #### Ofimática
 | Tema | Preguntas |
 |---|---|
@@ -116,6 +122,9 @@ server.js        servidor en tiempo real (Express + Socket.IO)
 questions.js     generador de preguntas de matemática financiera
 content.js       bancos de preguntas: cuentas del PGC Pymes, masas patrimoniales e IVA
 excel.js         bloque Funciones de Excel (teoría y cálculo con mini hoja)
+rrhh.js          bloque Recursos Humanos (contratos y nóminas)
+marketing.js     bloque Comunicación y Marketing
+bank-utils.js    utilidades comunes para bancos de preguntas y preguntas de clasificar
 public/
   host.html      pantalla del profesor (proyector)
   index.html     app del alumno (móvil)
