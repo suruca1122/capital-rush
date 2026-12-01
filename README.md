@@ -86,6 +86,12 @@ Dentro de una misma partida no se repite ninguna cuenta, operación ni pregunta 
 - Cada pregunta muestra su nivel en el proyector y en el móvil.
 - **Rotación de bloques:** se hace una pregunta de cada bloque seleccionado, en orden aleatorio, sin repetir bloque hasta haber preguntado de todos. Después empieza otra vuelta, y nunca sale el mismo bloque dos veces seguidas.
 
+### Aspecto: versión oscura o clara
+En la configuración se elige el **aspecto de las pantallas**: **🌙 Oscuro** (por defecto) o **☀️ Claro**. Se aplica al proyector y también a los móviles del alumnado que entra en la partida. La versión clara se ve mejor en aulas con mucha luz o con proyectores poco potentes. La web recuerda la última elección.
+
+### Uso desde el móvil del profesorado
+Todas las pantallas del profesorado (configuración, sala de espera con el código QR, partida y podio) se adaptan al móvil. Así se puede crear y dirigir la partida desde un teléfono, por ejemplo mientras el proyector muestra otra cosa o si no hay ordenador a mano.
+
 ### Controles del profesorado
 - **⏩ Cerrar tiempo**: termina la pregunta antes de tiempo.
 - **Siguiente ▶** (o tecla Espacio / Intro): pasa a la siguiente pregunta, así puedes explicar la resolución con calma.

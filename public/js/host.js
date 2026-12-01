@@ -54,6 +54,20 @@ function updateDtypeRow() {
   $('dtypeHelp').classList.toggle('hidden', !any);
 }
 
+// ---------- Aspecto (oscuro / claro) ----------
+function applyTheme(theme) {
+  document.body.classList.toggle('light', theme === 'light');
+  const el = document.getElementById(theme === 'light' ? 'th-light' : 'th-dark');
+  if (el) el.checked = true;
+}
+const savedTheme = (() => { try { return localStorage.getItem('cr-theme'); } catch (e) { return null; } })();
+applyTheme(savedTheme === 'light' ? 'light' : 'dark');
+document.querySelectorAll('input[name="theme"]').forEach((i) => i.addEventListener('change', () => {
+  applyTheme(i.value);
+  try { localStorage.setItem('cr-theme', i.value); } catch (e) {}
+}));
+const currentTheme = () => ((document.querySelector('input[name="theme"]:checked') || {}).value === 'light' ? 'light' : 'dark');
+
 document.querySelectorAll('.quick [data-q]').forEach((b) => (b.onclick = () => {
   const g = b.dataset.q;
   document.querySelectorAll('.topic-pick input').forEach((i) => (i.checked = g === 'all' || i.dataset.g === g));
@@ -66,7 +80,7 @@ $('createBtn').onclick = () => {
   const topics = [...document.querySelectorAll('.topic-pick input:checked')].map((i) => i.value);
   if (!topics.length) return alert('Elige al menos un tema');
   const discountTypes = Object.fromEntries(DISCOUNT_TOPICS.map((k) => [k, (document.querySelector(`input[name="dt-${k}"]:checked`) || {}).value || 'both']));
-  socket.emit('host:create', { topics, time: $('time').value, rounds: $('rounds').value, difficulty: $('difficulty').value, discountTypes }, (res) => {
+  socket.emit('host:create', { topics, time: $('time').value, rounds: $('rounds').value, difficulty: $('difficulty').value, discountTypes, theme: currentTheme() }, (res) => {
     if (!res.ok) return;
     room = { code: res.code, token: res.token };
     sessionStorage.setItem('cr-host', JSON.stringify(room));
@@ -111,6 +125,7 @@ function applyLobby(l) {
   players = l.players;
   track = l.track;
   if (l.settings && l.settings.rounds) goal = l.settings.rounds;
+  if (l.settings && l.settings.theme) applyTheme(l.settings.theme);
   roomState = l.state;
   if (l.state === 'lobby' && players.some((p) => !before.has(p.id)) && before.size >= 0 && document.getElementById('lobby').classList.contains('active')) Sfx.pop();
 }
@@ -170,6 +185,7 @@ function countdown() {
 function buildLanes() {
   const lanes = $('lanes');
   lanes.style.setProperty('--n', players.length);
+  $('track').style.setProperty('--n', players.length);
   lanes.innerHTML = players.map((p) => `
     <div class="lane" data-id="${p.id}">
       <div class="lane-label"><span class="rk"></span><span class="nm">${esc(p.name)}</span><span class="m"></span><span class="ac"></span></div>
@@ -211,6 +227,7 @@ socket.on('question', (q) => {
   document.querySelectorAll('.runner .done').forEach((e) => e.remove());
   if (q.goal) goal = q.goal;
   $('roundChip').textContent = `Pregunta ${q.round}`;
+  if (window.innerWidth <= 820) window.scrollTo(0, 0);   // en el móvil, cada pregunta empieza arriba
   $('answeredChip').textContent = `0 / ${players.filter((p) => p.connected).length} han respondido`;
   const tc = $('topicChip');
   tc.style.setProperty('--tc', q.topicColor);

@@ -228,3 +228,88 @@
 .howto li { margin: 3px 0; }
 .howto b { color: #fff; }
 .row3 { align-items: start; }
+
+/* =====================================================================
+   PANTALLAS DEL PROFESORADO EN EL MÓVIL (y pantallas estrechas)
+   ===================================================================== */
+@media (max-width: 820px) {
+  .host { font-size: 15px; }
+  /* Configuración */
+  #setup { padding: 14px 10px 24px; }
+  .setup-card { padding: 18px 14px; gap: 18px; }
+  .row3 { grid-template-columns: 1fr; gap: 16px; }
+  .topic-pick { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .topic-pick label { padding: 12px 6px; font-size: 0.92rem; }
+  .topic-pick label span.ic { font-size: 1.6rem; }
+  .topic-row3 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .topic-row3 .topic-group-title { white-space: normal; }
+  .quick { justify-content: flex-start; }
+  .quick .chip { font-size: 0.8rem; padding: 5px 10px; }
+  .dtype-row { padding: 10px; gap: 8px; }
+  .dtype-label { min-width: 0; white-space: normal; }
+  .seg { flex-wrap: wrap; }
+  .seg label { padding: 8px 10px; font-size: 0.85rem; }
+  .btn.big { font-size: 1.15rem; padding: 15px 20px; width: 100%; }
+
+  /* Sala de espera con el código QR */
+  #lobby { padding: 14px 10px 24px; gap: 14px; }
+  .lobby-top { flex-direction: column; gap: 14px; }
+  .join-info { flex-direction: column; text-align: center; padding: 18px 14px; gap: 14px; }
+  .join-url { white-space: normal; word-break: break-all; font-size: 1.15rem; }
+  .room-code { font-size: 64px; }
+  .qr { width: min(220px, 70vw); }
+  .lobby-side { gap: 10px; }
+  .lobby-side .logo { font-size: 1.4rem; }
+  .crown-sm { font-size: 34px; }
+  .count-big { font-size: 46px; }
+  .lobby-players { gap: 10px; }
+  .lp { width: 96px; padding: 10px 4px; }
+  .lp .av { font-size: 42px; }
+  .lp .nm { font-size: 0.9rem; }
+  .lp .kick { opacity: 1; }
+
+  /* Partida */
+  #game { height: auto; min-height: 100vh; padding: 8px 8px 14px; gap: 8px; }
+  .game-head { flex-wrap: wrap; gap: 6px; }
+  .small-logo-wrap { font-size: 0.95rem; width: 100%; }
+  .game-head .chip { font-size: 0.8rem; padding: 4px 10px; }
+  .btn.sm { padding: 7px 10px; font-size: 0.82rem; }
+  .q-panel, .q-panel.tall { flex-direction: column; height: auto; min-height: 0; gap: 8px; }
+  .q-main { padding: 12px; gap: 10px; }
+  .q-chips { flex-wrap: wrap; gap: 6px; }
+  .topic-chip, .level-chip { font-size: 0.8rem; padding: 5px 10px; }
+  .timer { width: 60px; height: 60px; }
+  #timerTxt { font-size: 1.2rem; }
+  .q-text { font-size: 1.05rem; overflow: visible; }
+  .q-text > div:has(.xl-sheet) { flex-direction: column; align-items: flex-start; gap: 0.6em; }
+  .q-text .xl-sheet { font-size: 0.8rem; }
+  .q-opts { grid-template-columns: 1fr; gap: 8px; }
+  .q-opt, .q-opts.long .q-opt { font-size: 1rem; padding: 8px 10px; gap: 10px; }
+  .explain { width: auto; padding: 12px 14px; }
+  .ex-formula { font-size: 1.05rem; }
+  .ex-steps { font-size: 0.95rem; }
+  .ord-list { font-size: 0.95rem; gap: 6px 12px; }
+  .track { flex: none; height: max(260px, calc(var(--n) * 42px)); }
+  .lane-label { width: 118px; padding: 0 6px; gap: 4px; font-size: 12px; }
+  .lane-label .rk { width: 1.5em; }
+  .lane-label .m { display: none; }
+  .lane-road { margin: 0 34px 0 12px; }
+  .finish { right: 8px; width: 16px; background-size: 8px 8px; }
+  .finish span { font-size: 0.6rem; padding: 1px 6px; }
+  .runner { font-size: clamp(18px, calc(var(--lh) * 0.7), 34px); }
+
+  /* Podio */
+  #podium { padding: 16px 10px; gap: 12px; }
+  .winner-title { font-size: 1.15rem; }
+  .podium-wrap { height: 42vh; gap: 8px; margin-top: 1vh; }
+  .pod { width: 30vw; }
+  .pod .av, .pod.p1 .av { font-size: 44px; }
+  .pod .nm { font-size: 0.95rem; }
+  .pod .meta { font-size: 0.75rem; text-align: center; }
+  .pod .block { font-size: 34px; }
+  .pod.p1 .block { height: 22vh; } .pod.p2 .block { height: 15vh; } .pod.p3 .block { height: 10vh; }
+  .rest { padding: 10px; gap: 6px 14px; }
+  .rest .ri { font-size: 0.9rem; }
+  .podium-btns { flex-direction: column; width: 100%; }
+  .podium-btns .btn { width: 100%; }
+}

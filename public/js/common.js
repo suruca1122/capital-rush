@@ -92,5 +92,7 @@ function confetti(duration = 4000) {
 }
 
 function show(id) {
+  const changed = !document.getElementById(id)?.classList.contains('active');
   document.querySelectorAll('.screen').forEach((s) => s.classList.toggle('active', s.id === id));
+  if (changed) window.scrollTo(0, 0);   // cada pantalla empieza arriba (importante en el móvil)
 }

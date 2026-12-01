@@ -8,6 +8,13 @@ let timer = null;
 let currentQ = null;
 let answered = false;
 
+// Aspecto (oscuro / claro): lo decide el profesorado al crear la partida
+function applyTheme(theme) {
+  document.body.classList.toggle('light', theme === 'light');
+  try { localStorage.setItem('cr-player-theme', theme); } catch (e) {}
+}
+try { if (localStorage.getItem('cr-player-theme') === 'light') document.body.classList.add('light'); } catch (e) {}
+
 // ---------- Selector de avatar ----------
 if (session) { me.avatar = session.avatar || me.avatar; me.acc = session.acc || ''; $('name').value = session.name || ''; }
 $('code').value = (params.get('c') || (session && session.code) || '').toUpperCase();
@@ -65,6 +72,7 @@ socket.on('kicked', () => {
   show('join'); $('joinErr').textContent = 'El profe te ha sacado de la partida';
 });
 socket.on('lobby', (l) => {
+  if (l.settings && l.settings.theme) applyTheme(l.settings.theme);
   if (l.state === 'lobby' && !$('join').classList.contains('active') && !$('wait').classList.contains('active')) show('wait');
 });
 

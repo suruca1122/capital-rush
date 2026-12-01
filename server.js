@@ -198,6 +198,7 @@ io.on('connection', (socket) => {
         time: Math.min(180, Math.max(10, Number(settings.time) || 60)),
         rounds: Math.min(30, Math.max(5, Number(settings.rounds) || 10)),
         difficulty: ['basic', 'mix', 'advanced'].includes(settings.difficulty) ? settings.difficulty : 'basic',
+        theme: settings.theme === 'light' ? 'light' : 'dark',
         discountTypes: Object.fromEntries(['sdiscount', 'cdiscount'].map((k) => {
           const v = (settings.discountTypes || {})[k];
           return [k, ['both', 'commercial', 'rational'].includes(v) ? v : 'both'];

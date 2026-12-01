@@ -1,0 +1,106 @@
+/* =====================================================================
+   VERSIÓN CLARA (se activa con <body class="light">)
+   Mismos elementos que la versión oscura, con fondo claro, texto oscuro
+   y colores de acento más intensos para que se lean bien.
+   ===================================================================== */
+body.light {
+  --bg: #fdfbff;
+  --bg2: #efe7ff;
+  --text: #24124a;
+  --muted: #6a5a8c;
+  --glass: rgba(255, 255, 255, 0.8);
+  --glass-b: rgba(70, 40, 140, 0.16);
+  --cyan: #0086ad;
+  --pink: #d01f96;
+  --yellow: #d27500;
+  --green: #0f9a4b;
+  --red: #d62246;
+  --orange: #e5590a;
+  background: radial-gradient(ellipse at 50% 120%, #ffd3f1 0%, transparent 55%),
+              radial-gradient(ellipse at 0% -10%, #d2f5ff 0%, transparent 50%),
+              radial-gradient(ellipse at 100% 0%, #fff1c2 0%, transparent 40%),
+              linear-gradient(180deg, var(--bg) 0%, var(--bg2) 100%);
+  background-attachment: fixed;
+}
+
+/* Fondo */
+body.light .bg-fx .sun { opacity: 0.2; filter: none; }
+body.light .bg-fx .grid { opacity: 0.12; }
+body.light .bg-fx .float { opacity: 0.2; }
+
+/* Comunes */
+body.light .logo { filter: drop-shadow(0 2px 0 #ffffff) drop-shadow(0 6px 14px #d01f9630); }
+body.light .card { box-shadow: 0 14px 40px #6b4bb424, inset 0 1px 0 #ffffff; }
+body.light .crown-hero, body.light .crown-sm { filter: drop-shadow(0 6px 10px #e0a80066); }
+body.light .btn { color: #fff; box-shadow: 0 6px 0 #00627e, 0 10px 24px #0086ad40; }
+body.light .btn:active { box-shadow: 0 2px 0 #00627e; }
+body.light .btn.pink { box-shadow: 0 6px 0 #8f0f66, 0 10px 24px #d01f9640; }
+body.light .btn.yellow { color: #2a1650; box-shadow: 0 6px 0 #9a5600, 0 10px 24px #d2750040; }
+body.light .btn.ghost { color: var(--text); background: #ffffffcc; }
+body.light .chip { background: #ffffffcc; }
+body.light .big-num { color: var(--yellow); }
+body.light .lv-basic { color: #0f8a45; border-color: #0f8a45 !important; background: #0f8a4512; }
+body.light .lv-adv { color: #c81e3c; border-color: #c81e3c !important; background: #c81e3c12; }
+body.light code.xl { color: #0b6b3a; background: #e3f6ec; }
+body.light .xl-tag { color: #0f8a45; border-color: #0f8a45; }
+body.light .xl-sheet { box-shadow: 0 4px 14px #2a165022; }
+
+/* ---------- Pantalla del profesorado ---------- */
+body.light .field select { background: #fff; }
+body.light .field select option { background: #fff; color: var(--text); }
+body.light .topic-pick label { background: #fff; }
+body.light .topic-pick input:checked + label { background: color-mix(in srgb, var(--tc) 14%, #fff); box-shadow: 0 6px 18px color-mix(in srgb, var(--tc) 35%, transparent); }
+body.light .howto { background: #0086ad0f; border-color: #0086ad40; }
+body.light .howto ol { color: var(--text); }
+body.light .howto b { color: var(--text); }
+body.light .seg label { background: #fff; }
+body.light .seg input:checked + label { background: var(--yellow); color: #fff; }
+body.light .join-url { text-shadow: none; }
+body.light .room-code { color: var(--pink); text-shadow: 0 4px 0 #ffffff, 0 8px 24px #d01f9640; }
+body.light .qr { box-shadow: 0 8px 30px #0086ad33; }
+
+/* Pregunta */
+body.light .topic-chip { color: color-mix(in srgb, var(--tc) 55%, #000); background: color-mix(in srgb, var(--tc) 12%, #fff); box-shadow: none; }
+body.light .t-bg { stroke: #2a16501c; }
+body.light .q-opt { background: color-mix(in srgb, var(--oc) 13%, #fff); }
+body.light .q-opt .bar { background: color-mix(in srgb, var(--oc) 28%, transparent); }
+body.light .q-opt code.xl { color: var(--text); }
+body.light .revealed .q-opt.wrong { opacity: 0.4; }
+body.light .ex-formula { background: #f1eafd; }
+body.light .ord.first b { color: #c27c00; text-shadow: none; }
+
+/* Pista */
+body.light .track { background: linear-gradient(180deg, #ffffff90, #ffffff60), repeating-linear-gradient(90deg, transparent 0 calc(10% - 1px), #2a165012 calc(10% - 1px) 10%); }
+body.light .lane { border-bottom-color: #2a16501f; }
+body.light .lane:nth-child(odd) { background: #2a165007; }
+body.light .lane-label .ac { color: #0f8a45; }
+body.light .runner .av { filter: drop-shadow(0 3px 4px #0004); }
+body.light .runner.leader .av { filter: drop-shadow(0 0 8px #f0a800) drop-shadow(0 0 16px #f0a80099); }
+body.light .runner .done { color: #fff; }
+body.light .float-gain { text-shadow: 0 1px 0 #fff, 0 0 8px #ffffff; }
+body.light .float-gain.miss { text-shadow: 0 1px 0 #fff, 0 0 8px #ffffff; }
+body.light .finish { box-shadow: 0 0 16px #2a165030; }
+
+/* Cuenta atrás y podio */
+body.light .countdown { background: #ffffffcc; color: var(--pink); text-shadow: 0 6px 0 #ffffff, 0 10px 40px #d01f9655; }
+body.light .pod.p1 .block { box-shadow: 0 10px 40px #d2a00055; }
+
+/* ---------- Móvil del alumnado ---------- */
+body.light .inp { background: #fff; }
+body.light .inp:focus { box-shadow: 0 0 0 4px #0086ad22; }
+body.light .avatar-grid button, body.light .acc-grid button { background: #fff; border-color: #2a165014; }
+body.light .avatar-grid button.sel, body.light .acc-grid button.sel { background: #d01f961c; box-shadow: 0 4px 12px #d01f9640; }
+body.light .p-topic { color: color-mix(in srgb, var(--tc) 55%, #000); }
+body.light .tbar, body.light .mt-line { background: #2a165014; }
+body.light #tbarFill { box-shadow: none; }
+body.light .p-opt { color: var(--text); background: color-mix(in srgb, var(--oc) 14%, #fff); box-shadow: 0 5px 0 color-mix(in srgb, var(--oc) 55%, #fff); }
+body.light .p-opt:active { box-shadow: 0 2px 0 color-mix(in srgb, var(--oc) 55%, #fff); }
+body.light .p-opt code.xl { color: var(--text); }
+body.light .sent-opt { background: color-mix(in srgb, var(--oc) 14%, #fff); }
+body.light #result.ok { background: radial-gradient(circle at 50% 20%, #0f9a4b22, transparent 60%); }
+body.light #result.ko { background: radial-gradient(circle at 50% 20%, #d6224622, transparent 60%); }
+body.light .res-gain { text-shadow: none; }
+
+/* ---------- Selector de aspecto ---------- */
+.theme-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.theme-row .help { margin: 0; flex: 1; min-width: 200px; }
