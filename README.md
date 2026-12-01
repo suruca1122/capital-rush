@@ -27,7 +27,7 @@ Avance por acierto: entre el 40 % y el 100 % del "tramo" según la rapidez, más
 
 ### Contenido de las preguntas
 
-En la configuración puedes elegir cualquier combinación de temas. Los botones rápidos marcan solo *Matemática financiera*, solo *Contabilidad e IVA* o *Todos*.
+En la configuración puedes elegir cualquier combinación de temas. Los botones rápidos marcan solo un grupo (*Matemática financiera*, *Contabilidad e IVA*, *Recursos Humanos*, *Comunicación y Marketing* u *Ofimática*) o *Todos*.
 
 #### Matemática financiera
 Todas se generan con **datos aleatorios**, así que nunca se repiten. Los distractores son **errores típicos**: confundir simple con compuesto, comercial con racional, no pasar meses o días a años, usar 365 días…
@@ -55,10 +55,14 @@ Niveles en contabilidad e IVA:
 - **Masas patrimoniales:** en fácil salen las cuentas evidentes. En avanzada salen las cuentas trampa (compensadoras, anticipos, impuestos diferidos, partidas con signo negativo) y las que solo se distinguen por el plazo.
 - **IVA:** en fácil salen los casos de manual. En avanzada, los que requieren conocer un artículo concreto: autoconsumo, unidad económica, muestras, operaciones asimiladas a exportaciones, tique sin datos…
 
-#### Recursos humanos, comunicación y marketing
+#### Recursos Humanos
 | Tema | Preguntas |
 |---|---|
 | 👥 Recursos Humanos | **Teoría** sobre contratos (modalidades tras la reforma laboral de 2021, período de prueba, indemnizaciones, descansos, vacaciones, encadenamiento) y nóminas (estructura, devengos, deducciones, bases y tipos de cotización). **Casos prácticos:** elegir el contrato adecuado y clasificar conceptos de la nómina (percepción salarial, no salarial, deducción o cotización de la empresa). **Cálculos de nómina** con datos aleatorios: líquido, prorrata de pagas extra, IRPF, bases de cotización, cuota por contingencias comunes y desempleo. |
+
+#### Comunicación y Marketing
+| Tema | Preguntas |
+|---|---|
 | 📣 Comunicación y Marketing | **Teoría** sobre los elementos y flujos de la comunicación, la escucha activa, la kinésica, la proxémica y la paralingüística, las distancias de Hall, los documentos de la comunicación empresarial (circular, acta, convocatoria, certificado, saluda, oficio, instancia, burofax, carta comercial…) y conceptos de marketing (4 P, segmentación, ciclo de vida, matriz BCG, precios, posicionamiento, canales, CAME). **Casos prácticos:** clasificar en el DAFO, en el marketing mix y como comunicación verbal o no verbal. |
 
 #### Ofimática

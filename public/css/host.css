@@ -196,3 +196,12 @@
 .q-text .xl-ask { margin-top: 0; }
 .q-opt code.xl { background: none; color: #fff; padding: 0; white-space: normal; }
 .ex-formula code.xl, .res-correct code.xl { background: none; color: inherit; padding: 0; }
+
+/* RRHH, Comunicación y Marketing y Ofimática en la misma fila */
+.topic-row3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.topic-row3 .topic-pick { grid-template-columns: 1fr; }
+.topic-row3 .topic-group-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.quick { justify-content: flex-end; }
+.topic-row3 > div { display: flex; flex-direction: column; }
+.topic-row3 .topic-pick { flex: 1; }
+.topic-row3 .topic-pick label { height: 100%; justify-content: center; }
