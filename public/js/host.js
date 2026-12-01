@@ -5,6 +5,7 @@ let info = { ips: [], port: 3000, topics: {} };
 let room = null;          // { code, token }
 let players = [];         // lista pública de jugadores
 let track = 1000;
+let goal = 10;          // mínimo de aciertos para llegar al trono
 let roomState = 'lobby';
 let timerRAF = null;
 let answeredIds = new Set();
@@ -107,6 +108,7 @@ function applyLobby(l) {
   const before = new Set(players.map((p) => p.id));
   players = l.players;
   track = l.track;
+  if (l.settings && l.settings.rounds) goal = l.settings.rounds;
   roomState = l.state;
   if (l.state === 'lobby' && players.some((p) => !before.has(p.id)) && before.size >= 0 && document.getElementById('lobby').classList.contains('active')) Sfx.pop();
 }
@@ -168,7 +170,7 @@ function buildLanes() {
   lanes.style.setProperty('--n', players.length);
   lanes.innerHTML = players.map((p) => `
     <div class="lane" data-id="${p.id}">
-      <div class="lane-label"><span class="rk"></span><span class="nm">${esc(p.name)}</span><span class="m"></span></div>
+      <div class="lane-label"><span class="rk"></span><span class="nm">${esc(p.name)}</span><span class="m"></span><span class="ac"></span></div>
       <div class="lane-road"><div class="runner" style="--p:${Math.min(p.pos, track) / track}">
         <span class="trail"></span>${avatarHTML(p.avatar, p.acc)}
       </div></div>
@@ -193,6 +195,7 @@ function updateLaneLabels() {
     const rank = sorted.findIndex((x) => x.id === p.id) + 1;
     lane.querySelector('.rk').textContent = p.pos > 0 ? rank + 'º' : '–';
     lane.querySelector('.m').textContent = Math.min(p.pos, track) + ' m';
+    lane.querySelector('.ac').textContent = `${p.correct || 0}/${goal} ✔`;
     lane.classList.toggle('off', !p.connected);
     lane.querySelector('.runner').classList.toggle('leader', p.pos > 0 && p.pos === leaderPos);
   });
@@ -204,7 +207,8 @@ socket.on('question', (q) => {
   roomState = 'question';
   answeredIds = new Set();
   document.querySelectorAll('.runner .done').forEach((e) => e.remove());
-  $('roundChip').textContent = q.totalRounds ? `Pregunta ${q.round} / ${q.totalRounds}` : `Pregunta ${q.round}`;
+  if (q.goal) goal = q.goal;
+  $('roundChip').textContent = `Pregunta ${q.round}`;
   $('answeredChip').textContent = `0 / ${players.filter((p) => p.connected).length} han respondido`;
   const tc = $('topicChip');
   tc.style.setProperty('--tc', q.topicColor);
@@ -287,10 +291,13 @@ socket.on('reveal', (r) => {
   });
   $('exFormula').innerHTML = r.formula;
   $('exSteps').innerHTML = r.steps;
-  const fastId = r.order[0];
-  const fast = r.players.find((p) => p.id === fastId);
-  $('exFast').innerHTML = fast
-    ? `⚡ Más rápido: ${avatarHTML(fast.avatar, fast.acc)} <b>${esc(fast.name)}</b> (${fmtSec(r.results[fastId].time)})`
+  // Orden de acierto (puesto de cada alumno que ha acertado, sin porcentajes)
+  const byId = new Map(r.players.map((p) => [p.id, p]));
+  $('exFast').innerHTML = r.order.length
+    ? `<div class="ord-title">🏁 Orden de acierto</div><div class="ord-list">${r.order.map((id, i) => {
+        const p = byId.get(id);
+        return `<span class="ord ${i === 0 ? 'first' : ''}"><b>${i + 1}º</b> ${avatarHTML(p.avatar, p.acc)} ${esc(p.name)}</span>`;
+      }).join('')}</div>`
     : '😱 ¡Nadie ha acertado!';
   $('explain').classList.remove('hidden');
   requestAnimationFrame(fitQuestion);
@@ -312,7 +319,7 @@ socket.on('reveal', (r) => {
         runner.classList.add('moving');
         setTimeout(() => runner.classList.remove('moving'), 2300);
         g.className = 'float-gain';
-        g.textContent = `+${res.advance} m${res.fastest ? ' ⚡' : ''}`;
+        g.textContent = `${res.place}º${res.fastest ? ' ⚡' : ''}`;
       } else {
         g.className = 'float-gain miss';
         g.textContent = res.answered ? '✖' : '💤';

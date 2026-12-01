@@ -20,9 +20,18 @@ Juegan de 2 a 14 alumnos a la vez desde el móvil o el ordenador. El profesor pr
    - los que fallan se quedan en el sitio.
 6. **Gana quien llega antes al trono 👑.** Si varios la cruzan en la misma pregunta, gana el que ha llegado más lejos. Al final hay podio, confeti y opción de revancha.
 
-**Duración de la carrera**, que es el número máximo de preguntas: Super Sprint (5), **Sprint (10, por defecto)**, Media distancia (15), Larga distancia (20), Maratón (25) y Super Maratón (30). La carrera termina cuando alguien llega al trono o al acabar la última pregunta. En ese caso se corona a quien va más lejos.
+**Duración de la carrera**, que es el **mínimo de aciertos para poder ganar**: Super Sprint (5), **Sprint (10, por defecto)**, Media distancia (15), Larga distancia (20), Maratón (25) y Super Maratón (30). No hay límite de preguntas.
 
-Avance por acierto: entre el 40 % y el 100 % del tramo, según la rapidez, más un 15 % extra para el más rápido. El recorrido se ajusta al número de preguntas, para que un buen jugador llegue cerca del trono hacia el final.
+**Puntuación por orden de acierto.** En cada pregunta, el primero en pulsar la respuesta correcta avanza el valor completo de la pregunta. El segundo avanza el 90 %, el tercero el 80 %, y así sucesivamente, con un mínimo del 50 %. El orden cuenta solo entre los que aciertan. Fallar o no responder deja al alumno en el sitio. No hay bonus ni premio por rachas.
+
+Llegar al trono exige, como mínimo, los aciertos elegidos, y solo se consigue con ese mínimo siendo el primero en acertar todas las veces. Por ejemplo, en un Sprint quien sea el primero en acertar 10 preguntas gana. Quien acierta más tarde necesita más aciertos.
+
+**Fin de la carrera.** Gana el primero en llegar al trono, y el resto queda en la posición en que esté. Si llegan varios en la misma pregunta, gana el que más ha avanzado y, si siguen empatados, el que respondió antes esa última pregunta. El botón *Terminar* cierra la carrera con las posiciones de ese momento y muestra el podio.
+
+**En pantalla:**
+- Cada carril muestra los metros recorridos y los aciertos ("7/10 ✔").
+- Al resolver cada pregunta, el proyector muestra el orden de acierto (1.º, 2.º, 3.º…).
+- Cada alumno ve en su móvil en qué puesto ha acertado.
 
 ### Contenido de las preguntas
 
@@ -73,7 +82,7 @@ Dentro de una misma partida no se repite ninguna cuenta, operación ni pregunta 
 
 ### Nivel de las preguntas y orden de los bloques
 - **🟢 Fácil**, **🟡 Mezcladas** o **🔴 Avanzada**: el nivel elegido se aplica a **todos** los bloques.
-- En **Mezcladas**, la carrera empieza con preguntas fáciles y sube de nivel según avanza. Mientras el líder no ha hecho un tercio del recorrido, todas son fáciles. En el tercio central son cada vez más avanzadas. En el último tercio, todas son avanzadas.
+- En **Mezcladas**, el nivel sube según los aciertos del alumno que más lleva, respecto al mínimo. Hasta un tercio del mínimo, todas son fáciles. En el tercio central son cada vez más avanzadas. A partir de dos tercios, todas son avanzadas. Por ejemplo, en un Sprint: hasta el 3.er acierto, fáciles; del 4.º al 6.º, mezcladas; desde el 7.º, avanzadas.
 - Cada pregunta muestra su nivel en el proyector y en el móvil.
 - **Rotación de bloques:** se hace una pregunta de cada bloque seleccionado, en orden aleatorio, sin repetir bloque hasta haber preguntado de todos. Después empieza otra vuelta, y nunca sale el mismo bloque dos veces seguidas.
 

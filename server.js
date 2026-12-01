@@ -44,8 +44,19 @@ function newCode() {
 
 const publicPlayer = (p) => ({ id: p.id, name: p.name, avatar: p.avatar, acc: p.acc, pos: p.pos, connected: p.connected, correct: p.correct, streak: p.streak });
 
+// ---------------- Puntuación ----------------
+// «rounds» = mínimo de aciertos para llegar al trono. Cada pregunta vale 10 puntos internos:
+// el 1.º en acertar se lleva 10 (100 %), el 2.º 9 (90 %), el 3.º 8 (80 %)… y nunca menos de 5 (50 %).
+// Fallar o no responder: 0. Se llega al trono con 10 × rounds puntos (solo posible con el mínimo de
+// aciertos si se es siempre el primero). En pantalla los puntos se muestran como metros de la pista.
+const pointsForPlace = (place) => Math.max(5, 10 - place);       // place: 0 = primero en acertar
+const goalPoints = (room) => 10 * room.settings.rounds;
+const metres = (room, pts) => Math.round((Math.min(pts, goalPoints(room)) * TRACK) / goalPoints(room));
+
+// Orden: más avance; si empatan, quien acertó antes la última pregunta; después más aciertos y menos tiempo total
 function ranking(room) {
-  return [...room.players.values()].sort((a, b) => b.pos - a.pos || b.correct - a.correct || a.totalTime - b.totalTime);
+  const lt = (p) => (p.lastTime == null ? Infinity : p.lastTime);
+  return [...room.players.values()].sort((a, b) => b.pts - a.pts || lt(a) - lt(b) || b.correct - a.correct || a.totalTime - b.totalTime);
 }
 
 function lobbyState(room) {
@@ -75,14 +86,13 @@ function nextTopic(room) {
   return room.lastTopic;
 }
 
-// Nivel de la pregunta. En "mezcladas" depende de lo avanzada que va la carrera: lo que esté más adelantado
-// entre la posición del líder y las preguntas ya hechas respecto al total.
+// Nivel de la pregunta. En "mezcladas" depende de los aciertos del alumno que más lleva, respecto al mínimo:
 //   primer tercio -> fáciles · segundo tercio -> cada vez más avanzadas · último tercio -> avanzadas
 function levelFor(room) {
   const d = room.settings.difficulty;
   if (d === 'basic' || d === 'advanced') return d;
-  const leader = Math.max(0, ...[...room.players.values()].map((p) => p.pos));
-  const progress = Math.min(1, Math.max(leader / TRACK, (room.round - 1) / room.settings.rounds));
+  const best = Math.max(0, ...[...room.players.values()].map((p) => p.correct));
+  const progress = Math.min(1, best / room.settings.rounds);
   if (progress < 1 / 3) return 'basic';
   if (progress >= 2 / 3) return 'advanced';
   return Math.random() < (progress - 1 / 3) * 3 ? 'advanced' : 'basic';
@@ -99,7 +109,7 @@ function nextQuestion(room) {
   room.qStart = Date.now();
   const duration = room.settings.time * 1000;
   const payload = {
-    round: room.round, totalRounds: room.settings.rounds, topic: q.topic, topicName: q.topicName, topicIcon: q.topicIcon, topicColor: q.topicColor, group: q.group, level: q.level,
+    round: room.round, goal: room.settings.rounds, topic: q.topic, topicName: q.topicName, topicIcon: q.topicIcon, topicColor: q.topicColor, group: q.group, level: q.level,
     text: q.text, options: q.options, duration, remaining: duration,
   };
   io.to(room.code).emit('question', payload);
@@ -111,48 +121,45 @@ function reveal(room) {
   clearTimers(room);
   room.state = 'reveal';
   const q = room.question;
-  const duration = room.settings.time * 1000;
-  // Avance máximo por pregunta. La carrera dura como mucho «rounds» preguntas; el recorrido se ajusta
-  // para que un buen jugador (rápido y con la mayoría de aciertos) llegue cerca del trono hacia el final.
-  const unit = TRACK / (room.settings.rounds * 0.8);
+  // Orden de pulsación entre los que aciertan (los que fallan no cuentan para el orden)
   const correctOnes = [...room.answers.entries()].filter(([, a]) => a.idx === q.correctIndex).sort((a, b) => a[1].time - b[1].time);
+  const placeOf = new Map(correctOnes.map(([id], i) => [id, i]));
   const results = {};
   const counts = [0, 0, 0, 0];
   for (const a of room.answers.values()) counts[a.idx]++;
 
   for (const p of room.players.values()) {
     const a = room.answers.get(p.id);
-    const r = { answered: !!a, correct: false, advance: 0, time: a ? a.time : null, fastest: false, from: p.pos };
-    if (a && a.idx === q.correctIndex) {
-      const speed = Math.max(0, 1 - a.time / duration);       // 1 = instantáneo, 0 = último segundo
-      r.advance = Math.round(unit * (0.4 + 0.6 * speed));
-      r.correct = true;
+    const from = p.pos;
+    const r = { answered: !!a, correct: false, advance: 0, time: a ? a.time : null, place: null, fastest: false, from };
+    p.lastTime = null;
+    if (a && placeOf.has(p.id)) {
+      const place = placeOf.get(p.id);
+      p.pts += pointsForPlace(place);
       p.correct++; p.streak++;
       p.totalTime += a.time;
+      p.lastTime = a.time;
+      r.correct = true;
+      r.place = place + 1;
+      r.fastest = place === 0;
     } else {
       p.streak = 0;
     }
+    p.pos = metres(room, p.pts);
+    r.advance = p.pos - from;
+    r.to = p.pos;
     results[p.id] = r;
-  }
-  if (correctOnes.length) {
-    const fid = correctOnes[0][0];
-    results[fid].fastest = true;
-    results[fid].advance += Math.round(unit * 0.15);          // bonus al más rápido
-  }
-  for (const p of room.players.values()) {
-    p.pos += results[p.id].advance;
-    results[p.id].to = Math.min(p.pos, TRACK);
   }
 
   const rank = ranking(room);
-  // Termina si alguien llega al trono o si ya se han hecho todas las preguntas (gana quien va más lejos)
-  const finished = rank.some((p) => p.pos >= TRACK) || room.round >= room.settings.rounds;
+  // Gana el primero en llegar al trono (si llegan varios a la vez, el que más ha avanzado)
+  const finished = rank.some((p) => p.pts >= goalPoints(room));
   if (finished) room.state = 'finished';
 
   const order = correctOnes.map(([id]) => id);
   const payload = {
     round: room.round, correctIndex: q.correctIndex, formula: q.formula, steps: q.steps, counts,
-    results, order, finished, track: TRACK,
+    results, order, finished, track: TRACK, goal: room.settings.rounds,
     players: rank.map(publicPlayer),
     podium: finished ? rank.map((p) => ({ ...publicPlayer(p) })) : null,
   };
@@ -162,7 +169,8 @@ function reveal(room) {
     const position = rank.findIndex((x) => x.id === p.id) + 1;
     io.to(p.socketId).emit('result', {
       ...results[p.id], correctIndex: q.correctIndex, correctText: q.options[q.correctIndex],
-      formula: q.formula, steps: q.steps, position, total: rank.length, pos: Math.min(p.pos, TRACK), track: TRACK,
+      formula: q.formula, steps: q.steps, position, total: rank.length, pos: p.pos, track: TRACK,
+      correctCount: p.correct, goal: room.settings.rounds,
       finished, winner: finished ? publicPlayer(rank[0]) : null, streak: p.streak,
     });
   }
@@ -222,7 +230,7 @@ io.on('connection', (socket) => {
   socket.on('host:start', (cb) => {
     const room = hostRoom(); if (!room) return;
     if (room.players.size < MIN_PLAYERS) return cb && cb({ ok: false, error: `Se necesitan al menos ${MIN_PLAYERS} jugadores` });
-    for (const p of room.players.values()) { p.pos = 0; p.correct = 0; p.streak = 0; p.totalTime = 0; }
+    for (const p of room.players.values()) { p.pos = 0; p.pts = 0; p.correct = 0; p.streak = 0; p.totalTime = 0; p.lastTime = null; }
     room.round = 0; room.used = new Set(); room.topicBag = []; room.lastTopic = null; room.recent = [];
     emitLobby(room);
     nextQuestion(room);
@@ -236,7 +244,7 @@ io.on('connection', (socket) => {
     const room = hostRoom(); if (!room) return;
     clearTimers(room);
     room.state = 'lobby'; room.round = 0;
-    for (const p of room.players.values()) { p.pos = 0; p.correct = 0; p.streak = 0; p.totalTime = 0; }
+    for (const p of room.players.values()) { p.pos = 0; p.pts = 0; p.correct = 0; p.streak = 0; p.totalTime = 0; p.lastTime = null; }
     emitLobby(room);
   });
   socket.on('host:kick', (id) => {
@@ -259,7 +267,7 @@ io.on('connection', (socket) => {
       if (room.state !== 'lobby') return cb({ ok: false, error: 'La partida ya ha empezado' });
       if (room.players.size >= MAX_PLAYERS) return cb({ ok: false, error: `La partida está llena (máx. ${MAX_PLAYERS})` });
       if ([...room.players.values()].some((x) => x.name.toLowerCase() === name.toLowerCase())) return cb({ ok: false, error: 'Ese nombre ya está cogido' });
-      p = { id: crypto.randomBytes(8).toString('hex'), name, avatar: String(avatar || '🦙').slice(0, 8), acc: String(acc || '').slice(0, 8), pos: 0, correct: 0, streak: 0, totalTime: 0 };
+      p = { id: crypto.randomBytes(8).toString('hex'), name, avatar: String(avatar || '🦙').slice(0, 8), acc: String(acc || '').slice(0, 8), pos: 0, pts: 0, correct: 0, streak: 0, totalTime: 0, lastTime: null };
       room.players.set(p.id, p);
     } else if (room.state === 'lobby' && name) {
       p.name = name; p.avatar = String(avatar || p.avatar).slice(0, 8); p.acc = String(acc ?? p.acc).slice(0, 8);
@@ -276,7 +284,7 @@ io.on('connection', (socket) => {
       const q = room.question;
       const duration = room.settings.time * 1000;
       socket.emit('question', {
-        round: room.round, totalRounds: room.settings.rounds, topic: q.topic, topicName: q.topicName, topicIcon: q.topicIcon, topicColor: q.topicColor, group: q.group, level: q.level,
+        round: room.round, goal: room.settings.rounds, topic: q.topic, topicName: q.topicName, topicIcon: q.topicIcon, topicColor: q.topicColor, group: q.group, level: q.level,
         text: q.text, options: q.options, duration, remaining: Math.max(0, duration - (Date.now() - room.qStart)),
         alreadyAnswered: room.answers.has(p.id),
       });

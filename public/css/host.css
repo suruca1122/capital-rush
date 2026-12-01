@@ -205,3 +205,14 @@
 .topic-row3 > div { display: flex; flex-direction: column; }
 .topic-row3 .topic-pick { flex: 1; }
 .topic-row3 .topic-pick label { height: 100%; justify-content: center; }
+
+/* Aciertos en los carriles y orden de acierto */
+.lane-label .ac { font-size: 0.75em; color: #39ff88; font-weight: 800; margin-left: 6px; font-variant-numeric: tabular-nums; }
+.lane-label { width: 250px; }
+.ex-fast { display: flex; flex-direction: column; gap: 6px; }
+.ord-title { font-weight: 800; color: var(--cyan); }
+.ord-list { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 1.2rem; font-weight: 700; }
+.ord { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+.ord b { color: var(--yellow); font-family: var(--title); font-size: 0.85em; }
+.ord.first b { color: #ffd400; text-shadow: 0 0 10px #ffd400; }
+.ord .av { font-size: 1.3em; }

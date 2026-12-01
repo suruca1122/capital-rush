@@ -73,7 +73,7 @@ socket.on('question', (q) => {
   currentQ = q;
   answered = !!q.alreadyAnswered;
   if (answered) { showSent(null, null); return; }
-  $('pRound').textContent = q.totalRounds ? `${q.round}/${q.totalRounds}` : 'P' + q.round;
+  $('pRound').textContent = 'P' + q.round;
   const t = $('pTopic'); t.style.setProperty('--tc', q.topicColor); t.textContent = `${q.topicIcon} ${q.topicName}`;
   setLevel($('pLevel'), q.level);
   $('pText').innerHTML = q.text;
@@ -144,7 +144,7 @@ socket.on('result', (r) => {
   box.classList.toggle('ok', r.correct);
   box.classList.toggle('ko', !r.correct);
   if (r.correct) {
-    $('resIco').textContent = r.fastest ? '⚡' : '✅';
+    $('resIco').textContent = r.place === 1 ? '🥇' : r.place === 2 ? '🥈' : r.place === 3 ? '🥉' : '✅';
     $('resTitle').textContent = pickOne(['¡Correcto!', '¡Bien hecho!', '¡Crack!', '¡Máquina!', '¡A tope!']);
     $('resGain').textContent = `+${r.advance} m`;
     Sfx.correct();
@@ -156,7 +156,8 @@ socket.on('result', (r) => {
     Sfx.wrong();
     if (navigator.vibrate) navigator.vibrate(300);
   }
-  $('resFast').classList.toggle('hidden', !r.fastest);
+  $('resFast').classList.toggle('hidden', !r.correct);
+  if (r.correct) $('resFast').textContent = r.place === 1 ? '⚡ ¡Primero en acertar!' : `Fuiste el ${r.place}.º en acertar`;
   $('resCorrect').innerHTML = `${LETTERS[r.correctIndex]}) ${r.correctText}`;
   $('resSteps').innerHTML = `${r.formula}<br>${r.steps}`;
   $('mtMe').innerHTML = avatarHTML(me.avatar, me.acc);
@@ -164,7 +165,7 @@ socket.on('result', (r) => {
   $('mtFill').style.transition = 'none'; $('mtMe').style.transition = 'none';
   $('mtFill').style.width = fromPct + '%'; $('mtMe').style.left = fromPct + '%';
   $('mtPos').textContent = `${r.position}º de ${r.total}`;
-  $('mtMeters').textContent = `${r.pos} / ${r.track} m`;
+  $('mtMeters').textContent = `${r.pos} / ${r.track} m · ${r.correctCount}/${r.goal} ✔`;
   show('result');
   requestAnimationFrame(() => requestAnimationFrame(() => {
     $('mtFill').style.transition = ''; $('mtMe').style.transition = '';
