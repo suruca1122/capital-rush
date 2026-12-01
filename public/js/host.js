@@ -50,6 +50,8 @@ function updateDtypeRow() {
     const el = document.getElementById('tp-' + k);
     $('dtype-' + k).classList.toggle('hidden', !(el && el.checked));
   });
+  const any = DISCOUNT_TOPICS.some((k) => { const el = document.getElementById('tp-' + k); return el && el.checked; });
+  $('dtypeHelp').classList.toggle('hidden', !any);
 }
 
 document.querySelectorAll('.quick [data-q]').forEach((b) => (b.onclick = () => {

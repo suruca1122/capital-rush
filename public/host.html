@@ -19,6 +19,16 @@
     <h1 class="logo hero">SKILLS<br>REY DON GARCÍA<small>MATEMÁTICA FINANCIERA · CONTABILIDAD · IVA</small></h1>
     <div class="card setup-card">
       <h2>⚙️ Configura la partida</h2>
+      <details class="howto" open>
+        <summary>👋 ¿Es tu primera vez? Así funciona una partida</summary>
+        <ol>
+          <li><b>Configura</b> los temas y las opciones de abajo y pulsa <b>Crear partida</b>.</li>
+          <li>En la pantalla aparecerán un <b>código</b> y un <b>QR</b>. Los alumnos entran desde el móvil o el ordenador, escriben su nombre y eligen un avatar (de 2 a 14 jugadores).</li>
+          <li>Pulsa <b>¡Empezar carrera!</b> Cada pregunta sale a la vez en el proyector y en los móviles, con cuatro opciones y un tiempo límite.</li>
+          <li>Al acabar el tiempo (o cuando todos han respondido) se muestra la <b>solución</b> y los que han acertado <b>avanzan en la pista</b>. Pulsa <b>Siguiente</b> (o la barra espaciadora) cuando quieras pasar a la siguiente pregunta.</li>
+          <li>Gana el primero en llegar al <b>trono 👑</b>. Con el botón <b>Terminar</b> puedes cerrar la carrera en cualquier momento: sale el podio con las posiciones de ese momento.</li>
+        </ol>
+      </details>
       <div class="field">
         <div class="topic-head">
           <label>Temas</label>
@@ -31,8 +41,10 @@
             <button type="button" class="chip" data-q="all">✅ Todos</button>
           </div>
         </div>
+        <p class="help">Marca los <b>bloques de preguntas</b> que entrarán en la carrera (el borde de color indica que está marcado). Haz clic en una casilla para marcarla o desmarcarla, o usa los botones de la derecha para dejar marcado solo un grupo o todos. Durante la carrera se hace una pregunta de cada bloque marcado, por turnos, sin repetir bloque hasta haber pasado por todos.</p>
         <div class="topic-group-title">Matemática financiera</div>
         <div id="topicPickFin" class="topic-pick"></div>
+        <p class="help dtype-help" id="dtypeHelp">En los bloques de descuento, elige si las preguntas serán de <b>descuento comercial</b>, de <b>descuento racional</b> o de los dos tipos. Cada bloque tiene su propio selector, que solo aparece cuando el bloque está marcado.</p>
         <div id="dtype-sdiscount" class="dtype-row">
           <span class="dtype-label">✂️ Descuento simple:</span>
           <div class="seg">
@@ -69,6 +81,7 @@
             <option value="120">2 min</option>
             <option value="180">3 min</option>
           </select>
+          <p class="help">Tiempo que tienen los alumnos para responder cada pregunta. Si todos responden antes, se pasa a la solución sin esperar. En matemática financiera conviene <b>60 s o más</b>, porque hay que calcular.</p>
         </div>
         <div class="field">
           <label>🏁 Duración de la carrera</label>
@@ -80,18 +93,20 @@
             <option value="25">Maratón (25 aciertos)</option>
             <option value="30">Super Maratón (30 aciertos)</option>
           </select>
+          <p class="help"><b>Aciertos mínimos</b> para llegar al trono. Avanza más quien acierta antes: el 1.º en acertar se lleva el 100 % de la pregunta, el 2.º el 90 %, el 3.º el 80 %… y nadie menos del 50 %. Fallar no avanza. Solo quien sea siempre el primero en acertar llega con el mínimo exacto; los demás necesitan más aciertos.</p>
         </div>
         <div class="field">
           <label>🧠 Nivel de las preguntas</label>
           <select id="difficulty">
             <option value="basic" selected>🟢 Fácil</option>
-            <option value="mix">🟡 Mezcladas</option>
+            <option value="mix">🟡 Progresivas</option>
             <option value="advanced">🔴 Avanzada</option>
           </select>
+          <p class="help">Se aplica a todos los bloques. <b>Fácil:</b> solo preguntas básicas. <b>Progresivas:</b> empieza con preguntas fáciles y sube a avanzadas a medida que el alumno que va primero suma aciertos. <b>Avanzada:</b> solo preguntas avanzadas.</p>
         </div>
       </div>
       <button id="createBtn" class="btn pink big">🚀 Crear partida</button>
-      <p class="muted small">Gana el primero en llegar al trono, para lo que hacen falta como mínimo los aciertos elegidos. En cada pregunta, el primero en acertar avanza el máximo; el segundo, el 90 %; el tercero, el 80 %… y nadie menos del 50 %. Fallar o no responder no avanza. El nivel se aplica a todos los bloques. En «Mezcladas» la carrera empieza con preguntas fáciles y sube a avanzadas a medida que el líder se acerca al trono. Se pregunta de cada bloque elegido, por turnos, sin repetir bloque hasta haber pasado por todos. En matemática financiera hace falta calculadora (año comercial de 360 días).</p>
+      <p class="muted small">En matemática financiera se usa el año comercial de 360 días. Cada pregunta indica su nivel (🟢 fácil o 🔴 avanzada) en el proyector y en los móviles.</p>
     </div>
   </div>
 </section>

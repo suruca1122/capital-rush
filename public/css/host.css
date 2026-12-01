@@ -216,3 +216,15 @@
 .ord b { color: var(--yellow); font-family: var(--title); font-size: 0.85em; }
 .ord.first b { color: #ffd400; text-shadow: 0 0 10px #ffd400; }
 .ord .av { font-size: 1.3em; }
+
+/* Ayuda para profesores que lo usan por primera vez */
+.help { margin: 6px 0 0; font-size: 0.82rem; line-height: 1.45; color: var(--muted); }
+.help b { color: var(--text); font-weight: 700; }
+.field > .topic-head + .help { margin: 0 0 4px; }
+.dtype-help { margin-top: 10px; }
+.howto { background: #00e5ff10; border: 1px solid #00e5ff40; border-radius: 14px; padding: 10px 16px; }
+.howto summary { cursor: pointer; font-weight: 800; color: var(--cyan); }
+.howto ol { margin: 8px 0 2px; padding-left: 1.3em; line-height: 1.5; font-size: 0.9rem; color: #d9ccf5; }
+.howto li { margin: 3px 0; }
+.howto b { color: #fff; }
+.row3 { align-items: start; }

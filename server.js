@@ -86,7 +86,7 @@ function nextTopic(room) {
   return room.lastTopic;
 }
 
-// Nivel de la pregunta. En "mezcladas" depende de los aciertos del alumno que más lleva, respecto al mínimo:
+// Nivel de la pregunta. En "progresivas" (valor interno mix) depende de los aciertos del alumno que más lleva, respecto al mínimo:
 //   primer tercio -> fáciles · segundo tercio -> cada vez más avanzadas · último tercio -> avanzadas
 function levelFor(room) {
   const d = room.settings.difficulty;

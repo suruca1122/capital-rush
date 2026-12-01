@@ -81,8 +81,8 @@ Niveles en contabilidad e IVA:
 Dentro de una misma partida no se repite ninguna cuenta, operación ni pregunta de teoría.
 
 ### Nivel de las preguntas y orden de los bloques
-- **🟢 Fácil**, **🟡 Mezcladas** o **🔴 Avanzada**: el nivel elegido se aplica a **todos** los bloques.
-- En **Mezcladas**, el nivel sube según los aciertos del alumno que más lleva, respecto al mínimo. Hasta un tercio del mínimo, todas son fáciles. En el tercio central son cada vez más avanzadas. A partir de dos tercios, todas son avanzadas. Por ejemplo, en un Sprint: hasta el 3.er acierto, fáciles; del 4.º al 6.º, mezcladas; desde el 7.º, avanzadas.
+- **🟢 Fácil**, **🟡 Progresivas** o **🔴 Avanzada**: el nivel elegido se aplica a **todos** los bloques.
+- En **Progresivas**, el nivel sube según los aciertos del alumno que más lleva, respecto al mínimo. Hasta un tercio del mínimo, todas son fáciles. En el tercio central son cada vez más avanzadas. A partir de dos tercios, todas son avanzadas. Por ejemplo, en un Sprint: hasta el 3.er acierto, fáciles; del 4.º al 6.º, mezcladas; desde el 7.º, avanzadas.
 - Cada pregunta muestra su nivel en el proyector y en el móvil.
 - **Rotación de bloques:** se hace una pregunta de cada bloque seleccionado, en orden aleatorio, sin repetir bloque hasta haber preguntado de todos. Después empieza otra vuelta, y nunca sale el mismo bloque dos veces seguidas.
 
