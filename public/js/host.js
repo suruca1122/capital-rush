@@ -204,7 +204,7 @@ socket.on('question', (q) => {
   roomState = 'question';
   answeredIds = new Set();
   document.querySelectorAll('.runner .done').forEach((e) => e.remove());
-  $('roundChip').textContent = `Pregunta ${q.round}`;
+  $('roundChip').textContent = q.totalRounds ? `Pregunta ${q.round} / ${q.totalRounds}` : `Pregunta ${q.round}`;
   $('answeredChip').textContent = `0 / ${players.filter((p) => p.connected).length} han respondido`;
   const tc = $('topicChip');
   tc.style.setProperty('--tc', q.topicColor);

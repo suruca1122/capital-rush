@@ -73,7 +73,7 @@ socket.on('question', (q) => {
   currentQ = q;
   answered = !!q.alreadyAnswered;
   if (answered) { showSent(null, null); return; }
-  $('pRound').textContent = 'P' + q.round;
+  $('pRound').textContent = q.totalRounds ? `${q.round}/${q.totalRounds}` : 'P' + q.round;
   const t = $('pTopic'); t.style.setProperty('--tc', q.topicColor); t.textContent = `${q.topicIcon} ${q.topicName}`;
   setLevel($('pLevel'), q.level);
   $('pText').innerHTML = q.text;

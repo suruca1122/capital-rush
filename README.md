@@ -20,10 +20,9 @@ Juegan de 2 a 14 alumnos a la vez desde el móvil o el ordenador. El profesor pr
    - los que fallan se quedan en el sitio.
 6. **Gana quien llega antes al trono 👑.** Si varios la cruzan en la misma pregunta, gana el que ha llegado más lejos. Al final hay podio, confeti y opción de revancha.
 
-Avance por acierto: entre el 40 % y el 100 % del "tramo" según la rapidez, más un 15 % extra para el más rápido.
-- Sprint: ~6 tramos (unas 8 preguntas).
-- Media: ~10 tramos (unas 13 preguntas).
-- Maratón: ~15 tramos (unas 20 preguntas).
+**Duración de la carrera**, que es el número máximo de preguntas: Super Sprint (5), **Sprint (10, por defecto)**, Media distancia (15), Larga distancia (20), Maratón (25) y Super Maratón (30). La carrera termina cuando alguien llega al trono o al acabar la última pregunta. En ese caso se corona a quien va más lejos.
+
+Avance por acierto: entre el 40 % y el 100 % del tramo, según la rapidez, más un 15 % extra para el más rápido. El recorrido se ajusta al número de preguntas, para que un buen jugador llegue cerca del trono hacia el final.
 
 ### Contenido de las preguntas
 
