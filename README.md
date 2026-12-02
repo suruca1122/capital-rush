@@ -73,6 +73,11 @@ Niveles en contabilidad e IVA:
 |---|---|
 | 📣 Comunicación y Marketing | **Teoría** sobre los elementos y flujos de la comunicación, la escucha activa, la kinésica, la proxémica y la paralingüística, las distancias de Hall, los documentos de la comunicación empresarial (circular, acta, convocatoria, certificado, saluda, oficio, instancia, burofax, carta comercial…) y conceptos de marketing (4 P, segmentación, ciclo de vida, matriz BCG, precios, posicionamiento, canales, CAME). **Casos prácticos:** clasificar en el DAFO, en el marketing mix y como comunicación verbal o no verbal. |
 
+#### Compraventa
+| Tema | Preguntas |
+|---|---|
+| 🛒 Compraventa | **Cálculos con datos aleatorios:**<ul><li>Precio de venta con margen sobre coste o sobre venta, margen en euros y porcentaje de margen.</li><li>Descuentos simples y encadenados.</li><li>Precio de adquisición unitario.</li><li>Base imponible y total de facturas, con descuento comercial, pronto pago y portes.</li><li>Facturas rectificativas por devolución.</li><li>Punto muerto en unidades y en euros, y resultado para unas ventas dadas.</li></ul>**Teoría** sobre el contrato de compraventa (elementos, obligaciones de las partes, compraventa mercantil, arras, saneamiento, contrato estimatorio, Incoterms), documentos (pedido, albarán, factura), requisitos de las facturas y facturas rectificativas, márgenes, punto muerto y tipos de empresas (sector, tamaño, titularidad y forma jurídica).<br>**Casos para clasificar:** forma jurídica de una empresa y costes fijos, costes variables, ingresos o inversiones. |
+
 #### Ofimática
 | Tema | Preguntas |
 |---|---|
@@ -142,6 +147,7 @@ content.js       bancos de preguntas: cuentas del PGC Pymes, masas patrimoniales
 excel.js         bloque Funciones de Excel (teoría y cálculo con mini hoja)
 rrhh.js          bloque Recursos Humanos (contratos y nóminas)
 marketing.js     bloque Comunicación y Marketing
+compraventa.js   bloque Compraventa (márgenes, facturas, punto muerto, contrato y empresas)
 bank-utils.js    utilidades comunes para bancos de preguntas y preguntas de clasificar
 public/
   host.html      pantalla del profesorado (proyector)

@@ -2,6 +2,7 @@ const { accountGens, massGens, ivaGens } = require('./content');
 const { excelGens } = require('./excel');
 const { rrhhGens } = require('./rrhh');
 const { marketingGens } = require('./marketing');
+const { compraventaGens } = require('./compraventa');
 
 // Generador de preguntas de matemática financiera con datos aleatorios.
 // Convenciones: año comercial de 360 días, 1 año = 12 meses.
@@ -476,6 +477,7 @@ const TOPICS = {
   iva: { name: 'Operaciones de IVA', icon: '🧾', color: '#ff5d73', gens: ivaGens, group: 'cont' },
   rrhh: { name: 'Recursos Humanos', icon: '👥', color: '#4dabf7', gens: rrhhGens, group: 'rrhh' },
   marketing: { name: 'Comunicación y Marketing', icon: '📣', color: '#f783ac', gens: marketingGens, group: 'mkt' },
+  compraventa: { name: 'Compraventa', icon: '🛒', color: '#ffa94d', gens: compraventaGens, group: 'cv' },
   excel: { name: 'Funciones de Excel', icon: '📊', color: '#21d07a', gens: excelGens, group: 'ofi' },
 };
 
