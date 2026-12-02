@@ -3,6 +3,7 @@ const { excelGens } = require('./excel');
 const { rrhhGens } = require('./rrhh');
 const { marketingGens } = require('./marketing');
 const { compraventaGens } = require('./compraventa');
+const { logisticaGens } = require('./logistica');
 
 // Generador de preguntas de matemática financiera con datos aleatorios.
 // Convenciones: año comercial de 360 días, 1 año = 12 meses.
@@ -478,6 +479,7 @@ const TOPICS = {
   rrhh: { name: 'Recursos Humanos', icon: '👥', color: '#4dabf7', gens: rrhhGens, group: 'rrhh' },
   marketing: { name: 'Comunicación y Marketing', icon: '📣', color: '#f783ac', gens: marketingGens, group: 'mkt' },
   compraventa: { name: 'Compraventa', icon: '🛒', color: '#ffa94d', gens: compraventaGens, group: 'cv' },
+  logistica: { name: 'Logística', icon: '📦', color: '#a9e34b', gens: logisticaGens, group: 'lg' },
   excel: { name: 'Funciones de Excel', icon: '📊', color: '#21d07a', gens: excelGens, group: 'ofi' },
 };
 

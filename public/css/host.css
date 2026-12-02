@@ -198,7 +198,7 @@
 .ex-formula code.xl, .res-correct code.xl { background: none; color: inherit; padding: 0; }
 
 /* RRHH, Comunicación y Marketing y Ofimática en la misma fila */
-.topic-row3 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.topic-row3 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
 .topic-row3 .topic-pick { grid-template-columns: 1fr; }
 .topic-row3 .topic-group-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .quick { justify-content: flex-end; }
