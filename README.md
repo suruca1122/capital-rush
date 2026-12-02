@@ -55,7 +55,7 @@ Convenio: año comercial de 360 días.
 | Tema | Preguntas |
 |---|---|
 | 📒 Cuentas del PGC Pymes | Ver el nombre y acertar el número, o ver el número y acertar el nombre. Unas 190 cuentas de los grupos 1 a 7. Los distractores son cuentas del mismo subgrupo o grupo. |
-| ⚖️ Masas patrimoniales | Decidir si una cuenta es activo no corriente, activo corriente, patrimonio neto, pasivo no corriente o pasivo corriente. Incluye casos con trampa: amortizaciones y deterioros, anticipos a proveedores y de clientes, activos y pasivos por impuesto diferido, dividendo a cuenta… |
+| ⚖️ Masas patrimoniales y análisis del balance | **La mitad de las preguntas:** decidir si una cuenta es activo no corriente, activo corriente, patrimonio neto, pasivo no corriente o pasivo corriente (con casos trampa como amortizaciones, anticipos o impuestos diferidos).<br>**La otra mitad: análisis patrimonial, financiero y económico del balance.**<ul><li>Teoría sobre los tipos de análisis, el fondo de maniobra, los ratios de liquidez, tesorería, disponibilidad, endeudamiento y garantía, las situaciones patrimoniales, la rentabilidad económica y financiera, el apalancamiento y el análisis vertical y horizontal.</li><li>Cálculos con un balance aleatorio: fondo de maniobra, ratios y rentabilidades.</li><li>Diagnóstico de la situación patrimonial a partir del balance.</li></ul>Cuando un ratio se define de forma distinta según el libro (endeudamiento, garantía), la pregunta indica la fórmula. |
 | 🧾 Operaciones de IVA | 45 operaciones para calificar como sujeta (y no exenta), no sujeta, exenta limitada, exenta plena o IVA no deducible, con el artículo de la Ley 37/1992 en la solución. |
 
 Niveles en contabilidad e IVA:
@@ -152,6 +152,7 @@ content.js       bancos de preguntas: cuentas del PGC Pymes, masas patrimoniales
 excel.js         bloque Funciones de Excel (teoría y cálculo con mini hoja)
 rrhh.js          bloque Recursos Humanos (contratos y nóminas)
 marketing.js     bloque Comunicación y Marketing
+analisis.js      análisis patrimonial, financiero y económico del balance (bloque de masas patrimoniales)
 compraventa.js   bloque Compraventa (márgenes, facturas, punto muerto, contrato y empresas)
 logistica.js     bloque Logística (fichas de almacén, stocks, lote económico, ABC, costes)
 bank-utils.js    utilidades comunes para bancos de preguntas y preguntas de clasificar

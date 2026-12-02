@@ -4,6 +4,7 @@ const { rrhhGens } = require('./rrhh');
 const { marketingGens } = require('./marketing');
 const { compraventaGens } = require('./compraventa');
 const { logisticaGens } = require('./logistica');
+const { analysisTheory, analysisCalc } = require('./analisis');
 
 // Generador de preguntas de matemática financiera con datos aleatorios.
 // Convenciones: año comercial de 360 días, 1 año = 12 meses.
@@ -474,7 +475,8 @@ const TOPICS = {
   sdiscount: { name: 'Descuento simple', icon: '✂️', color: '#ffd400', gens: simpleDiscount },
   cdiscount: { name: 'Descuento compuesto', icon: '💎', color: '#39ff88', gens: compoundDiscount },
   pgc: { name: 'Cuentas del PGC Pymes', icon: '📒', color: '#ff9f1c', gens: accountGens, group: 'cont' },
-  masses: { name: 'Masas patrimoniales', icon: '⚖️', color: '#b388ff', gens: massGens, group: 'cont' },
+  // La clasificación de cuentas en masas pesa la mitad; la otra mitad, el análisis del balance
+  masses: { name: 'Masas patrimoniales y análisis del balance', icon: '⚖️', color: '#b388ff', gens: [...massGens, ...massGens, analysisTheory, analysisCalc], group: 'cont' },
   iva: { name: 'Operaciones de IVA', icon: '🧾', color: '#ff5d73', gens: ivaGens, group: 'cont' },
   rrhh: { name: 'Recursos Humanos', icon: '👥', color: '#4dabf7', gens: rrhhGens, group: 'rrhh' },
   marketing: { name: 'Comunicación y Marketing', icon: '📣', color: '#f783ac', gens: marketingGens, group: 'mkt' },
