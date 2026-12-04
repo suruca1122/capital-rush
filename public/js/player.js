@@ -76,8 +76,19 @@ socket.on('lobby', (l) => {
   if (l.state === 'lobby' && !$('join').classList.contains('active') && !$('wait').classList.contains('active')) show('wait');
 });
 
+// ---------- Aviso de la siguiente pregunta ----------
+socket.on('prepare', (d) => {
+  if (d.cancel || !d.seconds) { $('prep').classList.add('hidden'); return; }
+  $('prepNum').textContent = d.seconds;
+  $('prepPaused').classList.toggle('hidden', !d.paused);
+  $('prep').classList.toggle('paused', !!d.paused);
+  $('prep').classList.remove('hidden');
+  if (d.seconds <= 3 && !d.paused && navigator.vibrate) navigator.vibrate(40);
+});
+
 // ---------- Pregunta ----------
 socket.on('question', (q) => {
+  $('prep').classList.add('hidden');
   currentQ = q;
   answered = !!q.alreadyAnswered;
   if (answered) { showSent(null, null); return; }

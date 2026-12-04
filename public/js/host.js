@@ -78,6 +78,7 @@ document.querySelectorAll('.quick [data-q]').forEach((b) => (b.onclick = () => {
 }));
 
 $('createBtn').onclick = () => {
+  readAutoSettings();
   Sfx.unlock(); Sfx.pop();
   const topics = [...document.querySelectorAll('.topic-pick input:checked')].map((i) => i.value);
   if (!topics.length) return alert('Elige al menos un tema');
@@ -100,7 +101,7 @@ function tryRejoin() {
     room = saved;
     applyLobby(res.lobby);
     if (res.lobby.state === 'lobby') showLobby();
-    else { show('game'); buildLanes(); $('nextBtn').classList.remove('hidden'); $('skipBtn').classList.add('hidden'); }
+    else { readAutoSettings(); show('game'); buildLanes(); phase = 'race'; lastReveal = { finished: false, round: res.lobby.round }; setMode('race'); $('nextBtn').classList.remove('hidden'); $('skipBtn').classList.add('hidden'); }
   });
 }
 socket.on('connect', () => { if (room) socket.emit('host:rejoin', room, () => {}); else tryRejoin(); });
@@ -140,6 +141,7 @@ socket.on('lobby', (l) => {
 
 function renderLobby() {
   $('playerCount').textContent = players.length;
+  $('lobbyPlayers').classList.toggle('many', players.length > 14);
   $('startBtn').disabled = players.length < 2;
   $('startHint').textContent = players.length < 2 ? 'Se necesitan al menos 2 participantes' : '¡Todo listo! Pulsa para arrancar';
   const box = $('lobbyPlayers');
@@ -192,16 +194,25 @@ function buildLanes() {
     <div class="lane" data-id="${p.id}">
       <div class="lane-label"><span class="rk"></span><span class="nm">${esc(p.name)}</span><span class="m"></span><span class="ac"></span></div>
       <div class="lane-road"><div class="runner" style="--p:${Math.min(p.pos, track) / track}">
-        <span class="trail"></span>${avatarHTML(p.avatar, p.acc)}
+        <span class="trail"></span>${avatarHTML(p.avatar, p.acc)}<span class="place hidden"></span>
       </div></div>
     </div>`).join('');
   sizeLanes();
   updateLaneLabels();
 }
+// Si los carriles no caben con una altura cómoda en una columna, se reparten en dos
 function sizeLanes() {
   const lanes = $('lanes');
   if (!players.length) return;
-  const h = Math.min(90, lanes.clientHeight / players.length);
+  const minLane = window.innerWidth <= 820 ? 28 : 32;
+  lanes.classList.remove('two');
+  const avail = lanes.clientHeight;
+  const two = players.length > 1 && avail > 0 && avail / players.length < minLane && window.innerWidth > 600;
+  lanes.classList.toggle('two', two);
+  const rows = two ? Math.ceil(players.length / 2) : players.length;
+  lanes.style.setProperty('--rows', rows);
+  $('track').classList.toggle('two', two);
+  const h = Math.min(90, (lanes.clientHeight || avail) / rows);
   lanes.style.setProperty('--lh', h + 'px');
 }
 window.addEventListener('resize', sizeLanes);
@@ -221,15 +232,131 @@ function updateLaneLabels() {
   });
 }
 
+// ---------- Fases de la pantalla ----------
+// 'question' → 'solution' → (Siguiente) → 'race' → (Siguiente) → nueva pregunta
+let phase = 'question';
+let lastReveal = null;
+function setMode(mode) {
+  const g = $('game');
+  g.classList.toggle('mode-question', mode === 'question');
+  g.classList.toggle('mode-race', mode === 'race');
+  if (window.innerWidth <= 820) window.scrollTo(0, 0);
+  requestAnimationFrame(() => { if (mode === 'race') sizeLanes(); else fitQuestion(); });
+}
+
+// ---------- Modo automático ----------
+const auto = {
+  on: false, paused: false, sol: 15, race: 8,
+  timer: null, remaining: 0, onDone: null, big: false, lastSent: null,
+};
+(function loadAuto() {
+  try {
+    const saved = JSON.parse(localStorage.getItem('cr-auto') || 'null');
+    if (saved) {
+      if (saved.on) $('auto-on').checked = true;
+      if (saved.sol) $('autoSol').value = String(saved.sol);
+      if (saved.race) $('autoRace').value = String(saved.race);
+    }
+  } catch (e) {}
+})();
+function readAutoSettings() {
+  auto.on = (document.querySelector('input[name="auto"]:checked') || {}).value === 'on';
+  auto.sol = Number($('autoSol').value) || 15;
+  auto.race = Number($('autoRace').value) || 8;
+  try { localStorage.setItem('cr-auto', JSON.stringify({ on: auto.on, sol: auto.sol, race: auto.race })); } catch (e) {}
+  renderAutoBtn();
+}
+function renderAutoBtn() {
+  $('autoState').textContent = auto.on ? 'Sí' : 'No';
+  $('autoBtn').classList.toggle('on', auto.on);
+  const counting = auto.on && auto.timer !== null;
+  $('pauseBtn').classList.toggle('hidden', !counting);
+  $('pauseBtn').textContent = auto.paused ? '▶️ Continuar' : '⏸️ Pausar';
+  $('pauseBtn').classList.toggle('paused', auto.paused);
+}
+function sendPrepare(extra = {}) {
+  if (!auto.big && !extra.cancel && !extra.force) return;
+  const key = JSON.stringify([Math.ceil(auto.remaining), auto.paused, !!extra.cancel]);
+  if (key === auto.lastSent && !extra.force) return;
+  auto.lastSent = key;
+  socket.emit('host:prepare', { seconds: Math.ceil(auto.remaining), paused: auto.paused, cancel: !!extra.cancel });
+}
+// Cuenta atrás de la carrera: en grande en la cabecera y, los 3 últimos segundos, en el centro de la pantalla
+function showBigCount(on) {
+  const sec = Math.max(0, Math.ceil(auto.remaining));
+  $('raceCount').classList.toggle('hidden', !on);
+  $('raceCount').classList.toggle('paused', on && auto.paused);
+  $('raceCountPaused').classList.toggle('hidden', !(on && auto.paused));
+  $('nextCount').classList.toggle('hidden', !(on && sec <= 3 && sec > 0));
+  $('nextCount').classList.toggle('paused', on && auto.paused);
+}
+function autoTick() {
+  if (auto.paused) return;
+  auto.remaining -= 0.1;
+  const sec = Math.max(0, Math.ceil(auto.remaining));
+  $('nextCountSmall').textContent = ' ' + sec;
+  if (auto.big) {
+    $('nextCountNum').textContent = sec;
+    $('raceCountNum').textContent = sec;
+    showBigCount(true);
+    if (sec <= 3 && sec > 0 && String(sec) !== $('nextCount').dataset.last) Sfx.tock();
+    $('nextCount').dataset.last = String(sec);
+    sendPrepare();
+  }
+  if (auto.remaining <= 0) {
+    const done = auto.onDone;
+    autoStop(false);
+    if (done) done();
+  }
+}
+// Inicia una cuenta atrás; con big = true se muestra en grande (y en los móviles) «Siguiente pregunta en N»
+function autoStart(seconds, onDone, big = false) {
+  autoStop(false);
+  auto.remaining = seconds; auto.onDone = onDone; auto.big = big; auto.paused = false; auto.lastSent = null;
+  $('nextCountSmall').textContent = ' ' + seconds;
+  if (big) { $('nextCountNum').textContent = seconds; $('raceCountNum').textContent = seconds; showBigCount(true); sendPrepare({ force: true }); }
+  auto.timer = setInterval(autoTick, 100);
+  renderAutoBtn();
+}
+function autoStop(cancelPhones = true) {
+  if (auto.timer !== null) clearInterval(auto.timer);
+  if (cancelPhones && auto.big) sendPrepare({ cancel: true, force: true });
+  auto.timer = null; auto.onDone = null; auto.paused = false; auto.big = false;
+  $('nextCountSmall').textContent = '';
+  showBigCount(false);
+  renderAutoBtn();
+}
+// Arranca la cuenta atrás que corresponde a la fase actual (si el modo automático está activo)
+function autoForPhase() {
+  if (!auto.on) return;
+  if (phase === 'solution') autoStart(auto.sol, goRace);
+  else if (phase === 'race' && lastReveal && !lastReveal.finished) autoStart(auto.race, () => goNextQuestion(true), true);
+}
+$('autoBtn').onclick = () => {
+  auto.on = !auto.on;
+  if (auto.on) autoForPhase(); else autoStop();
+  try { localStorage.setItem('cr-auto', JSON.stringify({ on: auto.on, sol: auto.sol, race: auto.race })); } catch (e) {}
+  renderAutoBtn();
+};
+$('pauseBtn').onclick = () => {
+  if (auto.timer === null) return;
+  auto.paused = !auto.paused;
+  showBigCount(auto.big);
+  if (auto.big) sendPrepare({ force: true });
+  renderAutoBtn();
+};
+
 // ---------- Pregunta ----------
 socket.on('question', (q) => {
   if (q.round === 1 || !$('game').classList.contains('active') || $('lanes').children.length !== players.length) { show('game'); buildLanes(); }
+  autoStop(false);
+  $('countdown').classList.add('hidden');
+  phase = 'question'; lastReveal = null;
+  setMode('question');
   roomState = 'question';
   answeredIds = new Set();
-  document.querySelectorAll('.runner .done').forEach((e) => e.remove());
   if (q.goal) goal = q.goal;
   $('roundChip').textContent = `Pregunta ${q.round}`;
-  if (window.innerWidth <= 820) window.scrollTo(0, 0);   // en el móvil, cada pregunta empieza arriba
   $('answeredChip').textContent = `0 / ${players.filter((p) => p.connected).length} han respondido`;
   const tc = $('topicChip');
   tc.style.setProperty('--tc', q.topicColor);
@@ -237,7 +364,6 @@ socket.on('question', (q) => {
   setLevel($('levelChip'), q.level);
   $('qText').innerHTML = '<div>' + q.text + '</div>';
   document.querySelector('.q-panel').classList.toggle('tall', q.text.includes('xl-sheet'));
-  requestAnimationFrame(() => { sizeLanes(); fitQuestion(); });
   const plain = (o) => o.replace(/<[^>]+>/g, '');
   const longOpts = q.options.some((o) => plain(o).length > 34);
   $('qOpts').classList.toggle('long', longOpts);
@@ -248,6 +374,7 @@ socket.on('question', (q) => {
   $('explain').classList.add('hidden');
   $('nextBtn').classList.add('hidden');
   $('skipBtn').classList.remove('hidden');
+  requestAnimationFrame(fitQuestion);
   startTimer(q.duration, q.remaining);
   Sfx.whoosh();
 });
@@ -256,6 +383,7 @@ socket.on('question', (q) => {
 function fitQuestion() {
   const main = document.querySelector('.q-main'), txt = $('qText');
   txt.style.fontSize = '';
+  if (!$('game').classList.contains('mode-question')) return;
   const overflow = () => {
     const bottom = Math.max(...[...document.querySelectorAll('.q-opt')].map((e) => e.getBoundingClientRect().bottom));
     return bottom > main.getBoundingClientRect().bottom - 4 || txt.scrollHeight > txt.clientHeight + 2;
@@ -288,18 +416,14 @@ function stopTimer() { cancelAnimationFrame(timerRAF); $('timer').classList.remo
 socket.on('answered', ({ id, count }) => {
   answeredIds.add(id);
   $('answeredChip').textContent = `${count} / ${players.filter((p) => p.connected).length} han respondido`;
-  const runner = document.querySelector(`.lane[data-id="${id}"] .runner`);
-  if (runner && !runner.querySelector('.done')) {
-    const d = document.createElement('span'); d.className = 'done'; d.textContent = '✔';
-    runner.appendChild(d);
-  }
   Sfx.pop();
 });
 
-// ---------- Resolución ----------
+// ---------- Solución (aciertos), sin la pista ----------
 socket.on('reveal', (r) => {
   stopTimer();
   roomState = r.finished ? 'finished' : 'reveal';
+  phase = 'solution'; lastReveal = r;
   $('timerTxt').textContent = '0';
   $('skipBtn').classList.add('hidden');
   const main = document.querySelector('.q-main');
@@ -312,56 +436,90 @@ socket.on('reveal', (r) => {
   });
   $('exFormula').innerHTML = r.formula;
   $('exSteps').innerHTML = r.steps;
-  // Orden de acierto (puesto de cada alumno que ha acertado, sin porcentajes)
-  const byId = new Map(r.players.map((p) => [p.id, p]));
-  $('exFast').innerHTML = r.order.length
-    ? `<div class="ord-title">🏁 Orden de acierto</div><div class="ord-list">${r.order.map((id, i) => {
-        const p = byId.get(id);
-        return `<span class="ord ${i === 0 ? 'first' : ''}"><b>${i + 1}º</b> ${avatarHTML(p.avatar, p.acc)} ${esc(p.name)}</span>`;
-      }).join('')}</div>`
-    : '😱 ¡Nadie ha acertado!';
+  const n = r.order.length, of = r.players.length;
+  $('exFast').innerHTML = n ? `✅ <b>${n} de ${of}</b> ${n === 1 ? 'ha acertado' : 'han acertado'}. Pulsa <b>Siguiente</b> para ver la carrera.` : '😱 ¡Nadie ha acertado!';
   $('explain').classList.remove('hidden');
   requestAnimationFrame(fitQuestion);
   Sfx.reveal();
+  $('nextBtn').classList.remove('hidden');
+  autoForPhase();
+});
 
-  // Animar la carrera
+// ---------- Carrera a pantalla completa ----------
+function goRace() {
+  if (phase !== 'solution' || !lastReveal) return;
+  const r = lastReveal;
+  autoStop(false);
+  phase = 'race';
+  $('raceSub').textContent = `tras la pregunta ${r.round}`;
+  setMode('race');
+  $('nextBtn').classList.add('hidden');
+  document.querySelectorAll('.runner .place').forEach((e) => { e.className = 'place hidden'; e.textContent = ''; });
+  // Primero se ve la posición anterior y después avanzan
   setTimeout(() => {
+    sizeLanes();
     players = players.map((p) => ({ ...p, ...(r.players.find((x) => x.id === p.id) || {}) }));
     let anyMove = false;
     r.players.forEach((p) => {
       const res = r.results[p.id];
       const runner = document.querySelector(`.lane[data-id="${p.id}"] .runner`);
       if (!runner || !res) return;
-      runner.querySelector('.done')?.remove();
-      const g = document.createElement('span');
+      const badge = runner.querySelector('.place');
       if (res.correct) {
         anyMove = true;
         runner.style.setProperty('--p', Math.min(p.pos, track) / track);
         runner.classList.add('moving');
         setTimeout(() => runner.classList.remove('moving'), 2300);
-        g.className = 'float-gain';
-        g.textContent = `${res.place}º${res.fastest ? ' ⚡' : ''}`;
+        badge.textContent = `${res.place}º${res.fastest ? ' ⚡' : ''}`;
+        badge.className = 'place' + (res.place === 1 ? ' first' : '');
       } else {
-        g.className = 'float-gain miss';
-        g.textContent = res.answered ? '✖' : '💤';
+        badge.textContent = res.answered ? '✖' : '💤';
+        badge.className = 'place miss';
       }
-      runner.appendChild(g);
-      setTimeout(() => g.remove(), 2700);
     });
     if (anyMove) Sfx.whoosh();
     setTimeout(updateLaneLabels, 2300);
     if (r.finished) {
       lastPodium = r.podium;
-      setTimeout(() => showPodium(r.podium), 3600);
+      setTimeout(() => showPodium(r.podium), 2300 + 5000);     // se ve la llegada y a los 5 s, el podio
     } else {
-      setTimeout(() => $('nextBtn').classList.remove('hidden'), 1200);
+      setTimeout(() => {
+        if (phase !== 'race') return;
+        $('nextBtn').classList.remove('hidden');
+        autoForPhase();
+      }, 1200);
     }
-  }, 1800);
-});
+  }, 500);
+}
 
-$('nextBtn').onclick = () => { $('nextBtn').classList.add('hidden'); socket.emit('host:next'); };
+// Paso a la siguiente pregunta. En automático la cuenta atrás grande ya se ha visto;
+// al pulsar Siguiente a mano se muestra una cuenta atrás de 3 s (también en los móviles).
+function goNextQuestion(fromAuto = false) {
+  if (phase !== 'race') return;
+  phase = 'prep';
+  $('nextBtn').classList.add('hidden');
+  if (fromAuto) { autoStop(false); socket.emit('host:next'); return; }
+  autoStop(false);
+  let n = 3;
+  const el = $('countdown');
+  const step = () => {
+    if (n === 0) { el.classList.add('hidden'); socket.emit('host:next'); return; }
+    el.innerHTML = `<div class="cd-wrap"><div class="cd-label">Siguiente pregunta en</div><span>${n}</span></div>`;
+    el.classList.remove('hidden');
+    socket.emit('host:prepare', { seconds: n });
+    Sfx.tock();
+    n--;
+    setTimeout(step, 1000);
+  };
+  step();
+}
+
+$('nextBtn').onclick = () => {
+  if (phase === 'solution') goRace();
+  else if (phase === 'race') goNextQuestion(false);
+};
 $('skipBtn').onclick = () => socket.emit('host:skip');
-$('endBtn').onclick = () => { if (confirm('¿Terminar la carrera ahora? Ganará quien vaya primero.')) socket.emit('host:end'); };
+$('endBtn').onclick = () => { if (confirm('¿Terminar la carrera ahora? Ganará quien vaya primero.')) { autoStop(); socket.emit('host:end'); } };
 $('muteBtn').onclick = () => { $('muteBtn').textContent = Sfx.toggle() ? '🔇' : '🔊'; };
 document.addEventListener('keydown', (e) => {
   if ((e.key === ' ' || e.key === 'Enter' || e.key === 'ArrowRight') && !$('nextBtn').classList.contains('hidden') && $('game').classList.contains('active')) {
@@ -375,6 +533,7 @@ socket.on('podium', (d) => showPodium(d.players));
 function showPodium(list) {
   if ($('podium').classList.contains('active')) return;
   stopTimer();
+  autoStop();
   show('podium');
   const top = list.slice(0, 3);
   const order = [1, 0, 2].filter((i) => top[i]);
@@ -391,6 +550,7 @@ function showPodium(list) {
 }
 
 $('againBtn').onclick = () => {
+  autoStop();
   socket.emit('host:restart');
   $('podium').classList.remove('active');
   showLobby();

@@ -7,7 +7,7 @@
 > - Alumnado: `…onrender.com` (o escanea el QR)
 
 Juego multijugador en tiempo real para repasar **matemática financiera** (interés simple y compuesto, descuento simple y compuesto) y **contabilidad e IVA** (cuentas del PGC de Pymes, masas patrimoniales y calificación de operaciones de IVA).
-Juegan de 2 a 14 personas a la vez desde el móvil o el ordenador. El profesorado proyecta la carrera en la pantalla grande.
+Juegan de 2 a 40 personas a la vez desde el móvil o el ordenador. El profesorado proyecta la carrera en la pantalla grande.
 
 ## Cómo se juega
 1. Desde **`/profe`**, se eligen los temas, el tiempo por pregunta, la duración de la carrera y el nivel, y se pulsa **Crear partida**.
@@ -95,6 +95,21 @@ Dentro de una misma partida no se repite ninguna cuenta, operación ni pregunta 
 - En **Progresivas**, el nivel sube según los aciertos de quien va en cabeza, respecto al mínimo. Hasta un tercio del mínimo, todas son fáciles. En el tercio central son cada vez más avanzadas. A partir de dos tercios, todas son avanzadas. Por ejemplo, en un Sprint: hasta el 3.er acierto, fáciles; del 4.º al 6.º, mezcladas; desde el 7.º, avanzadas.
 - Cada pregunta muestra su nivel en el proyector y en el móvil.
 - **Rotación de bloques:** se hace una pregunta de cada bloque seleccionado, en orden aleatorio, sin repetir bloque hasta haber preguntado de todos. Después empieza otra vuelta, y nunca sale el mismo bloque dos veces seguidas.
+
+### Desarrollo de cada pregunta
+1. **Pregunta a pantalla completa**, sin la pista, con letra grande para que se lea desde el fondo del aula.
+2. Al acabar el tiempo, o cuando ha respondido todo el mundo: **aciertos y solución**.
+3. **Siguiente** → **carrera a pantalla completa**: los avatares avanzan, y junto a cada uno se ve su puesto de acierto (1.º, 2.º…), sus metros y sus aciertos. Si no caben bien en una columna, los carriles se reparten en dos.
+4. **Siguiente** → aviso grande de **"Siguiente pregunta en 3, 2, 1"**, en el proyector y en los móviles, y empieza la siguiente pregunta.
+
+Si alguien llega al trono, se ve su llegada en la carrera y a los 5 segundos aparece el podio.
+
+### Modo automático
+- Se elige en la configuración (**Manual / Automático**) y se puede activar o desactivar durante la partida con el botón **🤖 Auto**.
+- Hay dos tiempos: el de la **solución** y el de la **carrera**, a elegir entre 5, 8, 10, 15, 20 y 30 s.
+- El botón **Siguiente** muestra la cuenta atrás. Durante la carrera, la cuenta atrás para la siguiente pregunta se ve en grande en el proyector y en los móviles.
+- **⏸️ Pausar / ▶️ Continuar** detiene y reanuda la cuenta atrás.
+- Pulsar **Siguiente** a mano también funciona en automático, y el modo automático sigue activo para las pantallas siguientes.
 
 ### Aspecto: versión oscura o clara
 En la configuración se elige el **aspecto de las pantallas**: **🌙 Oscuro** (por defecto) o **☀️ Claro**. Se aplica al proyector y también a los móviles del alumnado que entra en la partida. La versión clara se ve mejor en aulas con mucha luz o con proyectores poco potentes. La web recuerda la última elección.

@@ -24,9 +24,9 @@
         <summary>👋 ¿Es tu primera vez? Así funciona una partida</summary>
         <ol>
           <li><b>Configura</b> los temas y las opciones de abajo y pulsa <b>Crear partida</b>.</li>
-          <li>En la pantalla aparecerán un <b>código</b> y un <b>QR</b>. El alumnado entra desde el móvil o el ordenador, escribe su nombre y elige un avatar (de 2 a 14 participantes).</li>
+          <li>En la pantalla aparecerán un <b>código</b> y un <b>QR</b>. El alumnado entra desde el móvil o el ordenador, escribe su nombre y elige un avatar (de 2 a 40 participantes).</li>
           <li>Pulsa <b>¡Empezar carrera!</b> Cada pregunta sale a la vez en el proyector y en los móviles, con cuatro opciones y un tiempo límite.</li>
-          <li>Al acabar el tiempo (o cuando todos han respondido) se muestra la <b>solución</b> y los que han acertado <b>avanzan en la pista</b>. Pulsa <b>Siguiente</b> (o la barra espaciadora) cuando quieras pasar a la siguiente pregunta.</li>
+          <li>Al acabar el tiempo (o cuando todos han respondido) se muestran los <b>aciertos y la solución</b>. Pulsa <b>Siguiente</b> (o la barra espaciadora) y verás la <b>carrera a pantalla completa</b>, con lo que ha avanzado cada participante. Vuelve a pulsar <b>Siguiente</b> para pasar a la siguiente pregunta. Con el <b>modo automático</b> la partida avanza sola.</li>
           <li>Gana quien llegue antes al <b>trono 👑</b>. Con el botón <b>Terminar</b> puedes cerrar la carrera en cualquier momento: sale el podio con las posiciones de ese momento.</li>
         </ol>
       </details>
@@ -120,6 +120,32 @@
           <p class="help">Se aplica a todos los bloques. <b>Fácil:</b> solo preguntas básicas. <b>Progresivas:</b> empieza con preguntas fáciles y sube a avanzadas a medida que quien va en cabeza suma aciertos. <b>Avanzada:</b> solo preguntas avanzadas.</p>
         </div>
       </div>
+      <div class="row3 auto-row">
+        <div class="field">
+          <label>🤖 Avance automático</label>
+          <div class="seg" id="autoSeg">
+            <input type="radio" name="auto" id="auto-off" value="off" checked><label for="auto-off">Manual</label>
+            <input type="radio" name="auto" id="auto-on" value="on"><label for="auto-on">Automático</label>
+          </div>
+          <p class="help">En <b>manual</b>, la partida avanza cuando pulsas <b>Siguiente</b>. En <b>automático</b>, avanza sola pasados los segundos que elijas. Durante la partida puedes activarlo, desactivarlo o ponerlo en pausa, y pulsar Siguiente cuando quieras.</p>
+        </div>
+        <div class="field">
+          <label>💡 Tiempo para ver la solución</label>
+          <select id="autoSol">
+            <option value="5">5 s</option><option value="8">8 s</option><option value="10">10 s</option>
+            <option value="15" selected>15 s</option><option value="20">20 s</option><option value="30">30 s</option>
+          </select>
+          <p class="help">En modo automático, segundos que se muestran los aciertos y la solución antes de pasar a la carrera.</p>
+        </div>
+        <div class="field">
+          <label>🏁 Tiempo para ver la carrera</label>
+          <select id="autoRace">
+            <option value="5">5 s</option><option value="8" selected>8 s</option><option value="10">10 s</option>
+            <option value="15">15 s</option><option value="20">20 s</option><option value="30">30 s</option>
+          </select>
+          <p class="help">En modo automático, segundos que se ve la carrera. Durante ese tiempo aparece en grande, también en los móviles, la cuenta atrás para la siguiente pregunta.</p>
+        </div>
+      </div>
       <button id="createBtn" class="btn pink big">🚀 Crear partida</button>
       <p class="muted small">En matemática financiera se usa el año comercial de 360 días. Cada pregunta indica su nivel (🟢 fácil o 🔴 avanzada) en el proyector y en los móviles.</p>
     </div>
@@ -140,7 +166,7 @@
     </div>
     <div class="lobby-side">
       <div class="crown-sm">👑</div><h1 class="logo">SKILLS<br>REY DON GARCÍA</h1>
-      <div class="count-big"><span id="playerCount">0</span><small>/ 14 participantes</small></div>
+      <div class="count-big"><span id="playerCount">0</span><small>/ 40 participantes</small></div>
       <button id="startBtn" class="btn pink big" disabled>🏁 ¡Empezar carrera!</button>
       <div id="startHint" class="muted">Se necesitan al menos 2 participantes</div>
     </div>
@@ -157,7 +183,9 @@
     <div class="spacer"></div>
     <button class="btn ghost sm" id="muteBtn" title="Sonido">🔊</button>
     <button class="btn ghost sm" id="skipBtn">⏩ Cerrar tiempo</button>
-    <button class="btn yellow sm hidden" id="nextBtn">Siguiente ▶</button>
+    <button class="btn ghost sm" id="autoBtn" title="Activar o desactivar el avance automático">🤖 Auto: <b id="autoState">No</b></button>
+    <button class="btn ghost sm hidden" id="pauseBtn" title="Pausar o continuar el avance automático">⏸️ Pausar</button>
+    <button class="btn yellow sm hidden" id="nextBtn">Siguiente ▶<span id="nextCountSmall"></span></button>
     <button class="btn ghost sm" id="endBtn">🏁 Terminar</button>
   </header>
 
@@ -180,6 +208,12 @@
       <div class="ex-fast" id="exFast"></div>
     </div>
   </div>
+
+  <div class="race-head" id="raceHead">
+    <h2 class="race-title">🏁 Así va la carrera <span class="muted" id="raceSub"></span></h2>
+    <div class="race-count hidden" id="raceCount">Siguiente pregunta en <b id="raceCountNum">8</b><span class="rc-paused hidden" id="raceCountPaused">⏸️ en pausa</span></div>
+  </div>
+  <div class="next-count hidden" id="nextCount"><span class="nc-label">Siguiente pregunta en</span><span class="nc-num" id="nextCountNum">5</span></div>
 
   <div class="track card" id="track">
     <div class="finish"><span>👑 TRONO</span></div>

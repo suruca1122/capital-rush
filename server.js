@@ -9,7 +9,7 @@ const { generateQuestion, TOPICS, shuffle } = require('./questions');
 
 const PORT = process.env.PORT || 3000;
 const TRACK = 1000;           // longitud de la pista (metros)
-const MAX_PLAYERS = 14;
+const MAX_PLAYERS = 40;
 const MIN_PLAYERS = 2;
 
 const app = express();
@@ -236,6 +236,12 @@ io.on('connection', (socket) => {
     emitLobby(room);
     nextQuestion(room);
     cb && cb({ ok: true });
+  });
+  // Aviso «Siguiente pregunta en N» para los móviles (lo marca la pantalla del profesorado)
+  socket.on('host:prepare', (d) => {
+    const room = hostRoom(); if (!room || room.state !== 'reveal') return;
+    const seconds = Math.max(0, Math.min(60, Math.round(Number((d || {}).seconds) || 0)));
+    io.to(room.code).except(room.hostRoom).emit('prepare', { seconds, paused: !!(d || {}).paused, cancel: !!(d || {}).cancel });
   });
   socket.on('host:next', () => { const room = hostRoom(); if (room && room.state === 'reveal') nextQuestion(room); });
   socket.on('host:skip', () => { const room = hostRoom(); if (room && room.state === 'question') reveal(room); });

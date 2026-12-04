@@ -104,3 +104,16 @@ body.light .res-gain { text-shadow: none; }
 /* ---------- Selector de aspecto ---------- */
 .theme-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 .theme-row .help { margin: 0; flex: 1; min-width: 200px; }
+
+/* Fases y modo automático (versión clara) */
+body.light .next-count { background: #ffffffe6; box-shadow: 0 10px 40px #d01f9640; }
+body.light .nc-num { color: var(--pink); text-shadow: 0 4px 0 #fff, 0 8px 24px #d01f9640; }
+body.light .runner .place { color: #fff; }
+body.light .runner .place.first { color: #2a1650; box-shadow: none; }
+body.light .lanes.two .lane { border-bottom-color: #2a16501f; }
+body.light #autoBtn.on { color: #fff; box-shadow: none; }
+body.light .prep { background: #ffffffd9; }
+body.light .prep-num { color: var(--pink); text-shadow: 0 4px 0 #fff, 0 8px 24px #d01f9640; }
+body.light .race-count { background: #d01f9612; }
+body.light .race-count b { color: var(--pink); text-shadow: none; }
+body.light .runner .place.miss { color: var(--red); }
