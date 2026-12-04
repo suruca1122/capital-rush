@@ -104,6 +104,9 @@ Dentro de una misma partida no se repite ninguna cuenta, operación ni pregunta 
 
 Si alguien llega al trono, se ve su llegada en la carrera y a los 5 segundos aparece el podio.
 
+### Pantallas del alumnado
+En el móvil y en el ordenador, la pregunta y el resultado aprovechan todo el espacio. La letra crece todo lo que cabe, con interlineado y separaciones proporcionales, y nunca baja del tamaño mínimo de lectura. Si una pregunta muy larga no cabe en un móvil pequeño, se puede desplazar en lugar de reducir la letra. En el ordenador, la pantalla se ensancha y las opciones se colocan en dos columnas.
+
 ### Modo automático
 - Se elige en la configuración (**Manual / Automático**) y se puede activar o desactivar durante la partida con el botón **🤖 Auto**.
 - Hay dos tiempos: el de la **solución** y el de la **carrera**, a elegir entre 5, 8, 10, 15, 20 y 30 s.

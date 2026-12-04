@@ -96,3 +96,45 @@ h2 { font-family: var(--title); margin: 0; font-size: 1.5rem; }
 .prep-num { font-family: var(--title); font-weight: 900; font-size: 9rem; line-height: 1; color: #fff; text-shadow: 0 0 30px var(--pink), 0 0 60px var(--pink); }
 .prep.paused .prep-num { opacity: 0.35; }
 .prep-paused { font-weight: 800; color: var(--yellow); font-size: 1.2rem; }
+
+/* =====================================================================
+   PANTALLAS DEL ALUMNADO: letra según el espacio disponible
+   (--ps en la pregunta y --rs en el resultado los calcula fitPlayer;
+   interlineado y separaciones proporcionales para que no quede apelotonado)
+   ===================================================================== */
+#question { --ps: 1; gap: max(10px, calc(var(--ps) * 12px)); }
+#question .q-head { gap: max(8px, calc(var(--ps) * 8px)); }
+#question .chip { font-size: calc(var(--ps) * 14px); }
+#question .p-topic { font-size: calc(var(--ps) * 15px); }
+#question .p-level { font-size: calc(var(--ps) * 12px); }
+#question .p-time { font-size: calc(var(--ps) * 26px); }
+#question .tbar { height: max(8px, calc(var(--ps) * 9px)); }
+#question .p-text { font-size: calc(var(--ps) * 22px - 4px); line-height: 1.45; padding: 0.85em 1em; }   /* 18 px al mínimo; crece más rápido que las opciones */
+#question .p-text .sub { margin-top: 0.5em; }
+#question .p-text .xl-sheet { font-size: 0.8em; }
+#question .p-opts { gap: max(10px, calc(var(--ps) * 12px)); }
+#question .p-opt { font-size: calc(var(--ps) * 19px); padding: 0.7em 0.8em; gap: 0.65em; line-height: 1.3; }
+#question .p-opts.long .p-opt { font-size: calc(var(--ps) * 16px); line-height: 1.3; }
+#question .p-opt > span:last-child { min-width: 0; overflow-wrap: anywhere; }
+
+#result { --rs: 1; gap: max(10px, calc(var(--rs) * 12px)); }
+#result .res-ico { font-size: calc(var(--rs) * 90px); line-height: 1; }
+#result .res-title { font-size: calc(var(--rs) * 30px); }
+#result .res-gain { font-size: calc(var(--rs) * 40px); }
+#result.ko .res-gain { font-size: calc(var(--rs) * 19px); }
+#result .res-fast { font-size: calc(var(--rs) * 17px); }
+#result .res-card { padding: 0.9em 1em; font-size: calc(var(--rs) * 16px); }
+#result .res-card .muted { font-size: 0.9em; }
+#result .res-correct { font-size: 1.4em; line-height: 1.3; margin: 0.25em 0 0.5em; }
+#result .res-steps { font-size: 1em; line-height: 1.55; }
+#result .mt-info { font-size: calc(var(--rs) * 16px); }
+#result .mt-me { font-size: calc(var(--rs) * 34px); }
+
+/* En el ordenador: más ancho y opciones en dos columnas */
+@media (min-width: 900px) {
+  .player .screen { max-width: min(1200px, 94vw); }
+  #question .p-opts { grid-template-columns: 1fr 1fr; }
+  #result .res-card { max-width: 1000px; }
+}
+/* Si a tamaño mínimo no cabe todo, la pantalla se puede desplazar */
+#question.fit, #result.fit { height: 100dvh; min-height: 0; overflow: hidden; }

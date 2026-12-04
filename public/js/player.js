@@ -100,6 +100,7 @@ socket.on('question', (q) => {
   $('pOpts').innerHTML = q.options.map((o, i) => `<button class="p-opt opt-${LETTERS[i]}" data-i="${i}"><span class="letter">${LETTERS[i]}</span><span>${o}</span></button>`).join('');
   show('question');
   window.scrollTo(0, 0);
+  requestAnimationFrame(fitPlayer); setTimeout(fitPlayer, 400);
   runTimer(q.duration, q.remaining);
   if (navigator.vibrate) navigator.vibrate(80);
 });
@@ -186,6 +187,7 @@ socket.on('result', (r) => {
   $('mtPos').textContent = `${r.position}º de ${r.total}`;
   $('mtMeters').textContent = `${r.pos} / ${r.track} m · ${r.correctCount}/${r.goal} ✔`;
   show('result');
+  requestAnimationFrame(fitPlayer); setTimeout(fitPlayer, 400);
   requestAnimationFrame(() => requestAnimationFrame(() => {
     $('mtFill').style.transition = ''; $('mtMe').style.transition = '';
     $('mtFill').style.width = toPct + '%'; $('mtMe').style.left = toPct + '%';
@@ -206,3 +208,39 @@ function showFinal(position, total) {
 }
 
 const pickOne = (a) => a[Math.floor(Math.random() * a.length)];
+
+// ---------- Tamaño de letra según el espacio disponible ----------
+// Busca el mayor factor de escala con el que la pantalla entera cabe sin desplazarse.
+// Si ni al mínimo cabe, se deja la pantalla desplazable.
+function bestScale(min, max, fits) {
+  if (!fits(min)) return null;
+  let lo = min, hi = max;
+  for (let i = 0; i < 14; i++) { const mid = (lo + hi) / 2; if (fits(mid)) lo = mid; else hi = mid; }
+  return lo;
+}
+function fitScreen(screen, varName, lastSel, maxK) {
+  if (!screen.classList.contains('active')) return;
+  screen.classList.add('fit');
+  const fits = (k) => {
+    screen.style.setProperty(varName, k);
+    const last = screen.querySelector(lastSel);
+    const bottom = last ? last.getBoundingClientRect().bottom : 0;
+    const wideOk = [...screen.querySelectorAll('.p-opt, .p-text, .res-card')].every((e) => e.scrollWidth <= e.clientWidth + 1);
+    return bottom <= window.innerHeight - 14 && wideOk;
+  };
+  // Mínimo 1 = el tamaño que tenía antes: si no cabe ni así, mejor desplazar que leer letra pequeña
+  const k = bestScale(1, Math.max(1.05, maxK), fits);
+  if (k === null) { screen.classList.remove('fit'); screen.style.setProperty(varName, 1); return; }
+  let v = Math.floor(k * 0.98 * 1000) / 1000;                 // a la baja y con margen
+  for (let i = 0; i < 8 && !fits(v) && v > 1; i++) v = Math.max(1, Math.round(v * 0.95 * 1000) / 1000);
+  if (!fits(v)) { screen.classList.remove('fit'); v = 1; }
+  screen.style.setProperty(varName, v);
+}
+function fitPlayer() {
+  const h = window.innerHeight;
+  // Topes: el enunciado no pasa del 5,5 % de la altura ni el resultado se vuelve desproporcionado
+  fitScreen($("question"), "--ps", ".p-opts", Math.min((h * 0.055) / 19.5, 3));
+  fitScreen($('result'), '--rs', '.mini-track', Math.min((h * 0.05) / 16, 2.6));
+}
+window.addEventListener('resize', () => requestAnimationFrame(fitPlayer));
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => fitPlayer());
