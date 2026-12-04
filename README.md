@@ -97,7 +97,7 @@ Dentro de una misma partida no se repite ninguna cuenta, operación ni pregunta 
 - **Rotación de bloques:** se hace una pregunta de cada bloque seleccionado, en orden aleatorio, sin repetir bloque hasta haber preguntado de todos. Después empieza otra vuelta, y nunca sale el mismo bloque dos veces seguidas.
 
 ### Desarrollo de cada pregunta
-1. **Pregunta a pantalla completa**, sin la pista, con letra grande para que se lea desde el fondo del aula.
+1. **Pregunta a pantalla completa**, sin la pista. La letra crece todo lo que permite el espacio, para que se lea desde el fondo del aula, sin que el texto quede apelotonado ni se corte.
 2. Al acabar el tiempo, o cuando ha respondido todo el mundo: **aciertos y solución**.
 3. **Siguiente** → **carrera a pantalla completa**: los avatares avanzan, y junto a cada uno se ve su puesto de acierto (1.º, 2.º…), sus metros y sus aciertos. Si no caben bien en una columna, los carriles se reparten en dos.
 4. **Siguiente** → aviso grande de **"Siguiente pregunta en 3, 2, 1"**, en el proyector y en los móviles, y empieza la siguiente pregunta.

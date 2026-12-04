@@ -246,7 +246,7 @@ function setMode(mode) {
 
 // ---------- Modo automático ----------
 const auto = {
-  on: false, paused: false, sol: 15, race: 8,
+  on: false, paused: false, sol: 10, race: 10,
   timer: null, remaining: 0, onDone: null, big: false, lastSent: null,
 };
 (function loadAuto() {
@@ -261,8 +261,8 @@ const auto = {
 })();
 function readAutoSettings() {
   auto.on = (document.querySelector('input[name="auto"]:checked') || {}).value === 'on';
-  auto.sol = Number($('autoSol').value) || 15;
-  auto.race = Number($('autoRace').value) || 8;
+  auto.sol = Number($('autoSol').value) || 10;
+  auto.race = Number($('autoRace').value) || 10;
   try { localStorage.setItem('cr-auto', JSON.stringify({ on: auto.on, sol: auto.sol, race: auto.race })); } catch (e) {}
   renderAutoBtn();
 }
@@ -375,21 +375,51 @@ socket.on('question', (q) => {
   $('nextBtn').classList.add('hidden');
   $('skipBtn').classList.remove('hidden');
   requestAnimationFrame(fitQuestion);
+  setTimeout(fitQuestion, 450);
   startTimer(q.duration, q.remaining);
   Sfx.whoosh();
 });
 
-// Ajusta el tamaño de letra del enunciado para que la pregunta y las opciones quepan en el panel
+// Ajusta el tamaño de la letra de la pregunta al espacio disponible: crece todo lo que quepa (para que se lea
+// desde lejos) y se reduce si no cabe. Busca el mayor factor de escala con el que todo entra con holgura.
+const BASE_TEXT = 30, BASE_OPT = 24, BASE_FORMULA = 28;
+function bestScale(min, max, fits) {
+  if (!fits(min)) return min;
+  let lo = min, hi = max;
+  for (let i = 0; i < 14; i++) { const mid = (lo + hi) / 2; if (fits(mid)) lo = mid; else hi = mid; }
+  return lo;
+}
 function fitQuestion() {
-  const main = document.querySelector('.q-main'), txt = $('qText');
+  const g = $('game'), main = document.querySelector('.q-main'), txt = $('qText');
   txt.style.fontSize = '';
-  if (!$('game').classList.contains('mode-question')) return;
-  const overflow = () => {
-    const bottom = Math.max(...[...document.querySelectorAll('.q-opt')].map((e) => e.getBoundingClientRect().bottom));
-    return bottom > main.getBoundingClientRect().bottom - 4 || txt.scrollHeight > txt.clientHeight + 2;
+  if (!g.classList.contains('mode-question')) return;
+  if (window.innerWidth <= 820) { main.style.setProperty('--qs', 1); $('explain').style.setProperty('--es', 1); return; }
+  // 1) Primero el panel de la solución (su tamaño no debe cambiar después el espacio de la pregunta)
+  const ex = $('explain');
+  if (!ex.classList.contains('hidden')) {
+    const exFits = (k) => { ex.style.setProperty('--es', k); return ex.scrollHeight <= ex.clientHeight + 1 && ex.scrollWidth <= ex.clientWidth + 1; };
+    const k = Math.floor(bestScale(0.35, Math.max(0.6, (window.innerHeight * 0.055) / BASE_FORMULA), exFits) * 0.98 * 1000) / 1000;
+    ex.style.setProperty('--es', k);
+    ex.classList.toggle('scroll', !exFits(k));     // último recurso: se puede desplazar en lugar de cortarse
+  }
+  // 2) Después, la pregunta y las opciones
+  const opts = [...document.querySelectorAll('.q-opt')];
+  const fits = (k) => {
+    main.style.setProperty('--qs', k);
+    const gap = Math.max(14, k * 18);                // separación mínima entre enunciado y opciones
+    const mb = main.getBoundingClientRect().bottom;
+    const ob = Math.max(...opts.map((e) => e.getBoundingClientRect().bottom));
+    const inner = txt.firstElementChild;
+    const textOk = txt.scrollHeight <= txt.clientHeight + 1 && (!inner || inner.getBoundingClientRect().height <= txt.clientHeight - gap);
+    const wideOk = opts.every((e) => e.scrollWidth <= e.clientWidth + 1);   // nada cortado por la derecha
+    return ob <= mb - 12 && textOk && wideOk;
   };
-  let size = parseFloat(getComputedStyle(txt).fontSize);
-  for (let i = 0; i < 25 && overflow() && size > 11; i++) { size *= 0.92; txt.style.fontSize = size + 'px'; }
+  // Topes: el enunciado no pasa del 7,5 % de la altura de la pantalla ni las opciones del 6 %
+  const max = Math.min((window.innerHeight * 0.075) / BASE_TEXT, (window.innerHeight * 0.06) / BASE_OPT);
+  let k = Math.floor(bestScale(0.35, Math.max(0.6, max), fits) * 0.98 * 1000) / 1000;   // a la baja y con margen
+  // Comprobación final con el valor aplicado: si aun así no cabe, se reduce un poco más
+  for (let i = 0; i < 12 && !fits(k) && k > 0.35; i++) k = Math.round(k * 0.95 * 1000) / 1000;
+  main.style.setProperty('--qs', k);
 }
 window.addEventListener('resize', () => { if ($('game').classList.contains('active')) fitQuestion(); });
 
@@ -440,6 +470,7 @@ socket.on('reveal', (r) => {
   $('exFast').innerHTML = n ? `✅ <b>${n} de ${of}</b> ${n === 1 ? 'ha acertado' : 'han acertado'}. Pulsa <b>Siguiente</b> para ver la carrera.` : '😱 ¡Nadie ha acertado!';
   $('explain').classList.remove('hidden');
   requestAnimationFrame(fitQuestion);
+  setTimeout(fitQuestion, 450);   // de nuevo, cuando la pantalla ha terminado de recolocarse
   Sfx.reveal();
   $('nextBtn').classList.remove('hidden');
   autoForPhase();
