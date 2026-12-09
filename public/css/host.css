@@ -442,3 +442,9 @@
 #game.mode-question .ex-formula code.xl, #game.mode-question .ex-steps code.xl { white-space: normal; word-break: break-word; }
 #game .ex-fast { display: block; }
 #game.mode-question .q-opt > span:nth-child(3) { min-width: 0; overflow-wrap: anywhere; }
+/* Siete bloques sueltos: 4 en la primera fila y 3 en la segunda, ocupando todo el ancho */
+@media (min-width: 821px) {
+  .topic-row3 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .topic-row3 > div { grid-column: span 3; }
+  .topic-row3 > div:nth-child(n+5) { grid-column: span 4; }
+}

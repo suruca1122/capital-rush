@@ -35,7 +35,7 @@ Llegar al trono exige, como mínimo, los aciertos elegidos, y solo se consigue c
 
 ### Contenido de las preguntas
 
-En la configuración puedes elegir cualquier combinación de temas. Los botones rápidos marcan solo un grupo (*Matemática financiera*, *Contabilidad e IVA*, *Recursos Humanos*, *Comunicación y Marketing* u *Ofimática*) o *Todos*.
+En la configuración puedes elegir cualquier combinación de temas. Los botones rápidos marcan solo un grupo (*Matemática financiera*, *Contabilidad e IVA*, *Recursos Humanos*, *FOL / Empleabilidad*, *Temas jurídicos*, *Comunicación y Marketing*, *Compraventa*, *Logística* u *Ofimática*) o *Todos*.
 
 #### Matemática financiera
 Todas se generan con **datos aleatorios**, así que nunca se repiten. Los distractores son **errores típicos**: confundir simple con compuesto, comercial con racional, no pasar meses o días a años, usar 365 días…
@@ -67,6 +67,16 @@ Niveles en contabilidad e IVA:
 | Tema | Preguntas |
 |---|---|
 | 👥 Recursos Humanos | **Teoría** sobre contratos (modalidades tras la reforma laboral de 2021, período de prueba, indemnizaciones, descansos, vacaciones, encadenamiento) y nóminas (estructura, devengos, deducciones, bases y tipos de cotización). **Casos prácticos:** elegir el contrato adecuado y clasificar conceptos de la nómina (percepción salarial, no salarial, deducción o cotización de la empresa). **Cálculos de nómina** con datos aleatorios: líquido, prorrata de pagas extra, IRPF, bases de cotización, cuota por contingencias comunes y desempleo. |
+
+#### FOL / Itinerario personal para la empleabilidad
+| Tema | Contenido |
+|---|---|
+| 🦺 FOL / Itinerario personal para la empleabilidad | **Teoría** sobre prevención de riesgos (ley, EPI, primeros auxilios, delegados y comité de seguridad y salud, modalidades preventivas), jornada y permisos, Seguridad Social y prestaciones, representación y conflictos colectivos (convenio, huelga, plazos de reclamación), búsqueda de empleo (Europass, entrevista, método STAR, DAFO personal) y trabajo en equipo (mediación, arbitraje, asertividad, fases del equipo, roles de Belbin).<br>**Casos para clasificar:** tipo de riesgo (seguridad, higiénico, ergonómico o psicosocial), tipo de contingencia (accidente de trabajo, enfermedad profesional, accidente no laboral o enfermedad común), señales de seguridad, prestación de la Seguridad Social que corresponde y representación del personal según la plantilla.<br>**Cálculos con datos aleatorios** (sobre todo en nivel avanzado): vacaciones proporcionales, horas extra, tasas de paro y de actividad, baja por enfermedad común y por accidente de trabajo, duración y cuantía del paro e indemnizaciones por despido o fin de contrato.<br>También incluye preguntas de **contratos y nóminas** del bloque de Recursos Humanos. |
+
+#### Temas jurídicos
+| Tema | Contenido |
+|---|---|
+| 🏛️ Temas jurídicos | **Teoría** sobre fuentes del derecho y jerarquía normativa, organización del Estado y de la UE, procedimiento administrativo (Ley 39/2015, plazos, silencio, recursos), formas jurídicas de empresa, contratos y obligaciones, derechos de las personas consumidoras y protección de datos y firma electrónica.<br>**Casos para clasificar:** orden jurisdiccional (civil, penal, contencioso-administrativo o social), tipo de norma, forma jurídica más adecuada y derecho de protección de datos que se ejerce.<br>**Cálculos con datos aleatorios** (sobre todo en nivel avanzado): último día de un plazo administrativo en días hábiles o en meses, plazo de desistimiento de una compra online, fin de la garantía legal, desembolso mínimo de una sociedad anónima y dotación a la reserva legal. |
 
 #### Comunicación y Marketing
 | Tema | Preguntas |
@@ -169,6 +179,8 @@ questions.js     generador de preguntas de matemática financiera
 content.js       bancos de preguntas: cuentas del PGC Pymes, masas patrimoniales e IVA
 excel.js         bloque Funciones de Excel (teoría y cálculo con mini hoja)
 rrhh.js          bloque Recursos Humanos (contratos y nóminas)
+fol.js           bloque FOL / Itinerario personal para la empleabilidad
+juridico.js      bloque Temas jurídicos
 marketing.js     bloque Comunicación y Marketing
 analisis.js      análisis patrimonial, financiero y económico del balance (bloque de masas patrimoniales)
 compraventa.js   bloque Compraventa (márgenes, facturas, punto muerto, contrato y empresas)

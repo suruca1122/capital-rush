@@ -3,6 +3,8 @@ const { excelGens } = require('./excel');
 const { rrhhGens } = require('./rrhh');
 const { marketingGens } = require('./marketing');
 const { compraventaGens } = require('./compraventa');
+const { folGens } = require('./fol');
+const { juridicoGens } = require('./juridico');
 const { logisticaGens } = require('./logistica');
 const { analysisTheory, analysisCalc } = require('./analisis');
 
@@ -479,6 +481,8 @@ const TOPICS = {
   masses: { name: 'Masas patrimoniales y análisis del balance', icon: '⚖️', color: '#b388ff', gens: [...massGens, ...massGens, analysisTheory, analysisCalc], group: 'cont' },
   iva: { name: 'Operaciones de IVA', icon: '🧾', color: '#ff5d73', gens: ivaGens, group: 'cont' },
   rrhh: { name: 'Recursos Humanos', icon: '👥', color: '#4dabf7', gens: rrhhGens, group: 'rrhh' },
+  fol: { name: 'FOL / Itinerario personal para la empleabilidad', icon: '🦺', color: '#3bc9db', gens: folGens, group: 'fol' },
+  juridico: { name: 'Temas jurídicos', icon: '🏛️', color: '#e8b86d', gens: juridicoGens, group: 'jur' },
   marketing: { name: 'Comunicación y Marketing', icon: '📣', color: '#f783ac', gens: marketingGens, group: 'mkt' },
   compraventa: { name: 'Compraventa', icon: '🛒', color: '#ffa94d', gens: compraventaGens, group: 'cv' },
   logistica: { name: 'Logística', icon: '📦', color: '#a9e34b', gens: logisticaGens, group: 'lg' },

@@ -36,6 +36,8 @@ fetch('/api/info').then((r) => r.json()).then((d) => {
   $('topicPickFin').innerHTML = entries.filter(([, t]) => t.group === 'fin').map(tile).join('');
   $('topicPickCont').innerHTML = entries.filter(([, t]) => t.group === 'cont').map(tile).join('');
   $('topicPickRrhh').innerHTML = entries.filter(([, t]) => t.group === 'rrhh').map(tile).join('');
+  $('topicPickFol').innerHTML = entries.filter(([, t]) => t.group === 'fol').map(tile).join('');
+  $('topicPickJur').innerHTML = entries.filter(([, t]) => t.group === 'jur').map(tile).join('');
   $('topicPickMkt').innerHTML = entries.filter(([, t]) => t.group === 'mkt').map(tile).join('');
   $('topicPickCv').innerHTML = entries.filter(([, t]) => t.group === 'cv').map(tile).join('');
   $('topicPickLg').innerHTML = entries.filter(([, t]) => t.group === 'lg').map(tile).join('');
