@@ -35,7 +35,7 @@ Llegar al trono exige, como mínimo, los aciertos elegidos, y solo se consigue c
 
 ### Contenido de las preguntas
 
-En la configuración puedes elegir cualquier combinación de temas. Los botones rápidos marcan solo un grupo (*Matemática financiera*, *Contabilidad e IVA*, *Recursos Humanos*, *FOL / Empleabilidad*, *Temas jurídicos*, *Comunicación y Marketing*, *Compraventa*, *Logística* u *Ofimática*) o *Todos*.
+En la configuración puedes elegir cualquier combinación de temas. Los botones rápidos marcan solo un grupo (*Matemática financiera*, *Contabilidad e IVA*, *Recursos Humanos*, *FOL / Empleabilidad*, *Documentación jurídica*, *Comunicación y Marketing*, *Compraventa*, *Logística* u *Ofimática*) o *Todos*.
 
 #### Matemática financiera
 Todas se generan con **datos aleatorios**, así que nunca se repiten. Los distractores son **errores típicos**: confundir simple con compuesto, comercial con racional, no pasar meses o días a años, usar 365 días…
@@ -73,10 +73,10 @@ Niveles en contabilidad e IVA:
 |---|---|
 | 🦺 FOL / Itinerario personal para la empleabilidad | **Teoría** sobre prevención de riesgos (ley, EPI, primeros auxilios, delegados y comité de seguridad y salud, modalidades preventivas), jornada y permisos, Seguridad Social y prestaciones, representación y conflictos colectivos (convenio, huelga, plazos de reclamación), búsqueda de empleo (Europass, entrevista, método STAR, DAFO personal) y trabajo en equipo (mediación, arbitraje, asertividad, fases del equipo, roles de Belbin).<br>**Casos para clasificar:** tipo de riesgo (seguridad, higiénico, ergonómico o psicosocial), tipo de contingencia (accidente de trabajo, enfermedad profesional, accidente no laboral o enfermedad común), señales de seguridad, prestación de la Seguridad Social que corresponde y representación del personal según la plantilla.<br>**Cálculos con datos aleatorios** (sobre todo en nivel avanzado): vacaciones proporcionales, horas extra, tasas de paro y de actividad, baja por enfermedad común y por accidente de trabajo, duración y cuantía del paro e indemnizaciones por despido o fin de contrato.<br>También incluye preguntas de **contratos y nóminas** del bloque de Recursos Humanos. |
 
-#### Temas jurídicos
+#### Gestión de la documentación jurídica y empresarial
 | Tema | Contenido |
 |---|---|
-| 🏛️ Temas jurídicos | **Teoría** sobre fuentes del derecho y jerarquía normativa, organización del Estado y de la UE, procedimiento administrativo (Ley 39/2015, plazos, silencio, recursos), formas jurídicas de empresa, contratos y obligaciones, derechos de las personas consumidoras y protección de datos y firma electrónica.<br>**Casos para clasificar:** orden jurisdiccional (civil, penal, contencioso-administrativo o social), tipo de norma, forma jurídica más adecuada y derecho de protección de datos que se ejerce.<br>**Cálculos con datos aleatorios** (sobre todo en nivel avanzado): último día de un plazo administrativo en días hábiles o en meses, plazo de desistimiento de una compra online, fin de la garantía legal, desembolso mínimo de una sociedad anónima y dotación a la reserva legal. |
+| 🏛️ Gestión de la documentación jurídica y empresarial | Recorre las 12 unidades del módulo, con preguntas fáciles y avanzadas en todas.<br>**Teoría:** derecho público y privado, fuentes y jerarquía normativa, elaboración de las leyes y bases de datos jurídicas; constitución de sociedades (certificación negativa, escritura, registros, CIRCE); libros, juntas, actas y depósito de cuentas; contratos privados, contratación electrónica, firma y factura electrónica; Gobierno y Administración General del Estado; comunidades autónomas y entidades locales; Unión Europea; acto administrativo, notificación y plazos; procedimiento y silencio administrativo; revisión de oficio, recursos y jurisdicción contencioso-administrativa; documentos ante la Administración y administración electrónica; contratación del sector público; protección de datos. Incluye preguntas sobre **La Rioja** (Estatuto, Parlamento, BOR, comunidad uniprovincial, concejo abierto).<br>**Casos para clasificar:** rama del derecho, orden jurisdiccional, tipo de norma, forma jurídica, dónde se hace cada trámite de constitución, contrato civil o mercantil, tipo de órgano de la Administración, competencia del Estado, la comunidad o el municipio, tipo de documento administrativo, tipo de contrato público y derecho de protección de datos.<br>**Cálculos con datos aleatorios** (sobre todo en nivel avanzado): último día de un plazo en días hábiles o en meses, ampliación máxima y tramitación de urgencia, conservación de libros, desembolso mínimo de una SA, reserva legal, garantía definitiva y si un contrato puede ser menor. |
 
 #### Comunicación y Marketing
 | Tema | Preguntas |
@@ -180,7 +180,7 @@ content.js       bancos de preguntas: cuentas del PGC Pymes, masas patrimoniales
 excel.js         bloque Funciones de Excel (teoría y cálculo con mini hoja)
 rrhh.js          bloque Recursos Humanos (contratos y nóminas)
 fol.js           bloque FOL / Itinerario personal para la empleabilidad
-juridico.js      bloque Temas jurídicos
+juridico.js      bloque Gestión de la documentación jurídica y empresarial
 marketing.js     bloque Comunicación y Marketing
 analisis.js      análisis patrimonial, financiero y económico del balance (bloque de masas patrimoniales)
 compraventa.js   bloque Compraventa (márgenes, facturas, punto muerto, contrato y empresas)

@@ -1,4 +1,4 @@
-// Bloque "Temas jurídicos": fuentes del derecho, organización del Estado y de la UE, procedimiento
+// Bloque "Gestión de la documentación jurídica y empresarial": fuentes del derecho, organización del Estado y de la UE, procedimiento
 // administrativo, formas jurídicas de empresa, contratos, consumo y protección de datos.
 const { pick, makeOptions, bankGen, classifyGen } = require('./bank-utils');
 
@@ -98,14 +98,6 @@ const theory = bankGen('jur', [
   ['a', 'Contratos', '¿Cuándo es mercantil una compraventa según el Código de Comercio?', 'Cuando se compran cosas muebles para revenderlas con ánimo de lucro', ['Siempre que intervenga una empresa', 'Cuando el precio supera los 3.000 €', 'Cuando se firma ante notario'], 'Lo establece el artículo 325 del Código de Comercio.'],
   ['a', 'Contratos', '¿Qué plazo general de prescripción tienen las acciones personales que no tienen un plazo especial?', '5 años', ['15 años', '1 año', '20 años'], 'Se redujo de 15 a 5 años en 2015.'],
   ['a', 'Contratos', '¿Qué forma de extinción de las obligaciones se produce cuando dos personas son deudoras y acreedoras recíprocamente?', 'La compensación', ['La condonación', 'La confusión', 'La novación'], 'La confusión se da cuando acreedor y deudor pasan a ser la misma persona.'],
-  // ---- Consumo (fácil) ----
-  ['b', 'Consumo', '¿Cuántos días tiene una persona consumidora para desistir de una compra por internet sin dar explicaciones?', '14 días naturales', ['7 días', '30 días', '3 días hábiles'], 'Se cuentan desde que recibe el producto.'],
-  ['b', 'Consumo', '¿Qué garantía legal tienen los productos nuevos que compra una persona consumidora?', '3 años', ['1 año', '2 años', '6 meses'], 'Desde 2022 son 3 años; para los contenidos y servicios digitales, 2 años.'],
-  ['b', 'Consumo', '¿Qué deben tener a disposición de la clientela los establecimientos?', 'Hojas de reclamaciones', ['Un libro de visitas', 'Un buzón de sugerencias anónimas', 'Un abogado de guardia'], 'Si se niegan a entregarlas, se puede avisar a la policía local o a consumo.'],
-  // ---- Consumo (avanzado) ----
-  ['a', 'Consumo', 'Si la empresa no informa del derecho de desistimiento, ¿cuánto se amplía el plazo para ejercerlo?', '12 meses más', ['1 mes más', 'No se amplía', '14 días más'], 'Si informa durante esos 12 meses, el plazo de 14 días empieza a contar desde entonces.'],
-  ['a', 'Consumo', '¿Qué características tiene el arbitraje de consumo?', 'Es voluntario, gratuito y su laudo es vinculante para las dos partes', ['Es obligatorio y caro', 'Lo resuelve un juez penal', 'Su decisión es solo una recomendación'], 'Las empresas adheridas lo indican con un distintivo oficial.'],
-  ['a', 'Consumo', '¿Durante cuántos años deben garantizar los fabricantes la existencia de repuestos tras dejar de fabricar un producto?', '10 años', ['3 años', '5 años', '2 años'], 'Es una de las novedades de la reforma de 2022.'],
   // ---- Protección de datos (fácil) ----
   ['b', 'Protección de datos', '¿Qué organismo vela en España por la protección de datos personales?', 'La Agencia Española de Protección de Datos (AEPD)', ['La Agencia Tributaria', 'La Guardia Civil', 'El Instituto Nacional de Estadística'], 'Se puede presentar una reclamación ante ella si no se respetan tus derechos.'],
   ['b', 'Protección de datos', '¿A partir de qué edad puede una persona menor dar por sí misma su consentimiento para el tratamiento de sus datos en España?', '14 años', ['12 años', '16 años', '18 años'], 'Por debajo de esa edad se necesita el consentimiento de quien tenga la patria potestad o tutela.'],
@@ -230,15 +222,6 @@ function moneyQ(tag, text, correct, wrong, formula, steps) {
 }
 
 const calcEasy = [
-  // Desistimiento de una compra online (14 días naturales)
-  () => {
-    // Recepción en día laborable: así el día 14 también lo es y no hay que trasladar el vencimiento
-    const rec = randomDate();
-    const end = addDays(rec, 14);
-    return dateQ('Consumo', `Lucas recibe en casa un pedido online el <b>${fmtY(rec)}</b>. ¿Cuál es el último día para desistir de la compra?`,
-      end, [addDays(rec, 13), addWorking(rec, 14), addDays(rec, 30), addDays(rec, 7)],
-      '14 días naturales desde la recepción del producto', `${fmt(rec)} + 14 días naturales = <b>${fmtY(end)}</b>`);
-  },
   // Corregir una solicitud: 10 días hábiles
   () => {
     const n = randomDate();
@@ -288,27 +271,376 @@ const calcAdvanced = [
     const cap = rnd(6, 60) * 10000, res = Math.round(cap * pick([0, 0.05, 0.1, 0.15, 0.18]) / 100) * 100, ben = rnd(20, 150) * 1000;
     const limit = cap * 0.2 - res, v = Math.max(0, Math.min(ben * 0.1, limit));
     return moneyQ('Formas jurídicas', `Una sociedad limitada tiene un capital de <b>${eur(cap)}</b>, una reserva legal acumulada de <b>${eur(res)}</b> y este año ha ganado <b>${eur(ben)}</b>. ¿Cuánto debe destinar como mínimo a la <b>reserva legal</b>?`,
-      r2(v), [r2(ben * 0.1), r2(limit), r2(ben * 0.2), r2(cap * 0.1), r2(ben * 0.05)],
+      r2(v), [r2(ben * 0.1), r2(limit), r2(ben * 0.2), r2(cap * 0.1), r2(ben * 0.05), r2(cap * 0.2), r2(ben * 0.15)],
       'Reserva legal: 10 % del beneficio hasta que la reserva alcance el 20 % del capital',
       `10 % de ${eur(ben)} = ${eur(ben * 0.1)} · Falta para el 20 % del capital: ${eur(cap * 0.2)} − ${eur(res)} = ${eur(limit)} · Se dota el menor: <b>${eur(v)}</b>`);
   },
-  // Garantía de un producto
-  () => {
-    const buy = D(2027, rnd(0, 11), rnd(1, 28));
-    const digital = Math.random() < 0.3;
-    const end = addMonths(buy, digital ? 24 : 36);
-    return dateQ('Consumo', `Una persona compra el <b>${fmtY(buy)}</b> ${digital ? 'un <b>videojuego en formato digital</b> (descarga con un único pago)' : 'un <b>portátil nuevo</b> en una tienda'}. ¿Hasta qué fecha dura la garantía legal?`,
-      end, [addMonths(buy, digital ? 36 : 24), addMonths(buy, 12), addMonths(buy, 60)],
-      digital ? 'Contenidos y servicios digitales: 2 años de garantía' : 'Bienes nuevos: 3 años de garantía (desde 2022)',
-      `${fmt(buy)} + ${digital ? 2 : 3} años = <b>${fmtY(end)}</b>`);
-  },
 ];
 // En nivel fácil, la mitad de las veces sale teoría en lugar de un cálculo
+// ---------------------------------------------------------------------
+// Temario de Gestión de la documentación jurídica y empresarial (unidades 1 a 12)
+// ---------------------------------------------------------------------
+const units = bankGen('gdje', [
+  // ---- U1 · Derecho e información jurídica ----
+  ['b', 'Derecho', '¿Qué distingue al derecho público del derecho privado?', 'En el derecho público interviene el Estado o una Administración con su poder público; el privado regula las relaciones entre particulares', ['El público es gratuito y el privado de pago', 'El público solo se aplica en España y el privado en la UE', 'No hay diferencia'], 'Son derecho público el constitucional, el administrativo, el penal o el tributario; son privados el civil y el mercantil.'],
+  ['b', 'Derecho', '¿Qué es una norma imperativa?', 'La que se debe cumplir obligatoriamente aunque las partes quieran pactar otra cosa', ['La que solo se aplica si las partes no acuerdan otra cosa', 'La que dicta el Rey', 'La que solo afecta a las empresas'], 'Las normas dispositivas, en cambio, se aplican solo si las partes no han pactado otra cosa.'],
+  ['b', 'Derecho', '¿Qué código regula las relaciones entre empresarios y los actos de comercio?', 'El Código de Comercio', ['El Código Civil', 'El Código Penal', 'La Constitución'], 'El Código Civil se aplica de forma supletoria en lo que no regule la normativa mercantil.'],
+  ['b', 'Derecho', '¿Quién sanciona y promulga las leyes aprobadas por las Cortes Generales?', 'El Rey', ['El presidente del Gobierno', 'El presidente del Congreso', 'El Tribunal Constitucional'], 'El Rey las sanciona en 15 días, las promulga y ordena su inmediata publicación.'],
+  ['b', 'Derecho', '¿En qué web pública se puede consultar gratis la legislación española consolidada?', 'En la del Boletín Oficial del Estado (BOE)', ['En la del Registro Mercantil', 'En la de la Agencia Tributaria', 'En la del Instituto Nacional de Estadística'], 'El BOE ofrece también los "Códigos electrónicos", recopilaciones de normas por materias.'],
+  ['b', 'Derecho', '¿Dónde se publica la normativa de la Unión Europea?', 'En el Diario Oficial de la Unión Europea (DOUE), consultable en EUR-Lex', ['En el BOE', 'En el BORME', 'En los boletines provinciales'], 'EUR-Lex es la base de datos gratuita del derecho de la UE.'],
+  ['a', 'Derecho', '¿Cómo se llaman los textos que el Gobierno envía al Congreso para que se aprueben como ley?', 'Proyectos de ley', ['Proposiciones de ley', 'Decretos legislativos', 'Mociones'], 'Si la iniciativa es del Congreso, del Senado, de una comunidad autónoma o popular, se llaman proposiciones de ley.'],
+  ['a', 'Derecho', '¿Cuántas firmas exige la iniciativa legislativa popular?', 'Al menos 500.000', ['Al menos 100.000', 'Al menos 1 millón', 'Al menos 50.000'], 'No cabe en materias propias de ley orgánica, tributarias, internacionales ni en la prerrogativa de gracia.'],
+  ['a', 'Derecho', '¿Qué puede hacer el Senado con un proyecto de ley aprobado por el Congreso?', 'Aprobarlo, introducir enmiendas o vetarlo por mayoría absoluta en un plazo de 2 meses', ['Aprobarlo definitivamente sin que vuelva al Congreso en ningún caso', 'Derogarlo directamente', 'Enviarlo al Tribunal Constitucional'], 'El Congreso puede levantar el veto por mayoría absoluta, o por mayoría simple pasados dos meses.'],
+  ['a', 'Derecho', '¿Qué base de datos ofrece la jurisprudencia de los tribunales españoles?', 'CENDOJ, del Consejo General del Poder Judicial', ['EUR-Lex', 'El BORME', 'La sede electrónica de la Seguridad Social'], 'El Centro de Documentación Judicial publica las sentencias de los tribunales.'],
+  ['a', 'Derecho', '¿Qué es una norma dispositiva?', 'La que se aplica solo si las partes no han pactado otra cosa', ['La que no se puede modificar nunca', 'La que dicta una comunidad autónoma', 'La que solo regula sanciones'], 'Muchas normas de los contratos civiles y mercantiles son dispositivas.'],
+  // ---- U2 · Constitución de entidades ----
+  ['b', 'Constitución de empresas', '¿Cuál es el primer trámite para constituir una sociedad mercantil?', 'Pedir la certificación negativa de denominación al Registro Mercantil Central', ['Inscribirla en el Registro Mercantil provincial', 'Darse de alta en el IAE', 'Contratar a la plantilla'], 'Acredita que el nombre elegido no lo usa otra sociedad.'],
+  ['b', 'Constitución de empresas', '¿Ante quién se otorga la escritura pública de constitución de una sociedad?', 'Ante notario', ['Ante el alcalde', 'Ante la Agencia Tributaria', 'Ante un juez'], 'Después se inscribe en el Registro Mercantil, y desde entonces la sociedad tiene personalidad jurídica.'],
+  ['b', 'Constitución de empresas', '¿Qué se inscribe en el Registro de la Propiedad?', 'La titularidad y los derechos sobre bienes inmuebles', ['Las sociedades mercantiles', 'Los nacimientos y matrimonios', 'Las marcas comerciales'], 'Las sociedades y los empresarios se inscriben en el Registro Mercantil.'],
+  ['b', 'Constitución de empresas', '¿Qué es un documento privado?', 'El redactado y firmado por particulares sin intervención de un fedatario público', ['El que solo puede leer su autor', 'El que autoriza un notario', 'El que publica el BOE'], 'Los documentos públicos los autoriza un notario o un empleado público competente y tienen más fuerza probatoria.'],
+  ['b', 'Constitución de empresas', '¿Qué es una comunidad de bienes?', 'Una situación en la que la propiedad de un bien o derecho pertenece a varias personas, sin crear una sociedad mercantil', ['Una sociedad anónima de vecinos', 'Una cooperativa de viviendas', 'Una asociación sin ánimo de lucro'], 'Necesita al menos dos comuneros y su responsabilidad es ilimitada.'],
+  ['b', 'Constitución de empresas', '¿Qué es el CIRCE?', 'El sistema para crear empresas por vía telemática con un único documento electrónico (DUE)', ['Un impuesto sobre sociedades', 'Un registro de marcas', 'Un tipo de contrato'], 'Centro de Información y Red de Creación de Empresas; los Puntos de Atención al Emprendedor (PAE) ayudan a usarlo.'],
+  ['a', 'Constitución de empresas', '¿Qué puede proteger el emprendedor de responsabilidad limitada?', 'Su vivienda habitual, si su valor no supera 300.000 € y lo inscribe en el Registro Mercantil', ['Todo su patrimonio personal', 'Solo su coche', 'Nada, responde igual que cualquier autónomo'], 'Responde de las deudas del negocio con el resto de sus bienes.'],
+  ['a', 'Constitución de empresas', '¿Durante cuánto tiempo reserva la certificación negativa el nombre de la sociedad?', '6 meses (y tiene 3 meses de vigencia para otorgar la escritura)', ['1 año', '15 días', 'Para siempre'], 'Si caduca, hay que pedir una nueva certificación.'],
+  ['a', 'Constitución de empresas', '¿Qué plazo hay para presentar a inscripción en el Registro Mercantil la escritura de constitución de una sociedad de capital?', '2 meses desde su otorgamiento', ['15 días', '1 año', 'No hay plazo'], 'Los administradores responden de los daños que cause el retraso.'],
+  ['a', 'Constitución de empresas', '¿Paga hoy el ITPAJD la constitución de una sociedad (operaciones societarias)?', 'No, está exenta, aunque hay que presentar la autoliquidación', ['Sí, el 1 % del capital', 'Sí, el 21 % del capital', 'Solo las sociedades anónimas'], 'La constitución de sociedades está exenta desde 2010.'],
+  ['a', 'Constitución de empresas', '¿Qué diferencia hay entre una escritura y un acta notarial?', 'La escritura recoge declaraciones de voluntad y negocios jurídicos; el acta deja constancia de hechos', ['Son lo mismo', 'El acta la firma un juez', 'La escritura solo sirve para los testamentos'], 'Las pólizas recogen actos y contratos mercantiles intervenidos por notario.'],
+  ['a', 'Constitución de empresas', '¿Qué ventaja tiene constituir una SL con estatutos tipo por vía telemática?', 'Es más rápida y los aranceles de notaría y registro son reducidos', ['Permite no pagar nunca impuestos', 'Permite tener capital negativo', 'Evita tener administrador'], 'Los estatutos tipo son un modelo oficial aprobado por el Ministerio de Justicia.'],
+  // ---- U3 · Funcionamiento de las entidades ----
+  ['b', 'Documentos societarios', '¿Qué libros contables son obligatorios para todo empresario según el Código de Comercio?', 'El libro Diario y el libro de Inventarios y Cuentas anuales', ['El libro Mayor y el de caja', 'Solo el libro de actas', 'El libro de visitas'], 'Las sociedades tienen además el libro de actas y el de registro de socios o de acciones nominativas.'],
+  ['b', 'Documentos societarios', '¿Durante cuánto tiempo hay que conservar los libros, la correspondencia y los justificantes contables?', '6 años desde el último asiento', ['1 año', '4 años', '10 años'], 'Lo establece el artículo 30 del Código de Comercio.'],
+  ['b', 'Documentos societarios', '¿Qué documento recoge lo tratado y los acuerdos adoptados en una junta de socios?', 'El acta', ['La convocatoria', 'La escritura de constitución', 'El balance'], 'Las actas se transcriben en el libro de actas.'],
+  ['b', 'Documentos societarios', '¿Con cuánta antelación mínima hay que convocar la junta general de una sociedad limitada?', '15 días', ['1 mes', '3 días', '2 meses'], 'En la sociedad anónima la antelación mínima es de 1 mes.'],
+  ['b', 'Documentos societarios', '¿Qué principio ambiental obliga a quien causa un daño al medio ambiente a repararlo?', 'Quien contamina paga', ['Quien llega primero gana', 'Prevenir es curar', 'El que calla otorga'], 'Es la base de la responsabilidad medioambiental de las empresas.'],
+  ['a', 'Documentos societarios', '¿En qué plazo deben legalizarse telemáticamente los libros obligatorios en el Registro Mercantil?', 'En los 4 meses siguientes al cierre del ejercicio', ['Antes de empezar el ejercicio', 'En los 15 días siguientes al cierre', 'En el plazo de un año'], 'Con un ejercicio que cierra el 31 de diciembre, el plazo termina el 30 de abril.'],
+  ['a', 'Documentos societarios', '¿En qué plazo debe celebrarse la junta general ordinaria que aprueba las cuentas?', 'En los 6 primeros meses de cada ejercicio', ['En el primer mes', 'En cualquier momento del año', 'Antes de que acabe el ejercicio'], 'Los administradores deben formular las cuentas en los 3 meses siguientes al cierre.'],
+  ['a', 'Documentos societarios', '¿En qué plazo hay que depositar las cuentas anuales en el Registro Mercantil?', 'En el mes siguiente a su aprobación', ['En 6 meses', 'En 15 días desde el cierre', 'No hay que depositarlas'], 'Si no se depositan, el Registro cierra la hoja registral de la sociedad.'],
+  ['a', 'Documentos societarios', '¿Qué libro debe llevar una sociedad limitada para anotar quiénes son sus socios y sus participaciones?', 'El libro registro de socios', ['El libro registro de acciones nominativas', 'El libro Diario', 'El libro de facturas emitidas'], 'La sociedad anónima con acciones nominativas lleva el libro registro de acciones nominativas.'],
+  ['a', 'Documentos societarios', '¿Qué norma internacional certifica el sistema de gestión ambiental de una empresa?', 'ISO 14001', ['ISO 9001', 'ISO 27001', 'ISO 45001'], 'La ISO 9001 es de calidad; la 45001, de seguridad y salud en el trabajo.'],
+  // ---- U4 · Contratación privada ----
+  ['b', 'Contratación privada', '¿Qué parte de un contrato recoge los pactos concretos entre las partes?', 'Las cláusulas o estipulaciones', ['El encabezamiento', 'La comparecencia', 'El pie de firma'], 'Antes aparecen el lugar y la fecha, la identificación de las partes y la exposición de antecedentes.'],
+  ['b', 'Contratación privada', '¿Es válido un contrato celebrado por internet?', 'Sí, produce los mismos efectos que uno en papel cuando hay consentimiento y se cumplen los requisitos', ['No, siempre debe firmarse en papel', 'Solo si lo autoriza un juez', 'Solo entre empresas'], 'La contratación electrónica se regula en la Ley 34/2002 de servicios de la sociedad de la información.'],
+  ['b', 'Contratación privada', '¿Qué organismo público emite certificados digitales gratuitos para personas físicas?', 'La Fábrica Nacional de Moneda y Timbre (FNMT)', ['El Banco de España', 'La Dirección General de Tráfico', 'El Registro Civil'], 'El DNI electrónico también incorpora certificados de firma.'],
+  ['b', 'Contratación privada', '¿Cómo deben presentar sus facturas las empresas proveedoras de las Administraciones públicas?', 'En formato electrónico, a través de FACe u otro punto general de entrada', ['En papel, por correo certificado', 'Por WhatsApp', 'Como quieran'], 'Lo exige la Ley 25/2013 de impulso de la factura electrónica.'],
+  ['a', 'Contratación privada', '¿Qué puede hacer una persona menor emancipada?', 'Regir su persona y sus bienes como si fuera mayor, salvo, entre otras cosas, vender o gravar inmuebles sin el consentimiento de sus progenitores', ['Nada sin permiso de sus progenitores', 'Lo mismo que una persona mayor de edad, sin ninguna limitación', 'Solo firmar contratos de trabajo'], 'La emancipación es posible desde los 16 años.'],
+  ['a', 'Contratación privada', '¿Qué es un contrato anulable?', 'Un contrato válido mientras no se impugne, que tiene un vicio del consentimiento o lo firma alguien con capacidad limitada', ['Un contrato que nunca ha existido', 'Un contrato que todavía no se ha firmado', 'Un contrato que no tiene precio'], 'El contrato nulo, en cambio, no produce efectos desde el principio.'],
+  ['a', 'Contratación privada', '¿Qué es un contrato de franquicia?', 'Aquel en que una empresa cede a otra el uso de su marca y su forma de negocio a cambio de una contraprestación', ['El alquiler de un local con opción a compra', 'La venta de una empresa completa', 'Un préstamo sin intereses'], 'Es un contrato mercantil atípico muy extendido en el comercio.'],
+  ['a', 'Contratación privada', '¿Qué es el contrato de leasing?', 'Un arrendamiento financiero de un bien con opción de compra al final', ['La cesión de facturas a una entidad financiera', 'Un alquiler sin opción de compra que incluye mantenimiento', 'Un seguro de crédito'], 'El renting es un alquiler sin opción de compra; el factoring es la cesión de facturas.'],
+  // ---- U5 · Gobierno y Administración General del Estado ----
+  ['b', 'Administración del Estado', '¿Quiénes forman el Gobierno?', 'El presidente, los vicepresidentes, en su caso, y los ministros', ['Los diputados y senadores', 'Los presidentes de las comunidades autónomas', 'Los jueces del Tribunal Supremo'], 'Se reúnen en el Consejo de Ministros.'],
+  ['b', 'Administración del Estado', '¿Quién representa al Gobierno en cada comunidad autónoma?', 'El delegado o delegada del Gobierno', ['El presidente de la comunidad', 'El subdelegado del Gobierno', 'El alcalde de la capital'], 'En cada provincia hay además un subdelegado del Gobierno, salvo en las comunidades uniprovinciales.'],
+  ['b', 'Administración del Estado', '¿Qué órgano es el supremo órgano consultivo del Gobierno?', 'El Consejo de Estado', ['El Consejo de Ministros', 'El Consejo General del Poder Judicial', 'El Tribunal Constitucional'], 'Emite dictámenes, por ejemplo, sobre reglamentos o revisión de oficio de actos nulos.'],
+  ['b', 'Administración del Estado', '¿Qué órganos representan a España en otros países?', 'Las embajadas y los consulados', ['Las delegaciones del Gobierno', 'Las cámaras de comercio', 'Los ayuntamientos'], 'Las representaciones permanentes actúan ante organizaciones internacionales, como la UE.'],
+  ['a', 'Administración del Estado', '¿Qué órganos de un ministerio son órganos superiores?', 'El ministro y los secretarios de Estado', ['Los subsecretarios y los directores generales', 'Los subdirectores generales', 'Los jefes de servicio'], 'Subsecretarios, secretarios generales, secretarios generales técnicos, directores generales y subdirectores generales son órganos directivos.'],
+  ['a', 'Administración del Estado', '¿Qué órgano dirige los servicios comunes de un ministerio?', 'La Subsecretaría', ['La Secretaría de Estado', 'La Delegación del Gobierno', 'El Consejo de Estado'], 'De la Subsecretaría depende la Secretaría General Técnica.'],
+  ['a', 'Administración del Estado', '¿Qué órgano hace el control interno de la gestión económica de la Administración del Estado?', 'La Intervención General de la Administración del Estado (IGAE)', ['El Tribunal de Cuentas', 'El Banco de España', 'El Defensor del Pueblo'], 'El Tribunal de Cuentas hace el control externo y depende de las Cortes Generales.'],
+  ['a', 'Administración del Estado', '¿Qué tipo de entidad es el Servicio Público de Empleo Estatal (SEPE)?', 'Un organismo autónomo', ['Una sociedad mercantil estatal', 'Una entidad pública empresarial', 'Una fundación privada'], 'Los organismos autónomos forman parte del sector público institucional estatal.'],
+  // ---- U6 · Comunidades autónomas y entidades locales ----
+  ['b', 'Comunidades y entidades locales', '¿Cuál es la norma institucional básica de cada comunidad autónoma?', 'Su Estatuto de Autonomía', ['La Constitución', 'El reglamento de su Parlamento', 'Una orden ministerial'], 'Los Estatutos se aprueban por ley orgánica.'],
+  ['b', 'Comunidades y entidades locales', '¿Cuántas comunidades autónomas hay en España?', '17, además de las ciudades autónomas de Ceuta y Melilla', ['19, contando Ceuta y Melilla como comunidades', '15', '50'], 'Hay 50 provincias.'],
+  ['b', 'Comunidades y entidades locales', '¿Quién gobierna y administra un municipio?', 'El ayuntamiento, formado por el alcalde o alcaldesa y los concejales', ['La diputación provincial', 'El delegado del Gobierno', 'El Parlamento autonómico'], 'Los concejales se eligen por sufragio universal y ellos eligen a la alcaldía.'],
+  ['b', 'Comunidades y entidades locales', '¿Qué es una mancomunidad?', 'Una asociación voluntaria de municipios para prestar juntos algunos servicios', ['Una comunidad de propietarios', 'Un barrio de una ciudad', 'Un tipo de cooperativa'], 'Por ejemplo, para la recogida de residuos o el abastecimiento de agua.'],
+  ['b', 'Comunidades y entidades locales', '¿Qué órgano gobierna y administra la provincia?', 'La diputación provincial', ['La subdelegación del Gobierno', 'El ayuntamiento de la capital', 'El Senado'], 'En Canarias existen además los cabildos insulares, y en Baleares los consejos insulares.'],
+  ['a', 'Comunidades y entidades locales', '¿Qué municipios funcionan en régimen de concejo abierto?', 'Los de menos de 100 habitantes y los que lo tengan por tradición', ['Los de más de 50.000 habitantes', 'Las capitales de provincia', 'Ninguno, desapareció en 1978'], 'En el concejo abierto el gobierno corresponde a la alcaldía y a una asamblea vecinal.'],
+  ['a', 'Comunidades y entidades locales', '¿En qué municipios es obligatoria la Junta de Gobierno Local?', 'En los de más de 5.000 habitantes', ['En todos', 'Solo en los de más de 100.000 habitantes', 'Solo en las capitales de provincia'], 'En los demás existe si lo decide el Pleno o el reglamento orgánico.'],
+  ['a', 'Comunidades y entidades locales', '¿Cómo se eligen los diputados provinciales?', 'De forma indirecta, entre los concejales de los municipios de la provincia', ['Por sufragio universal directo', 'Los nombra el Gobierno', 'Los elige el Parlamento autonómico'], 'Ellos eligen al presidente o presidenta de la diputación.'],
+  ['a', 'Comunidades y entidades locales', '¿Qué servicio deben prestar todos los municipios, sea cual sea su población?', 'Alumbrado público, cementerio, recogida de residuos y abastecimiento de agua, entre otros', ['Transporte colectivo urbano', 'Biblioteca pública', 'Protección civil'], 'La biblioteca es obligatoria desde 5.000 habitantes, la protección civil desde 20.000 y el transporte urbano desde 50.000.'],
+  ['a', 'Comunidades y entidades locales', '¿Qué órgano culmina la organización judicial en el territorio de una comunidad autónoma?', 'El Tribunal Superior de Justicia', ['El Tribunal Supremo', 'La Audiencia Nacional', 'El Consejo de Gobierno'], 'Sin perjuicio de la jurisdicción del Tribunal Supremo.'],
+  // ---- La Rioja ----
+  ['b', 'La Rioja', '¿Cuál es la norma institucional básica de La Rioja?', 'El Estatuto de Autonomía de La Rioja', ['La Constitución de La Rioja', 'El Fuero de Nájera', 'La Ley de Bases de Régimen Local'], 'Se aprobó por la Ley Orgánica 3/1982.'],
+  ['b', 'La Rioja', '¿Dónde se publican las leyes y disposiciones de la Comunidad Autónoma de La Rioja?', 'En el Boletín Oficial de La Rioja (BOR)', ['Solo en el BOE', 'En el Diario Oficial de la UE', 'En el tablón del Ayuntamiento de Logroño'], 'Las leyes autonómicas se publican también en el BOE.'],
+  ['b', 'La Rioja', '¿Qué órgano aprueba las leyes de La Rioja?', 'El Parlamento de La Rioja', ['El Gobierno de La Rioja', 'El Ayuntamiento de Logroño', 'La Diputación de La Rioja'], 'El Gobierno de La Rioja ejerce el poder ejecutivo.'],
+  ['b', 'La Rioja', 'Muchos pueblos de La Rioja tienen menos de 100 habitantes. ¿Cómo se gobiernan?', 'En concejo abierto, con la alcaldía y la asamblea vecinal', ['Con un pleno de 21 concejales', 'Los gobierna directamente el Parlamento de La Rioja', 'Con una Junta de Gobierno Local obligatoria'], 'Es un régimen municipal especial para municipios muy pequeños.'],
+  ['a', 'La Rioja', '¿Por qué La Rioja no tiene diputación provincial?', 'Porque es una comunidad uniprovincial y la Comunidad Autónoma asume las competencias de la diputación', ['Porque se suprimió por sentencia', 'Porque la sustituye el Ayuntamiento de Logroño', 'Sí la tiene, en Nájera'], 'Lo mismo ocurre en otras comunidades uniprovinciales, como Cantabria o Murcia.'],
+  ['a', 'La Rioja', '¿Por qué no hay subdelegado del Gobierno en La Rioja?', 'Porque es uniprovincial: el delegado del Gobierno en La Rioja asume esas funciones', ['Porque lo sustituye el alcalde de Logroño', 'Sí lo hay, en cada comarca', 'Porque La Rioja no forma parte de la Administración del Estado'], 'En las comunidades con varias provincias hay un subdelegado en cada una.'],
+  ['a', 'La Rioja', 'Nájera tiene más de 5.000 habitantes. ¿Qué órgano municipal es obligatorio en su ayuntamiento, además de la alcaldía y el pleno?', 'La Junta de Gobierno Local', ['La diputación', 'El concejo abierto', 'El consejo insular'], 'También debe prestar el servicio de biblioteca pública, obligatorio desde 5.000 habitantes.'],
+  ['a', 'La Rioja', '¿Dónde tiene su sede el Tribunal Superior de Justicia de La Rioja?', 'En Logroño', ['En Nájera', 'En Calahorra', 'En Madrid'], 'Culmina la organización judicial en el territorio de la comunidad.'],
+  // ---- U7 · Unión Europea ----
+  ['b', 'Unión Europea', '¿Qué día se celebra el Día de Europa?', 'El 9 de mayo', ['El 12 de octubre', 'El 1 de enero', 'El 6 de diciembre'], 'Recuerda la Declaración Schuman de 1950, origen de la integración europea.'],
+  ['b', 'Unión Europea', '¿Cuál es el lema de la Unión Europea?', '"Unida en la diversidad"', ['"Libertad, igualdad, fraternidad"', '"Plus ultra"', '"Todos para uno"'], 'Otros símbolos son la bandera azul con 12 estrellas, el himno (la Oda a la Alegría) y el euro.'],
+  ['b', 'Unión Europea', '¿En qué año entró España en las Comunidades Europeas?', '1986', ['1978', '1992', '2002'], 'Ese mismo año entró también Portugal.'],
+  ['b', 'Unión Europea', '¿Qué tratado creó la Unión Europea?', 'El Tratado de Maastricht (1992)', ['El Tratado de París (1951)', 'El Tratado de Roma (1957)', 'El Tratado de Lisboa (2007)'], 'El de París creó la CECA; los de Roma, la CEE y el Euratom; el de Lisboa reformó la UE.'],
+  ['a', 'Unión Europea', '¿Qué forma el derecho originario de la UE?', 'Los tratados constitutivos y sus modificaciones', ['Los reglamentos y las directivas', 'Las sentencias de los tribunales nacionales', 'Las recomendaciones de la Comisión'], 'El derecho derivado lo forman los actos que aprueban las instituciones: reglamentos, directivas, decisiones, recomendaciones y dictámenes.'],
+  ['a', 'Unión Europea', '¿Qué institución controla la correcta recaudación y gasto de los fondos de la UE?', 'El Tribunal de Cuentas Europeo', ['El Tribunal de Justicia de la UE', 'El Banco Central Europeo', 'El Comité de las Regiones'], 'Tiene su sede en Luxemburgo.'],
+  ['a', 'Unión Europea', '¿Cada cuánto tiempo cambia la presidencia del Consejo de la UE entre los Estados miembros?', 'Cada 6 meses', ['Cada año', 'Cada 5 años', 'Cada 2 años y medio'], 'El presidente del Consejo Europeo, en cambio, tiene un mandato de dos años y medio renovable una vez.'],
+  ['a', 'Unión Europea', '¿Qué órganos consultivos representan a los agentes económicos y sociales y a los entes regionales y locales?', 'El Comité Económico y Social Europeo y el Comité Europeo de las Regiones', ['El Consejo Europeo y la Comisión', 'El BCE y el BEI', 'El Parlamento Europeo y el Defensor del Pueblo Europeo'], 'Emiten dictámenes antes de que se aprueben muchas normas.'],
+  // ---- U8 · Acto administrativo ----
+  ['b', 'Acto administrativo', 'Por regla general, ¿desde cuándo producen efectos los actos administrativos?', 'Desde la fecha en que se dictan, salvo que se disponga otra cosa', ['Desde que los aprueba un juez', 'Un año después de dictarse', 'Solo cuando la persona interesada los acepta'], 'Se presumen válidos; algunos solo son eficaces cuando se notifican o publican.'],
+  ['b', 'Acto administrativo', '¿Qué es un acto presunto?', 'El que se entiende producido por silencio administrativo, sin resolución expresa', ['El que se dicta por escrito', 'El que firma el ministro', 'El que no se puede recurrir'], 'El acto expreso es el que la Administración dicta de forma explícita.'],
+  ['b', 'Acto administrativo', '¿Cuál es el plazo máximo para cursar la notificación de un acto desde que se dicta?', '10 días', ['1 mes', '3 días', '6 meses'], 'La notificación debe incluir el texto íntegro y los recursos que proceden.'],
+  ['b', 'Acto administrativo', '¿Qué es un acto firme?', 'El que ya no se puede recurrir en vía ordinaria porque ha pasado el plazo', ['El que tiene la firma del funcionario', 'El que se publica en el BOE', 'El que favorece al interesado'], 'Contra los actos firmes solo cabe, en casos tasados, el recurso extraordinario de revisión.'],
+  ['b', 'Acto administrativo', '¿Qué debe hacer la Administración del Estado antes de que empiece cada año en relación con los plazos?', 'Publicar en el BOE el calendario de días inhábiles', ['Publicar la lista de funcionarios', 'Suspender todos los plazos en enero', 'Pedir permiso a las Cortes'], 'Las comunidades autónomas publican el suyo en su boletín oficial.'],
+  ['a', 'Acto administrativo', '¿Cuánto se puede ampliar como máximo un plazo administrativo?', 'Hasta la mitad del plazo inicial', ['Hasta el doble', 'Un mes más', 'No se puede ampliar'], 'La ampliación debe acordarse antes de que venza el plazo y no se puede recurrir.'],
+  ['a', 'Acto administrativo', '¿Qué efecto tiene la tramitación de urgencia de un procedimiento?', 'Reduce a la mitad los plazos, salvo los de presentación de solicitudes y recursos', ['Duplica los plazos', 'Suprime el trámite de audiencia', 'Obliga a resolver en 24 horas'], 'Puede acordarse de oficio o a petición de la persona interesada por razones de interés público.'],
+  ['a', 'Acto administrativo', '¿Qué diferencia hay entre un acto reglado y uno discrecional?', 'En el reglado la ley fija qué debe decidirse; en el discrecional la Administración puede elegir entre varias soluciones válidas', ['El reglado es oral y el discrecional escrito', 'El discrecional no se puede motivar', 'No hay diferencia'], 'Los actos discrecionales deben estar motivados.'],
+  ['a', 'Acto administrativo', '¿Qué ocurre si no se puede practicar una notificación en papel tras dos intentos?', 'Se publica un anuncio en el Boletín Oficial del Estado (Tablón Edictal Único)', ['Se archiva el procedimiento', 'Se considera que el interesado ha aceptado', 'Se envía por WhatsApp'], 'Los dos intentos deben hacerse en horas distintas dentro de los tres días siguientes.'],
+  ['a', 'Acto administrativo', 'Si un plazo se fija en horas, ¿cuál es su duración máxima?', '24 horas; si es mayor, se expresa en días', ['48 horas', '72 horas', 'No tiene límite'], 'Las horas se cuentan de hora en hora y minuto a minuto, y son hábiles las de los días hábiles.'],
+  // ---- U9 · Procedimiento administrativo ----
+  ['b', 'Procedimiento', '¿Cuál es el orden de las fases del procedimiento administrativo?', 'Iniciación, ordenación, instrucción y finalización', ['Instrucción, iniciación, finalización y ordenación', 'Iniciación, finalización, instrucción y ordenación', 'Ordenación, iniciación, finalización e instrucción'], 'Después puede venir la ejecución del acto.'],
+  ['b', 'Procedimiento', '¿Cómo puede iniciarse un procedimiento administrativo?', 'De oficio o a solicitud de la persona interesada', ['Solo de oficio', 'Solo por orden de un juez', 'Solo por denuncia'], 'De oficio puede iniciarse por propia iniciativa, orden superior, petición razonada de otro órgano o denuncia.'],
+  ['b', 'Procedimiento', '¿Quién es interesado en un procedimiento administrativo?', 'Quien lo promueve o quien tiene derechos o intereses legítimos que pueden resultar afectados', ['Solo el funcionario que lo tramita', 'Cualquier persona que lo pida, sin más', 'Solo las empresas'], 'Puede actuar por sí mismo o por medio de representante.'],
+  ['a', 'Procedimiento', 'En un procedimiento iniciado a solicitud, ¿en qué casos el silencio es desestimatorio (negativo)?', 'En el derecho de petición, el dominio público, las actividades que dañan el medio ambiente, la responsabilidad patrimonial y los recursos, entre otros', ['Nunca, siempre es positivo', 'Siempre, salvo que lo diga un juez', 'Solo cuando se trata de empresas'], 'Fuera de esas excepciones, la regla general es el silencio positivo.'],
+  ['a', 'Procedimiento', 'En un procedimiento sancionador iniciado de oficio, ¿qué ocurre si vence el plazo sin resolución?', 'El procedimiento caduca', ['La sanción se considera impuesta', 'Se duplica el plazo', 'La persona interesada debe pagar igualmente'], 'Si el procedimiento de oficio podía dar algo favorable al interesado, el silencio es desestimatorio.'],
+  ['a', 'Procedimiento', '¿Cuáles son formas de terminar un procedimiento además de la resolución?', 'El desistimiento, la renuncia, la caducidad, la imposibilidad material de continuar y la terminación convencional', ['El aplazamiento y la prórroga', 'La notificación y la publicación', 'La subsanación y la mejora'], 'El desistimiento afecta a la solicitud; la renuncia, al derecho.'],
+  ['a', 'Procedimiento', '¿Qué efecto tiene el silencio positivo?', 'Equivale a una resolución que pone fin al procedimiento; la Administración solo puede confirmarla después', ['Ninguno, hay que esperar siempre la resolución', 'Permite solo recurrir', 'Obliga a empezar de nuevo'], 'El silencio negativo, en cambio, solo permite interponer los recursos que procedan.'],
+  // ---- U10 · Recursos ----
+  ['b', 'Recursos', '¿Contra qué actos se presenta el recurso de alzada?', 'Contra los que no ponen fin a la vía administrativa, ante el órgano superior jerárquico', ['Contra las sentencias', 'Contra las leyes', 'Contra los actos que ponen fin a la vía administrativa'], 'El plazo es de 1 mes si el acto es expreso.'],
+  ['b', 'Recursos', '¿Qué tribunales controlan la actuación de las Administraciones públicas?', 'Los del orden contencioso-administrativo', ['Los del orden penal', 'Los del orden social', 'El Tribunal de Cuentas'], 'Se regula en la Ley 29/1998 de la jurisdicción contencioso-administrativa.'],
+  ['b', 'Recursos', '¿Qué es la revisión de oficio?', 'Que la propia Administración anule sus actos nulos sin necesidad de recurso', ['Que un juez revise un acto', 'Que la persona interesada recurra', 'Que el BOE corrija una errata'], 'Para declarar la nulidad hace falta dictamen favorable del Consejo de Estado u órgano consultivo autonómico.'],
+  ['a', 'Recursos', '¿Qué plazo tiene la Administración para resolver un recurso de alzada?', '3 meses; si no resuelve, se entiende desestimado', ['1 mes', '6 meses', '10 días'], 'Si el recurso es contra una desestimación por silencio, el nuevo silencio es estimatorio.'],
+  ['a', 'Recursos', '¿Qué plazo tiene la Administración para resolver un recurso de reposición?', '1 mes', ['3 meses', '15 días', '6 meses'], 'El plazo para interponerlo también es de 1 mes si el acto es expreso.'],
+  ['a', 'Recursos', '¿Contra qué actos cabe el recurso extraordinario de revisión?', 'Contra actos firmes en vía administrativa, solo por causas tasadas como error de hecho o documentos nuevos', ['Contra cualquier acto, en cualquier momento', 'Contra las leyes', 'Contra los actos de trámite'], 'Plazo: 4 años si es por error de hecho; 3 meses en los demás casos.'],
+  ['a', 'Recursos', '¿Qué Sala del Tribunal Supremo conoce de lo contencioso-administrativo?', 'La Sala Tercera', ['La Sala Primera', 'La Sala Segunda', 'La Sala Cuarta'], 'La Primera es de lo civil, la Segunda de lo penal y la Cuarta de lo social.'],
+  ['a', 'Recursos', '¿Qué es la declaración de lesividad?', 'El acto por el que la Administración declara que un acto suyo anulable y favorable perjudica el interés público, para poder impugnarlo ante los tribunales', ['La anulación directa de un acto nulo', 'Una sanción', 'Una forma de notificar'], 'Debe hacerse en los 4 años siguientes a que se dictó el acto.'],
+  // ---- U11 · Documentos ante la Administración ----
+  ['b', 'Documentos administrativos', '¿Tienes que volver a aportar a la Administración documentos que ya tiene en su poder?', 'No, es un derecho no tener que presentarlos', ['Sí, siempre en original', 'Sí, compulsados ante notario', 'Solo si son electrónicos'], 'La Administración debe consultarlos por sus propios medios.'],
+  ['b', 'Documentos administrativos', '¿Cuándo funciona el registro electrónico de una Administración?', 'Todos los días del año, las 24 horas', ['De lunes a viernes de 9:00 a 14:00', 'Solo los días hábiles', 'Solo en horario de oficina'], 'Lo presentado en día inhábil se entiende presentado a primera hora del primer día hábil siguiente.'],
+  ['b', 'Documentos administrativos', '¿Dónde se puede presentar un documento dirigido a la Administración?', 'En su registro electrónico, en las oficinas de asistencia en materia de registros, en Correos o en las oficinas consulares', ['Solo en la ventanilla del órgano que lo tramita', 'Solo en el BOE', 'En cualquier comercio'], 'En Correos se presenta en sobre abierto para que se selle.'],
+  ['b', 'Documentos administrativos', '¿Qué es la sede electrónica?', 'La dirección web desde la que una Administración ofrece sus trámites y servicios de forma segura', ['El edificio principal de un ministerio', 'El correo personal del funcionario', 'Una red social oficial'], 'El Punto de Acceso General permite llegar a todas ellas.'],
+  ['a', 'Documentos administrativos', '¿Qué es una declaración responsable?', 'Un documento en el que la persona interesada manifiesta que cumple los requisitos para ejercer una actividad, lo que le permite empezar desde su presentación', ['Una multa', 'Un certificado que expide la Administración', 'Un recurso extraordinario'], 'La Administración puede comprobar después que es cierto lo declarado.'],
+  ['a', 'Documentos administrativos', '¿Cómo se acredita una resolución producida por silencio administrativo?', 'Con cualquier medio de prueba, incluido el certificado acreditativo del silencio, que se expide de oficio en 15 días', ['No se puede acreditar', 'Con una sentencia', 'Con un acta notarial obligatoria'], 'Antes se llamaba certificado de acto presunto.'],
+  ['a', 'Documentos administrativos', '¿Qué es la Carpeta Ciudadana?', 'Un espacio personal electrónico para consultar tus expedientes, notificaciones y datos ante la Administración', ['Un archivador en papel del ayuntamiento', 'Una asociación vecinal', 'El buzón de sugerencias del BOE'], 'Se accede con Cl@ve, certificado digital o DNI electrónico.'],
+  ['a', 'Documentos administrativos', '¿Qué tipo de documento administrativo es un informe?', 'Un documento de juicio, que expresa una opinión técnica o jurídica para ayudar a decidir', ['Un documento de decisión', 'Un documento de transmisión', 'Un documento de la ciudadanía'], 'Las resoluciones son de decisión; las notificaciones, de transmisión; los certificados y actas, de constancia.'],
+  // ---- U12 · Contratación administrativa ----
+  ['b', 'Contratación pública', '¿Qué ley regula los contratos del sector público?', 'La Ley 9/2017 de Contratos del Sector Público', ['La Ley 39/2015', 'El Código Civil', 'La Ley 31/1995'], 'Transpone las directivas europeas de contratación pública.'],
+  ['b', 'Contratación pública', '¿En qué procedimiento de adjudicación puede presentar oferta cualquier empresa interesada?', 'En el procedimiento abierto', ['En el restringido', 'En el negociado sin publicidad', 'En el diálogo competitivo'], 'En el restringido solo pueden presentar oferta las empresas seleccionadas tras pedirlo.'],
+  ['b', 'Contratación pública', '¿Dónde publican las Administraciones sus licitaciones?', 'En su perfil del contratante, en la Plataforma de Contratación del Sector Público', ['Solo en los periódicos', 'En el tablón de la empresa adjudicataria', 'No se publican'], 'Así cualquier empresa puede conocerlas y presentarse.'],
+  ['b', 'Contratación pública', '¿Qué criterio general se usa para adjudicar un contrato público?', 'La mejor relación calidad-precio', ['El orden de llegada de las ofertas', 'El sorteo', 'La antigüedad de la empresa'], 'Puede valorarse solo el precio, pero lo habitual es combinar varios criterios.'],
+  ['a', 'Contratación pública', '¿Qué importe máximo tiene un contrato menor de obras?', 'Menos de 40.000 € (sin IVA)', ['Menos de 15.000 € (sin IVA)', 'Menos de 100.000 €', 'Menos de 5.000 €'], 'Para suministros y servicios el límite es de 15.000 € sin IVA; su duración máxima es de 1 año sin prórroga.'],
+  ['a', 'Contratación pública', '¿Qué porcentaje es, como regla general, la garantía definitiva?', 'El 5 % del precio de adjudicación, sin IVA', ['El 3 % del presupuesto base', 'El 10 % del precio con IVA', 'El 21 % del precio'], 'La garantía provisional no es obligatoria y no puede superar el 3 % del presupuesto base de licitación.'],
+  ['a', 'Contratación pública', '¿Qué documentos fijan las condiciones jurídicas y técnicas de un contrato público?', 'El pliego de cláusulas administrativas particulares y el de prescripciones técnicas', ['El contrato de trabajo y la nómina', 'La escritura y los estatutos', 'La factura y el albarán'], 'Forman parte del expediente de contratación.'],
+  ['a', 'Contratación pública', '¿Cómo se extinguen los contratos del sector público?', 'Por cumplimiento o por resolución', ['Solo por sentencia judicial', 'Por silencio administrativo', 'Al cambiar el Gobierno'], 'La resolución procede por causas como el incumplimiento o la demora del contratista.'],
+]);
+
+const BRANCHES = {
+  CON: { label: 'Derecho constitucional', why: 'Organización del Estado y derechos fundamentales (derecho público).' },
+  ADM: { label: 'Derecho administrativo', why: 'Organización y actuación de las Administraciones públicas (derecho público).' },
+  PEN: { label: 'Derecho penal', why: 'Delitos y penas (derecho público).' },
+  TRI: { label: 'Derecho tributario', why: 'Impuestos y obligaciones con Hacienda (derecho público).' },
+  CIV: { label: 'Derecho civil', why: 'Relaciones entre particulares: personas, familia, bienes, contratos, herencias (derecho privado).' },
+  MER: { label: 'Derecho mercantil', why: 'Empresarios, sociedades y actos de comercio (derecho privado).' },
+};
+const branchCase = classifyGen('gdje-rm', {
+  tag: 'Derecho', question: '¿A qué rama del derecho pertenece?', cats: BRANCHES, order: ['CON', 'ADM', 'PEN', 'TRI', 'CIV', 'MER'],
+  rows: [
+    ['b', 'CIV', 'Dos hermanos firman el reparto de la herencia de sus padres.'],
+    ['b', 'PEN', 'Una persona es juzgada por robar en una tienda.'],
+    ['b', 'TRI', 'Una empresa presenta la declaración trimestral del IVA.'],
+    ['b', 'MER', 'Tres socios constituyen una sociedad limitada.'],
+    ['b', 'ADM', 'Un ayuntamiento concede una licencia de apertura a una cafetería.'],
+    ['b', 'CON', 'Se discute si una ley respeta el derecho a la libertad de expresión.'],
+    ['a', 'CIV', 'Una pareja firma un contrato de alquiler de su vivienda habitual.'],
+    ['a', 'MER', 'Una empresa endosa una letra de cambio a su banco.'],
+    ['a', 'ADM', 'Una persona recurre en alzada la denegación de una beca.'],
+    ['a', 'TRI', 'Hacienda inicia una inspección del impuesto sobre sociedades de una empresa.'],
+    ['a', 'CON', 'El Congreso debate la investidura del presidente del Gobierno.'],
+    ['a', 'PEN', 'Un administrador es acusado de apropiarse del dinero de la sociedad.'],
+  ],
+});
+
+const PLACES = {
+  RM: { label: 'Registro Mercantil', why: 'Inscripción de la sociedad, legalización de libros y depósito de cuentas.' },
+  AEAT: { label: 'Agencia Tributaria', why: 'NIF, declaración censal (modelos 036 y 037) e impuestos.' },
+  SS: { label: 'Seguridad Social', why: 'Inscripción de la empresa, código de cuenta de cotización y altas de trabajadores y autónomos.' },
+  AYT: { label: 'Ayuntamiento', why: 'Licencia de actividad o de obras, o declaración responsable de apertura.' },
+  NOT: { label: 'Notaría', why: 'Escrituras públicas, actas y pólizas.' },
+};
+const placeCase = classifyGen('gdje-tr', {
+  tag: 'Constitución de empresas', question: '¿Dónde se hace este trámite?', cats: PLACES, order: ['RM', 'AEAT', 'SS', 'AYT', 'NOT'],
+  rows: [
+    ['b', 'NOT', 'Firmar la escritura pública de constitución de la sociedad.'],
+    ['b', 'RM', 'Inscribir la sociedad para que adquiera personalidad jurídica.'],
+    ['b', 'AEAT', 'Pedir el número de identificación fiscal (NIF) de la sociedad.'],
+    ['b', 'SS', 'Dar de alta a la primera trabajadora contratada.'],
+    ['b', 'AYT', 'Obtener la licencia para abrir el local al público.'],
+    ['a', 'AEAT', 'Presentar la declaración censal de inicio de actividad (modelo 036).'],
+    ['a', 'SS', 'Inscribir la empresa y obtener el código de cuenta de cotización.'],
+    ['a', 'RM', 'Legalizar los libros obligatorios y depositar las cuentas anuales.'],
+    ['a', 'AYT', 'Pedir la licencia de obras para reformar el local antes de abrir.'],
+    ['a', 'NOT', 'Otorgar un poder para que una persona represente a la sociedad.'],
+    ['a', 'SS', 'Darse de alta como trabajador autónomo en el RETA.'],
+  ],
+});
+
+const CONTRACT_KIND = {
+  CIV: { label: 'Contrato civil', why: 'Lo celebran particulares fuera de la actividad empresarial; se rige por el Código Civil.' },
+  MER: { label: 'Contrato mercantil', why: 'Se celebra en el ámbito de la actividad empresarial o es un acto de comercio; se rige por el Código de Comercio y leyes mercantiles.' },
+  ADM: { label: 'Contrato administrativo', why: 'Una de las partes es una Administración pública; se rige por la Ley de Contratos del Sector Público.' },
+  LAB: { label: 'Contrato de trabajo', why: 'Una persona presta servicios por cuenta ajena a cambio de un salario; se rige por el Estatuto de los Trabajadores.' },
+};
+const contractKindCase = classifyGen('gdje-cm', {
+  tag: 'Contratación privada', question: '¿Qué tipo de contrato es?', cats: CONTRACT_KIND, order: ['CIV', 'MER', 'ADM', 'LAB'],
+  rows: [
+    ['b', 'CIV', 'Una persona alquila un piso para vivir.'],
+    ['b', 'MER', 'Una tienda compra camisetas al fabricante para revenderlas.'],
+    ['b', 'CIV', 'Una abuela dona un anillo a su nieta.'],
+    ['b', 'MER', 'Una empresa contrata un seguro para su flota de furgonetas.'],
+    ['a', 'MER', 'Una empresa contrata a una agencia de transportes para llevar su mercancía a Valencia.'],
+    ['a', 'MER', 'Una empresa cede sus facturas pendientes de cobro a una entidad financiera (factoring).'],
+    ['a', 'CIV', 'Un particular vende su coche usado a un vecino.'],
+    ['a', 'MER', 'Una cadena de restaurantes cede su marca y su forma de trabajo a otro empresario a cambio de un canon (franquicia).'],
+    ['a', 'CIV', 'Una amiga presta 300 € a otra sin intereses para pagar el alquiler.'],
+  ],
+});
+
+const ORGANS = {
+  SUP: { label: 'Órgano superior', why: 'En los ministerios son el ministro y los secretarios de Estado.' },
+  DIR: { label: 'Órgano directivo', why: 'Subsecretarios, secretarios generales, secretarios generales técnicos, directores y subdirectores generales.' },
+  TER: { label: 'Órgano territorial', why: 'Delegaciones y subdelegaciones del Gobierno, y direcciones insulares.' },
+  CON: { label: 'Órgano consultivo', why: 'Asesora y emite dictámenes, como el Consejo de Estado.' },
+  CTR: { label: 'Órgano de control económico', why: 'Controla la gestión económica y financiera, como el Tribunal de Cuentas o la IGAE.' },
+};
+const organCase = classifyGen('gdje-og', {
+  tag: 'Administración del Estado', question: '¿Qué tipo de órgano es?', cats: ORGANS, order: ['SUP', 'DIR', 'TER', 'CON', 'CTR'],
+  rows: [
+    ['b', 'SUP', 'La ministra de Hacienda.'],
+    ['b', 'TER', 'La Delegación del Gobierno en La Rioja.'],
+    ['b', 'CON', 'El Consejo de Estado.'],
+    ['b', 'CTR', 'El Tribunal de Cuentas.'],
+    ['b', 'DIR', 'Un director general de un ministerio.'],
+    ['a', 'SUP', 'Un secretario de Estado.'],
+    ['a', 'DIR', 'La subsecretaria de un ministerio.'],
+    ['a', 'DIR', 'El secretario general técnico de un ministerio.'],
+    ['a', 'TER', 'La Subdelegación del Gobierno en Zaragoza.'],
+    ['a', 'CTR', 'La Intervención General de la Administración del Estado.'],
+    ['a', 'CON', 'El Consejo Económico y Social.'],
+  ],
+});
+
+const COMPETENCE = {
+  EST: { label: 'Estado', why: 'Competencia exclusiva del Estado (artículo 149.1 de la Constitución).' },
+  CA: { label: 'Comunidad autónoma', why: 'Competencia que pueden asumir las comunidades autónomas (artículo 148 de la Constitución y su Estatuto).' },
+  MUN: { label: 'Municipio', why: 'Servicio o competencia propia de los municipios (Ley de Bases de Régimen Local).' },
+  DIP: { label: 'Diputación provincial', why: 'Coordina y presta asistencia a los municipios de la provincia, sobre todo a los pequeños.' },
+};
+const competenceCase = classifyGen('gdje-cp', {
+  tag: 'Comunidades y entidades locales', question: '¿Quién tiene la competencia?', cats: COMPETENCE, order: ['EST', 'CA', 'MUN', 'DIP'],
+  rows: [
+    ['b', 'EST', 'Defensa y Fuerzas Armadas.'],
+    ['b', 'EST', 'Relaciones internacionales.'],
+    ['b', 'CA', 'Promoción del turismo en su territorio.'],
+    ['b', 'MUN', 'Alumbrado público y recogida de basuras.'],
+    ['b', 'MUN', 'Limpieza de las calles.'],
+    ['b', 'CA', 'Ferias interiores y artesanía.'],
+    ['a', 'EST', 'Legislación mercantil, penal y laboral.'],
+    ['a', 'EST', 'Hacienda general y deuda del Estado.'],
+    ['a', 'DIP', 'Prestar asistencia técnica y económica a los municipios pequeños de la provincia.'],
+    ['a', 'EST', 'Nacionalidad, inmigración y extranjería.'],
+    ['a', 'CA', 'Agricultura y ganadería, de acuerdo con la ordenación general de la economía.'],
+    ['a', 'CA', 'Asistencia social.'],
+    ['a', 'MUN', 'Cementerio y servicios funerarios.'],
+    ['a', 'MUN', 'Transporte colectivo urbano en una ciudad de más de 50.000 habitantes.'],
+  ],
+});
+
+const DOCS = {
+  SOL: { label: 'Solicitud', why: 'Escrito con el que la persona interesada inicia un procedimiento o pide algo a la Administración.' },
+  ALE: { label: 'Alegaciones', why: 'Argumentos y pruebas que aporta la persona interesada durante el procedimiento, antes de la resolución.' },
+  CER: { label: 'Certificado', why: 'Acredita hechos, actos o datos que constan en la Administración.' },
+  RES: { label: 'Resolución', why: 'Decide las cuestiones planteadas y pone fin al procedimiento.' },
+  OFI: { label: 'Oficio', why: 'Comunicación escrita entre órganos administrativos o con otras entidades y particulares.' },
+  REC: { label: 'Recurso', why: 'Escrito con el que la persona interesada impugna un acto administrativo.' },
+  INF: { label: 'Informe', why: 'Opinión técnica o jurídica que sirve para fundamentar una decisión.' },
+};
+const docCase = classifyGen('gdje-dc', {
+  tag: 'Documentos administrativos', question: '¿Qué documento es?', cats: DOCS, order: ['SOL', 'ALE', 'CER', 'RES', 'OFI', 'REC', 'INF'],
+  rows: [
+    ['b', 'SOL', 'Escrito con el que una vecina pide al ayuntamiento una plaza en la escuela infantil.'],
+    ['b', 'CER', 'Documento que acredita que una persona está empadronada en el municipio.'],
+    ['b', 'RES', 'Documento con el que la consejería concede una ayuda y pone fin al procedimiento.'],
+    ['b', 'REC', 'Escrito con el que una empresa impugna una sanción que le han impuesto.'],
+    ['b', 'ALE', 'Escrito con el que un vecino aporta fotos y argumentos en un expediente sancionador antes de que se resuelva.'],
+    ['a', 'OFI', 'Comunicación de la Dirección General de Empleo a la Tesorería de la Seguridad Social pidiendo un expediente.'],
+    ['a', 'INF', 'Documento del arquitecto municipal que analiza si un proyecto cumple la normativa urbanística.'],
+    ['a', 'CER', 'Documento firmado por el secretario del ayuntamiento que da fe del acuerdo adoptado por el pleno.'],
+    ['a', 'ALE', 'Escrito presentado en el trámite de audiencia, tras ver el expediente.'],
+    ['a', 'SOL', 'Instancia para participar en un proceso selectivo de auxiliares administrativos.'],
+    ['a', 'RES', 'Documento en el que el órgano competente decide sobre un recurso de alzada.'],
+  ],
+});
+
+const PUBLIC_CONTRACTS = {
+  OBR: { label: 'Contrato de obras', why: 'Construcción, reforma o reparación de bienes inmuebles.' },
+  SUM: { label: 'Contrato de suministro', why: 'Compra, alquiler o leasing de productos o bienes muebles.' },
+  SER: { label: 'Contrato de servicios', why: 'Prestaciones de hacer: una actividad o un resultado distinto de una obra o un suministro.' },
+  COB: { label: 'Concesión de obras', why: 'La empresa construye la obra y cobra explotándola, asumiendo el riesgo operacional.' },
+  CSE: { label: 'Concesión de servicios', why: 'La empresa gestiona un servicio y cobra explotándolo, asumiendo el riesgo operacional.' },
+};
+const publicContractCase = classifyGen('gdje-cs', {
+  tag: 'Contratación pública', question: '¿Qué tipo de contrato es?', cats: PUBLIC_CONTRACTS, order: ['OBR', 'SUM', 'SER', 'COB', 'CSE'],
+  rows: [
+    ['b', 'OBR', 'Un ayuntamiento contrata la construcción de un polideportivo.'],
+    ['b', 'SUM', 'Una consejería compra 200 ordenadores para los institutos.'],
+    ['b', 'SER', 'Un ministerio contrata la limpieza de sus oficinas.'],
+    ['b', 'OBR', 'La comunidad autónoma contrata la reforma del tejado de un colegio.'],
+    ['b', 'SER', 'Un ayuntamiento contrata a una empresa para organizar cursos de formación.'],
+    ['a', 'COB', 'Una empresa construye una autopista y la explota cobrando peajes durante 30 años.'],
+    ['a', 'CSE', 'Una empresa gestiona el autobús urbano y cobra los billetes a las personas usuarias, asumiendo el riesgo de la explotación.'],
+    ['a', 'SUM', 'Un hospital alquila una máquina de resonancia magnética durante cuatro años.'],
+    ['a', 'SER', 'Una diputación contrata el mantenimiento de las aplicaciones informáticas.'],
+    ['a', 'COB', 'Una empresa construye un aparcamiento subterráneo y lo explota cobrando por plaza.'],
+  ],
+});
+
+// ---------------------------------------------------------------------
+// Más cálculos del temario
+// ---------------------------------------------------------------------
+calcEasy.push(
+  // Tramitación de urgencia
+  () => {
+    const p = pick([10, 15, 20, 30]);
+    const v = p / 2;
+    const fmtD = (x) => (Number.isInteger(x) ? x : num(x, 1)) + ' días';
+    const { options, correctIndex } = makeOptions(fmtD(v), [p, p * 2, p + 5, p - 5, Math.floor(v) - 1].filter((x) => x > 0 && x !== v).map(fmtD));
+    return { text: `<span class="xl-tag">Acto administrativo</span> Un trámite tiene un plazo ordinario de <b>${p} días</b> y se acuerda la <b>tramitación de urgencia</b> del procedimiento. ¿Qué plazo queda?`,
+      options, correctIndex, formula: 'Urgencia: los plazos se reducen a la mitad (salvo solicitudes y recursos)', steps: `${p} / 2 = <b>${fmtD(v)}</b>` };
+  },
+  // Conservación de la documentación
+  () => {
+    const y = rnd(2020, 2027);
+    const v = y + 6;
+    const { options, correctIndex } = makeOptions(String(v), [y + 4, y + 5, y + 10, y + 1].map(String));
+    return { text: `<span class="xl-tag">Documentos societarios</span> El último asiento del libro Diario de una empresa es de diciembre de <b>${y}</b>. ¿Hasta qué año, como mínimo, debe conservar sus libros y justificantes?`,
+      options, correctIndex, formula: 'Conservación: 6 años desde el último asiento (art. 30 del Código de Comercio)', steps: `${y} + 6 = <b>${v}</b>` };
+  },
+);
+calcAdvanced.push(
+  // Ampliación máxima de un plazo en días hábiles
+  () => {
+    const n = randomDate(), p = pick([10, 15]);
+    const tot = p + Math.floor(p / 2), end = addWorking(n, tot);
+    return dateQ('Acto administrativo', `Se notifica un requerimiento el <b>${fmtY(n)}</b> con un plazo de <b>${p} días hábiles</b>, y la Administración concede la <b>ampliación máxima</b>. ¿Cuál es el último día?${NOFEST}`,
+      end, [addWorking(n, p), addWorking(n, p * 2), addDays(n, tot), addWorking(n, tot + 1)],
+      'La ampliación no puede superar la mitad del plazo inicial', `${p} + ${Math.floor(p / 2)} = ${tot} días hábiles desde el día siguiente al ${fmt(n)} → <b>${fmtY(end)}</b>`);
+  },
+  // Garantía definitiva
+  () => {
+    const base = rnd(30, 900) * 1000, withVat = Math.random() < 0.5;
+    const v = r2(base * 0.05);
+    return moneyQ('Contratación pública', `Un contrato público se adjudica por <b>${eur(withVat ? base * 1.21 : base)}</b> ${withVat ? '<b>IVA incluido</b> (21 %)' : 'sin IVA'}. ¿Qué garantía definitiva debe constituir la empresa adjudicataria?`,
+      v, [r2(base * 1.21 * 0.05), r2(base * 0.03), r2(base * 0.1), r2(base * 0.21)],
+      'Garantía definitiva = 5 % del precio de adjudicación, IVA excluido', `${withVat ? `${eur(base * 1.21)} / 1,21 = ${eur(base)} · ` : ''}${eur(base)} × 5 % = <b>${eur(v)}</b>`);
+  },
+  // ¿Puede ser contrato menor?
+  () => {
+    const obra = Math.random() < 0.4, lim = obra ? 40000 : 15000;
+    const base = Math.round(lim * pick([0.6, 0.75, 0.9, 1.1, 1.3]) / 100) * 100;
+    const ok = base < lim;
+    const what = obra ? 'unas <b>obras</b> de reforma' : pick(['un <b>servicio</b> de mantenimiento', 'el <b>suministro</b> de mobiliario']);
+    const correct = ok ? `Sí, porque no llega a ${eur(lim)} sin IVA` : `No, porque supera ${eur(lim)} sin IVA`;
+    const wrong = [ok ? `No, porque con IVA supera ${eur(lim)}` : `Sí, porque no llega a ${eur(obra ? 100000 : 40000)}`, `${ok ? 'No' : 'Sí'}, porque el límite es ${eur(obra ? 15000 : 40000)} sin IVA`, 'No, los ayuntamientos no pueden hacer contratos menores'];
+    const { options, correctIndex } = makeOptions(correct, wrong);
+    return { text: `<span class="xl-tag">Contratación pública</span> Un ayuntamiento quiere contratar ${what} por <b>${eur(base)} + IVA</b>. ¿Puede tramitarlo como <b>contrato menor</b>?`,
+      options, correctIndex, formula: 'Contrato menor: obras < 40.000 €; suministros y servicios < 15.000 € (valor estimado, sin IVA)', steps: `${eur(base)} ${ok ? '<' : '≥'} ${eur(lim)} → <b>${ok ? 'sí' : 'no'} puede ser contrato menor</b>` };
+  },
+);
+
 const jurCalc = (used, level = 'basic') => {
   if (level !== 'advanced' && Math.random() < 0.5) return theory(used, level);
   return pick(level === 'advanced' ? calcAdvanced : calcEasy)();
 };
 jurCalc.leveled = true;
 
-const juridicoGens = [theory, theory, theory, courtCase, normCase, formCase, rightsCase, jurCalc, jurCalc];
-module.exports = { juridicoGens, theory, courtCase, normCase, formCase, rightsCase, calcEasy, calcAdvanced, addWorking, addMonths, nextWorking, D };
+const juridicoGens = [theory, theory, units, units, units, courtCase, normCase, formCase, rightsCase,
+  branchCase, placeCase, contractKindCase, organCase, competenceCase, docCase, publicContractCase, jurCalc, jurCalc];
+module.exports = { juridicoGens, theory, units, branchCase, placeCase, contractKindCase, organCase, competenceCase, docCase, publicContractCase, courtCase, normCase, formCase, rightsCase, calcEasy, calcAdvanced, addWorking, addMonths, nextWorking, D };

@@ -257,10 +257,10 @@ const calcEasy = [
   },
   // Importe de las horas extraordinarias
   () => {
-    const ph = rnd(10, 16) + pick([0, 0.5]), inc = pick([0, 25, 50, 75]), h = rnd(3, 12);
+    const ph = rnd(10, 16) + pick([0, 0.5]), inc = pick([25, 50, 75, 100]), h = rnd(3, 12);
     const v = r2(ph * (1 + inc / 100) * h);
     return calc('Jornada', `Una persona hace <b>${h} horas extraordinarias</b> este mes. Su hora ordinaria vale <b>${eur(ph)}</b> y el convenio paga las horas extra con un recargo del <b>${inc} %</b>. ¿Cuánto cobra por ellas?`,
-      v, [r2(ph * h), r2(ph * (inc / 100) * h), r2(ph * (1 + inc / 100)), r2(v * 1.25)], eur,
+      v, [r2(ph * h), r2(ph * (inc / 100) * h), r2(ph * (1 + inc / 100)), r2(v * 1.25), r2(ph * (1 + inc / 200) * h)], eur,
       'Importe = precio de la hora ordinaria × (1 + recargo) × horas', `${eur(ph)} × ${num(1 + inc / 100)} × ${h} = <b>${eur(v)}</b>`);
   },
 ];
@@ -289,7 +289,7 @@ const calcAdvanced = [
     const all = UNEMP.map(([, x]) => x);
     const i = all.indexOf(v);
     return calc('Desempleo', `Una persona se queda en paro tras haber cotizado <b>${num(dc, 0)} días</b> en los últimos 6 años. ¿Durante cuántos días puede cobrar la prestación contributiva por desempleo?`,
-      v, [all[i - 2], all[i - 1], all[i + 1], all[i + 2]].filter(Boolean), (x) => num(x, 0) + ' días',
+      v, [all[i - 2], all[i - 1], all[i + 1], all[i + 2], all[i - 3], all[i + 3]].filter(Boolean), (x) => num(x, 0) + ' días',
       'Por cada 180 días cotizados a partir de 360 se cobran 60 días más (de 120 a un máximo de 720)',
       `${num(dc, 0)} días cotizados → tramo ${UNEMP[i + 1] ? 'de ' + num(UNEMP[i][0], 0) + ' a ' + num(UNEMP[i + 1][0] - 1, 0) : 'de ' + num(UNEMP[i][0], 0) + ' o más'} días → <b>${v} días</b> de prestación`);
   },
