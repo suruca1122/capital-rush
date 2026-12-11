@@ -85,7 +85,7 @@ document.querySelectorAll('.quick [data-q]').forEach((b) => (b.onclick = () => {
 }));
 
 document.querySelectorAll('input[name="mg"]').forEach((i) => i.addEventListener('change', () => {
-  document.querySelector('.mg-groups').classList.toggle('hidden', !$('mg-on').checked);
+  document.querySelectorAll('.mg-groups').forEach((el) => el.classList.toggle('hidden', !$('mg-on').checked));
 }));
 
 $('createBtn').onclick = () => {
@@ -95,7 +95,7 @@ $('createBtn').onclick = () => {
   if (!topics.length) return alert('Elige al menos un tema');
   const discountTypes = Object.fromEntries(DISCOUNT_TOPICS.map((k) => [k, (document.querySelector(`input[name="dt-${k}"]:checked`) || {}).value || 'both']));
   socket.emit('host:create', { topics, time: $('time').value, rounds: $('rounds').value, difficulty: $('difficulty').value, discountTypes, theme: currentTheme(),
-    multigroup: $('mg-on').checked, groups: $('mgGroups').value.split(/[\n,;]+/).map((g) => g.trim()).filter(Boolean) }, (res) => {
+    multigroup: $('mg-on').checked, groupPodium: $('gp-on').checked, groups: $('mgGroups').value.split(/[\n,;]+/).map((g) => g.trim()).filter(Boolean) }, (res) => {
     if (!res.ok) return;
     room = { code: res.code, token: res.token };
     sessionStorage.setItem('cr-host', JSON.stringify(room));
@@ -142,6 +142,8 @@ if (VIEW) {
   socket.on('view', ({ action }) => {
     if (action === 'countdown') countdown();
     else if (action === 'race') goRace();
+    else if (action === 'podium-groups') showPodiumView('groups');
+    else if (action === 'podium-solo') showPodiumView('solo');
   });
   // Cuenta atrás «Siguiente pregunta en N» (la marca la pantalla del profesorado)
   socket.on('prepare', (d) => {
@@ -368,7 +370,6 @@ const auto = {
   try {
     const saved = JSON.parse(localStorage.getItem('cr-auto') || 'null');
     if (saved) {
-      if (saved.on) $('auto-on').checked = true;
       if (saved.sol) $('autoSol').value = String(saved.sol);
       if (saved.race) $('autoRace').value = String(saved.race);
     }
@@ -634,7 +635,7 @@ function goRace() {
     setTimeout(updateLaneLabels, 2300);
     if (r.finished) {
       lastPodium = r.podium;
-      setTimeout(() => showPodium(r.podium), 2300 + 5000);     // se ve la llegada y a los 5 s, el podio
+      setTimeout(() => showPodium(r.podium, r.groupPodium), 2300 + 5000);     // se ve la llegada y a los 5 s, el podio
     } else {
       setTimeout(() => {
         if (phase !== 'race') return;
@@ -682,13 +683,58 @@ document.addEventListener('keydown', (e) => {
 });
 
 // ---------- Podio ----------
-socket.on('podium', (d) => showPodium(d.players));
+socket.on('podium', (d) => showPodium(d.players, d.groupPodium));
 
-function showPodium(list) {
+// Con podio de grupos, primero se ve el individual y a los 10 s el de grupos;
+// el botón permite alternar (las pantallas de aula siguen a la del profesorado).
+let podiumData = null, podiumTimer = null;
+const SOLO_TITLE = '<span class="wt-crown">👑</span><span class="logo">¡LARGA VIDA AL REY O A LA REINA!</span><span class="wt-crown">👑</span>';
+const GROUP_TITLE = '<span class="wt-crown">🏆</span><span class="logo">¡GRUPO CAMPEÓN!</span><span class="wt-crown">🏆</span>';
+function showPodium(list, groups) {
   if ($('podium').classList.contains('active')) return;
   stopTimer();
   autoStop();
   show('podium');
+  podiumData = { list, groups: groups && groups.length >= 2 ? groups : null };
+  clearTimeout(podiumTimer);
+  $('podViewBtn').classList.toggle('hidden', !podiumData.groups);
+  showPodiumView('solo', true);
+  if (podiumData.groups && !VIEW) podiumTimer = setTimeout(() => setPodiumView('groups'), 10000);
+}
+function setPodiumView(view) {
+  clearTimeout(podiumTimer);
+  showPodiumView(view);
+  socket.emit('host:view', { action: view === 'groups' ? 'podium-groups' : 'podium-solo' });
+}
+$('podViewBtn').onclick = () => setPodiumView($('podium').dataset.view === 'groups' ? 'solo' : 'groups');
+function showPodiumView(view, first = false) {
+  if (!podiumData) return;
+  if (view === 'groups' && !podiumData.groups) return;
+  if (!first && $('podium').dataset.view === view) return;
+  $('podium').dataset.view = view;
+  $('podViewBtn').textContent = view === 'groups' ? '👤 Ver podio individual' : '👥 Ver podio de grupos';
+  if (view === 'groups') renderGroupPodium(podiumData.groups);
+  else renderSoloPodium(podiumData.list);
+  Sfx.fanfare();
+  setTimeout(() => confetti(view === 'groups' ? 5000 : 6000), first ? 1200 : 400);
+}
+function renderGroupPodium(groups) {
+  document.querySelector('#podium .winner-title').innerHTML = GROUP_TITLE;
+  const top = groups.slice(0, 3);
+  const order = [1, 0, 2].filter((i) => top[i]);
+  const faces = (g) => g.members.slice(0, 8).map((m) => avatarHTML(m.avatar, m.acc)).join('') + (g.count > 8 ? `<span class="more">+${g.count - 8}</span>` : '');
+  $('podiumWrap').innerHTML = order.map((i) => {
+    const g = top[i];
+    return `<div class="pod gpod p${i + 1}" style="--gc:${groupColor(g.group)}">
+      <div class="gfaces">${faces(g)}</div>
+      <div class="nm">${i === 0 ? '🏆 ' : ''}<span class="gname">${esc(g.group || 'Sin grupo')}</span></div>
+      <div class="meta"><b>${g.metres} m</b> · ${g.correct} ${g.correct === 1 ? 'acierto' : 'aciertos'}<br>${g.count} ${g.count === 1 ? 'participante' : 'participantes'} · media ${g.avg} m</div>
+      <div class="block">${i + 1}</div></div>`;
+  }).join('');
+  $('restList').innerHTML = groups.slice(3).map((g, i) => `<div class="ri"><span class="muted">${i + 4}º</span><span class="gp" style="--gc:${groupColor(g.group)}">${esc(g.group || 'Sin grupo')}</span> <span class="muted">${g.metres} m · ${g.count} part. · media ${g.avg} m</span></div>`).join('');
+}
+function renderSoloPodium(list) {
+  document.querySelector('#podium .winner-title').innerHTML = SOLO_TITLE;
   const top = list.slice(0, 3);
   const order = [1, 0, 2].filter((i) => top[i]);
   $('podiumWrap').innerHTML = order.map((i) => {
@@ -699,12 +745,11 @@ function showPodium(list) {
       <div class="block">${i + 1}</div></div>`;
   }).join('');
   $('restList').innerHTML = list.slice(3).map((p, i) => `<div class="ri"><span class="muted">${i + 4}º</span>${avatarHTML(p.avatar, p.acc)}${esc(p.name)}${p.group ? ` <span class="gp" style="--gc:${groupColor(p.group)}">${esc(p.group)}</span>` : ''} <span class="muted">${Math.min(p.pos, track)} m</span></div>`).join('');
-  Sfx.fanfare();
-  setTimeout(() => confetti(6000), 1200);
 }
 
 $('againBtn').onclick = () => {
   autoStop();
+  clearTimeout(podiumTimer);
   socket.emit('host:restart');
   $('podium').classList.remove('active');
   showLobby();

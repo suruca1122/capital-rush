@@ -72,6 +72,28 @@ function ranking(room) {
   return [...room.players.values()].sort((a, b) => b.pts - a.pts || lt(a) - lt(b) || b.correct - a.correct || a.totalTime - b.totalTime);
 }
 
+// Clasificación por grupos (competición multigrupo con podio de grupos):
+// suma de los metros de todos sus participantes; desempata la suma de aciertos y luego el mejor puesto individual.
+function groupRanking(room) {
+  if (!room.settings.multigroup || !room.settings.groupPodium) return null;
+  const rank = ranking(room);
+  const m = new Map();
+  rank.forEach((p, i) => {
+    const k = p.group || '';
+    if (!m.has(k)) m.set(k, { group: k, metres: 0, correct: 0, members: [], best: i });
+    const g = m.get(k);
+    g.metres += Math.min(p.pos, TRACK); g.correct += p.correct;
+    g.members.push({ name: p.name, avatar: p.avatar, acc: p.acc });
+  });
+  const list = [...m.values()].sort((a, b) => b.metres - a.metres || b.correct - a.correct || a.best - b.best);
+  return list.map((g) => ({ group: g.group, metres: g.metres, correct: g.correct, count: g.members.length, avg: Math.round(g.metres / g.members.length), members: g.members }));
+}
+function groupResult(groups, p) {
+  if (!groups || groups.length < 2) return null;
+  const i = groups.findIndex((g) => g.group === (p.group || ''));
+  return i < 0 ? null : { name: p.group, position: i + 1, total: groups.length, metres: groups[i].metres };
+}
+
 function lobbyState(room) {
   return { code: room.code, state: room.state, settings: room.settings, round: room.round, track: TRACK, players: [...room.players.values()].map(publicPlayer) };
 }
@@ -174,11 +196,13 @@ function reveal(room) {
   if (finished) room.state = 'finished';
 
   const order = correctOnes.map(([id]) => id);
+  const groups = finished ? groupRanking(room) : null;
   const payload = {
     round: room.round, correctIndex: q.correctIndex, formula: q.formula, steps: q.steps, counts,
     results, order, finished, track: TRACK, goal: room.settings.rounds,
     players: rank.map(publicPlayer),
     podium: finished ? rank.map((p) => ({ ...publicPlayer(p) })) : null,
+    groupPodium: groups,
   };
   io.to(room.hostRoom).to(room.viewRoom).emit('reveal', payload);
   for (const p of room.players.values()) {
@@ -188,7 +212,7 @@ function reveal(room) {
       ...results[p.id], correctIndex: q.correctIndex, correctText: q.options[q.correctIndex],
       formula: q.formula, steps: q.steps, position, total: rank.length, pos: p.pos, track: TRACK,
       correctCount: p.correct, goal: room.settings.rounds,
-      finished, winner: finished ? publicPlayer(rank[0]) : null, streak: p.streak,
+      finished, winner: finished ? publicPlayer(rank[0]) : null, streak: p.streak, groupResult: groupResult(groups, p),
     });
   }
 }
@@ -197,8 +221,9 @@ function endGame(room) {
   clearTimers(room);
   room.state = 'finished';
   const rank = ranking(room);
-  io.to(room.hostRoom).to(room.viewRoom).emit('podium', { players: rank.map(publicPlayer), track: TRACK });
-  rank.forEach((p, i) => p.socketId && io.to(p.socketId).emit('gameover', { position: i + 1, total: rank.length, winner: publicPlayer(rank[0]) }));
+  const groups = groupRanking(room);
+  io.to(room.hostRoom).to(room.viewRoom).emit('podium', { players: rank.map(publicPlayer), track: TRACK, groupPodium: groups });
+  rank.forEach((p, i) => p.socketId && io.to(p.socketId).emit('gameover', { position: i + 1, total: rank.length, winner: publicPlayer(rank[0]), groupResult: groupResult(groups, p) }));
 }
 
 // ---------------------------------------------------------------------
@@ -217,6 +242,7 @@ io.on('connection', (socket) => {
         difficulty: ['basic', 'mix', 'advanced'].includes(settings.difficulty) ? settings.difficulty : 'basic',
         theme: settings.theme === 'light' ? 'light' : 'dark',
         multigroup: !!settings.multigroup,
+        groupPodium: !!settings.multigroup && settings.groupPodium !== false,
         groups: settings.multigroup ? [...new Set((Array.isArray(settings.groups) ? settings.groups : []).map(cleanGroup).filter(Boolean))].slice(0, 20) : [],
         discountTypes: Object.fromEntries(['sdiscount', 'cdiscount'].map((k) => {
           const v = (settings.discountTypes || {})[k];
@@ -266,7 +292,7 @@ io.on('connection', (socket) => {
   socket.on('host:view', (d) => {
     const room = hostRoom(); if (!room) return;
     const action = (d || {}).action;
-    if (['countdown', 'race'].includes(action)) io.to(room.viewRoom).emit('view', { action });
+    if (['countdown', 'race', 'podium-groups', 'podium-solo'].includes(action)) io.to(room.viewRoom).emit('view', { action });
   });
   socket.on('host:next', () => { const room = hostRoom(); if (room && room.state === 'reveal') nextQuestion(room); });
   socket.on('host:skip', () => { const room = hostRoom(); if (room && room.state === 'question') reveal(room); });
@@ -335,7 +361,8 @@ io.on('connection', (socket) => {
     socket.data = { role: 'player', code, id: p.id };
     room.lastActivity = Date.now();
     const position = ranking(room).findIndex((x) => x.id === p.id) + 1;
-    cb({ ok: true, playerId: p.id, player: publicPlayer(p), state: room.state, position, total: room.players.size, track: TRACK });
+    cb({ ok: true, playerId: p.id, player: publicPlayer(p), state: room.state, position, total: room.players.size, track: TRACK,
+      groupResult: room.state === 'finished' ? groupResult(groupRanking(room), p) : null });
     emitLobby(room);
     // Si se reconecta en mitad de una pregunta, se la reenviamos
     if (room.state === 'question') {

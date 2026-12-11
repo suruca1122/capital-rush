@@ -87,7 +87,7 @@ function join(auto = false) {
     $('waitGroup').textContent = me.group ? '👥 ' + me.group : '';
     $('waitGroup').classList.toggle('hidden', !me.group);
     if (res.state === 'lobby') show('wait');
-    else if (res.state === 'finished') showFinal(res.position, res.total);
+    else if (res.state === 'finished') showFinal(res.position, res.total, res.groupResult);
     else if (res.state === 'reveal') { show('wait'); }
     // si está en 'question', el servidor reenvía la pregunta
   });
@@ -226,17 +226,18 @@ socket.on('result', (r) => {
     $('mtFill').style.transition = ''; $('mtMe').style.transition = '';
     $('mtFill').style.width = toPct + '%'; $('mtMe').style.left = toPct + '%';
   }));
-  if (r.finished) setTimeout(() => showFinal(r.position, r.total), 5000);
+  if (r.finished) setTimeout(() => showFinal(r.position, r.total, r.groupResult), 5000);
 });
 
-socket.on('gameover', (g) => showFinal(g.position, g.total));
+socket.on('gameover', (g) => showFinal(g.position, g.total, g.groupResult));
 
-function showFinal(position, total) {
+function showFinal(position, total, gr) {
   const medals = { 1: '🥇', 2: '🥈', 3: '🥉' };
   $('finalMedal').textContent = medals[position] || '🏁';
   $('finalTitle').textContent = position === 1 ? '👑 ¡LA CORONA ES TUYA! 👑' : position <= 3 ? '¡Al podio de la corte!' : '¡Carrera terminada!';
   $('finalAvatar').innerHTML = avatarHTML(me.avatar, me.acc);
-  $('finalTxt').innerHTML = `Has quedado <b>${position}º</b> de ${total}`;
+  $('finalTxt').innerHTML = `Has quedado <b>${position}º</b> de ${total}`
+    + (gr ? `<span class="final-group">${gr.position === 1 ? '🏆 ' : '👥 '}Tu grupo, <b>${esc(gr.name)}</b>, ha quedado <b>${gr.position}º</b> de ${gr.total}</span>` : '');
   show('final');
   if (position === 1) { Sfx.fanfare(); confetti(5000); }
 }

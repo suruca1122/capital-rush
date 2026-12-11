@@ -51,7 +51,9 @@ body.light .field select option { background: #fff; color: var(--text); }
 body.light .topic-pick label { background: #fff; }
 body.light .topic-pick input:checked + label { background: color-mix(in srgb, var(--tc) 14%, #fff); box-shadow: 0 6px 18px color-mix(in srgb, var(--tc) 35%, transparent); }
 body.light .howto { background: #0086ad0f; border-color: #0086ad40; }
-body.light .howto ol { color: var(--text); }
+body.light .howto ol, body.light .howto ul, body.light .howto h4 { color: var(--text); }
+body.light .howto.guide { background: #c9750010; border-color: #c9750050; }
+body.light .howto.guide summary { color: #9a5600; }
 body.light .howto b { color: var(--text); }
 body.light .seg label { background: #fff; }
 body.light .seg input:checked + label { background: var(--yellow); color: #fff; }

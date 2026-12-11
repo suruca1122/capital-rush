@@ -25,9 +25,12 @@ Juegan de 2 a 40 personas a la vez desde el móvil o el ordenador. El profesorad
 Una misma partida admite alumnado de cualquier aula o centro (hasta 40 en total): basta con pasarles el código o el QR.
 Para que otras aulas vean la pantalla grande **en directo y sin retraso**, se abre en su ordenador **`/pantalla?c=CÓDIGO`** (la sala de espera de `/profe` muestra el enlace exacto) y se proyecta. Es una copia de solo lectura: se ven la sala de espera con el QR, las preguntas, el tiempo, las soluciones, la carrera y el podio, pero no tiene botones; la partida la sigue dirigiendo `/profe`. No hay límite de pantallas de aula y no cuentan como participantes. Si se abre con la partida empezada, se engancha a la pregunta en curso. Para oír los sonidos hay que tocar o hacer clic una vez en la pantalla.
 
-**Competición multigrupo.** Al configurar la partida, marca *👥 Competición multigrupo: Sí*. Cada participante indica, además de su nombre, su **grupo** (aula, centro…), y en la sala de espera aparece en la caja de su grupo, con el número de participantes de cada uno. En la carrera, los carriles se ordenan por grupos y cada nombre lleva una etiqueta de color con su grupo, que también sale en el podio.
+**Competición multigrupo** (desactivada por defecto). Al configurar la partida, marca *👥 Competición multigrupo: Sí*. Cada participante indica, además de su nombre, su **grupo** (aula, centro…), y en la sala de espera aparece en la caja de su grupo, con el número de participantes de cada uno. En la carrera, los carriles se ordenan por grupos y cada nombre lleva una etiqueta de color con su grupo, que también sale en el podio.
 - **Con lista de grupos** (escribe uno por línea o sepáralos por comas): el alumnado elige su grupo en un desplegable, así que no hay errores de escritura. Las cajas de los grupos aparecen desde el principio, aunque estén vacías.
 - **Sin lista:** cada participante escribe su grupo, y el móvil le sugiere los que ya existen. Los nombres que solo cambian en mayúsculas, tildes, espacios o «º» se juntan en uno («1ºA», «1º a» y «1 A» son el mismo grupo).
+- **Podio por grupos** (se activa por defecto al marcar multigrupo, y se puede desmarcar): al terminar sale primero el podio individual y, a los 10 segundos, el de grupos. Con el botón *👥 Ver podio de grupos / 👤 Ver podio individual* se alterna entre los dos, y las pantallas de aula cambian a la vez. Gana el grupo que suma más metros entre todos sus participantes; si hay empate, cuenta la suma de aciertos y después el mejor puesto individual. También se muestra la media por participante. En el móvil, cada participante ve su puesto y el de su grupo.
+
+La pantalla de configuración de `/profe` incluye una **guía de las opciones** (desplegable) para quien la usa por primera vez.
 
 **Duración de la carrera**, que es el **mínimo de aciertos para poder ganar**: Super Sprint (5), **Sprint (10, por defecto)**, Media distancia (15), Larga distancia (20), Maratón (25) y Super Maratón (30). No hay límite de preguntas.
 
@@ -128,7 +131,7 @@ Si alguien llega al trono, se ve su llegada en la carrera y a los 5 segundos apa
 En el móvil y en el ordenador, la pregunta y el resultado aprovechan todo el espacio. La letra crece todo lo que cabe, con interlineado y separaciones proporcionales, y nunca baja del tamaño mínimo de lectura. Si una pregunta muy larga no cabe en un móvil pequeño, se puede desplazar en lugar de reducir la letra. En el ordenador, la pantalla se ensancha y las opciones se colocan en dos columnas.
 
 ### Modo automático
-- Se elige en la configuración (**Manual / Automático**) y se puede activar o desactivar durante la partida con el botón **🤖 Auto**.
+- Viene **activado por defecto**. Se elige en la configuración (**Manual / Automático**) y se puede activar o desactivar durante la partida con el botón **🤖 Auto**.
 - Hay dos tiempos: el de la **solución** y el de la **carrera**, a elegir entre 5, 8, 10, 15, 20 y 30 s.
 - El botón **Siguiente** muestra la cuenta atrás. Durante la carrera, la cuenta atrás para la siguiente pregunta se ve en grande en el proyector y en los móviles.
 - **⏸️ Pausar / ▶️ Continuar** detiene y reanuda la cuenta atrás.
