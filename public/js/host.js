@@ -236,7 +236,7 @@ function buildLanes() {
   $('track').style.setProperty('--n', players.length);
   lanes.innerHTML = players.map((p) => `
     <div class="lane" data-id="${p.id}">
-      <div class="lane-label"><span class="rk"></span><span class="nm">${esc(p.name)}</span><span class="m"></span><span class="ac"></span></div>
+      <div class="lane-label"><span class="rk"></span><span class="lb"><span class="nm">${esc(p.name)}</span><span class="st"><span class="m"></span><span class="ac"></span></span></span></div>
       <div class="lane-road"><div class="runner" style="--p:${Math.min(p.pos, track) / track}">
         <span class="trail"></span>${avatarHTML(p.avatar, p.acc)}<span class="place hidden"></span>
       </div></div>
@@ -258,6 +258,29 @@ function sizeLanes() {
   $('track').classList.toggle('two', two);
   const h = Math.min(90, (lanes.clientHeight || avail) / rows);
   lanes.style.setProperty('--lh', h + 'px');
+  fitLabels();
+}
+// Etiquetas de los carriles: el nombre se ve entero. Con carriles altos, nombre arriba y metros/aciertos debajo;
+// con carriles bajos, todo en una línea. El ancho se ajusta al nombre más largo y, si no cabe, se reduce la letra.
+function fitLabels() {
+  const lanes = $('lanes');
+  const labels = [...lanes.querySelectorAll('.lane-label')];
+  if (!labels.length || !lanes.clientWidth) return;
+  const h = parseFloat(lanes.style.getPropertyValue('--lh')) || 40;
+  lanes.classList.toggle('compact', h < 40);
+  const two = lanes.classList.contains('two');
+  const colW = two ? (lanes.clientWidth - 18) / 2 : lanes.clientWidth;
+  const maxW = colW * (window.innerWidth <= 820 ? 0.5 : 0.38);
+  lanes.style.setProperty('--nmk', 1);
+  lanes.style.setProperty('--lw', 'max-content');
+  const need = Math.max(...labels.map((l) => l.getBoundingClientRect().width)) + 2;
+  let k = need > maxW ? Math.max(0.55, maxW / need) : 1;
+  lanes.style.setProperty('--nmk', k);
+  // comprobación: si aún hay algún nombre cortado, se reduce un poco más
+  lanes.style.setProperty('--lw', Math.ceil(Math.min(need * k, maxW)) + 'px');
+  for (let i = 0; i < 10 && k > 0.5 && labels.some((l) => l.scrollWidth > l.clientWidth + 1); i++) {
+    k = Math.round(k * 0.94 * 1000) / 1000; lanes.style.setProperty('--nmk', k);
+  }
 }
 window.addEventListener('resize', sizeLanes);
 
@@ -274,6 +297,7 @@ function updateLaneLabels() {
     lane.classList.toggle('off', !p.connected);
     lane.querySelector('.runner').classList.toggle('leader', p.pos > 0 && p.pos === leaderPos);
   });
+  fitLabels();
 }
 
 // ---------- Fases de la pantalla ----------
