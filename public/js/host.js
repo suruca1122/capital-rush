@@ -10,6 +10,7 @@ let roomState = 'lobby';
 let timerRAF = null;
 let answeredIds = new Set();
 let lastPodium = null;
+let roomSettings = {};    // ajustes de la partida (multigrupo, grupos…)
 // Pantalla de aula (/pantalla?c=CÓDIGO): copia en directo de esta pantalla, sin controles
 const VIEW = location.pathname.replace(/\/+$/, '') === '/pantalla';
 if (VIEW) document.body.classList.add('viewer');
@@ -83,13 +84,18 @@ document.querySelectorAll('.quick [data-q]').forEach((b) => (b.onclick = () => {
   Sfx.unlock(); Sfx.pop();
 }));
 
+document.querySelectorAll('input[name="mg"]').forEach((i) => i.addEventListener('change', () => {
+  document.querySelector('.mg-groups').classList.toggle('hidden', !$('mg-on').checked);
+}));
+
 $('createBtn').onclick = () => {
   readAutoSettings();
   Sfx.unlock(); Sfx.pop();
   const topics = [...document.querySelectorAll('.topic-pick input:checked')].map((i) => i.value);
   if (!topics.length) return alert('Elige al menos un tema');
   const discountTypes = Object.fromEntries(DISCOUNT_TOPICS.map((k) => [k, (document.querySelector(`input[name="dt-${k}"]:checked`) || {}).value || 'both']));
-  socket.emit('host:create', { topics, time: $('time').value, rounds: $('rounds').value, difficulty: $('difficulty').value, discountTypes, theme: currentTheme() }, (res) => {
+  socket.emit('host:create', { topics, time: $('time').value, rounds: $('rounds').value, difficulty: $('difficulty').value, discountTypes, theme: currentTheme(),
+    multigroup: $('mg-on').checked, groups: $('mgGroups').value.split(/[\n,;]+/).map((g) => g.trim()).filter(Boolean) }, (res) => {
     if (!res.ok) return;
     room = { code: res.code, token: res.token };
     sessionStorage.setItem('cr-host', JSON.stringify(room));
@@ -170,6 +176,7 @@ function applyLobby(l) {
   players = l.players;
   track = l.track;
   if (l.settings && l.settings.rounds) goal = l.settings.rounds;
+  if (l.settings) roomSettings = l.settings;
   if (l.settings && l.settings.theme) applyTheme(l.settings.theme);
   roomState = l.state;
   if (l.state === 'lobby' && players.some((p) => !before.has(p.id)) && before.size >= 0 && document.getElementById('lobby').classList.contains('active')) Sfx.pop();
@@ -188,21 +195,56 @@ function renderLobby() {
   $('startBtn').disabled = players.length < 2;
   $('startHint').textContent = players.length < 2 ? 'Se necesitan al menos 2 participantes' : '¡Todo listo! Pulsa para arrancar';
   const box = $('lobbyPlayers');
-  const existing = new Map([...box.children].map((el) => [el.dataset.id, el]));
+  const mg = !!roomSettings.multigroup;
+  box.classList.toggle('grouped', mg);
+  if (!mg) box.querySelectorAll('.lg-group').forEach((g) => g.remove());
+  const existing = new Map([...box.querySelectorAll('.lp')].map((el) => [el.dataset.id, el]));
+  // En multigrupo, una caja por grupo (primero los de la lista del profesorado, aunque estén vacíos)
+  const groupBox = (name) => {
+    let g = [...box.querySelectorAll('.lg-group')].find((x) => x.dataset.g === name);
+    if (!g) {
+      g = document.createElement('div');
+      g.className = 'lg-group card'; g.dataset.g = name;
+      g.style.setProperty('--gc', groupColor(name));
+      g.innerHTML = `<div class="lg-head"><span class="lg-name">${esc(name || 'Sin grupo')}</span><span class="lg-count"></span></div><div class="lg-list"></div>`;
+      box.appendChild(g);
+    }
+    return g;
+  };
+  if (mg) {
+    const order = [...(roomSettings.groups || [])];
+    players.forEach((p) => { if (!order.includes(p.group || '')) order.push(p.group || ''); });
+    order.forEach((n) => box.appendChild(groupBox(n)));   // recoloca en orden
+    box.querySelectorAll('.lg-group').forEach((g) => { if (!order.includes(g.dataset.g)) g.remove(); });
+  }
   players.forEach((p) => {
     let el = existing.get(p.id);
     if (!el) {
       el = document.createElement('div');
       el.className = 'lp card';
       el.dataset.id = p.id;
-      box.appendChild(el);
     }
+    const parent = mg ? groupBox(p.group || '').querySelector('.lg-list') : box;
+    if (el.parentElement !== parent) parent.appendChild(el);
     el.classList.toggle('off', !p.connected);
     el.innerHTML = `<button class="kick" title="Expulsar">✕</button>${avatarHTML(p.avatar, p.acc)}<div class="nm">${esc(p.name)}</div>`;
     el.querySelector('.kick').onclick = () => { if (confirm(`¿Expulsar a ${p.name}?`)) socket.emit('host:kick', p.id); };
     existing.delete(p.id);
   });
   existing.forEach((el) => el.remove());
+  if (mg) box.querySelectorAll('.lg-group').forEach((g) => {
+    const n = g.querySelector('.lg-list').children.length;
+    g.querySelector('.lg-count').textContent = n;
+    g.classList.toggle('empty', n === 0);
+  });
+}
+// Color fijo para cada grupo
+const GROUP_COLORS = ['#00e5ff', '#ff2bd6', '#ffd400', '#39ff88', '#ff9f1c', '#b388ff', '#ff5d73', '#4dabf7', '#a9e34b', '#f783ac'];
+function groupColor(name) {
+  const list = [...(roomSettings.groups || [])];
+  players.forEach((p) => { if (p.group && !list.includes(p.group)) list.push(p.group); });
+  const i = list.indexOf(name);
+  return GROUP_COLORS[(i < 0 ? 0 : i) % GROUP_COLORS.length];
 }
 
 $('startBtn').onclick = async () => {
@@ -232,11 +274,16 @@ function countdown() {
 // ---------- Pista ----------
 function buildLanes() {
   const lanes = $('lanes');
+  if (roomSettings.multigroup) {
+    const order = [...(roomSettings.groups || [])];
+    players.forEach((p) => { if (!order.includes(p.group || '')) order.push(p.group || ''); });
+    players = [...players].sort((a, b) => order.indexOf(a.group || '') - order.indexOf(b.group || ''));
+  }
   lanes.style.setProperty('--n', players.length);
   $('track').style.setProperty('--n', players.length);
   lanes.innerHTML = players.map((p) => `
     <div class="lane" data-id="${p.id}">
-      <div class="lane-label"><span class="rk"></span><span class="lb"><span class="nm">${esc(p.name)}</span><span class="st"><span class="m"></span><span class="ac"></span></span></span></div>
+      <div class="lane-label"><span class="rk"></span><span class="lb"><span class="nm">${esc(p.name)}</span><span class="st">${roomSettings.multigroup && p.group ? `<span class="gp" style="--gc:${groupColor(p.group)}">${esc(p.group)}</span>` : ''}<span class="m"></span><span class="ac"></span></span></span></div>
       <div class="lane-road"><div class="runner" style="--p:${Math.min(p.pos, track) / track}">
         <span class="trail"></span>${avatarHTML(p.avatar, p.acc)}<span class="place hidden"></span>
       </div></div>
@@ -648,10 +695,10 @@ function showPodium(list) {
     const p = top[i];
     return `<div class="pod p${i + 1}">
       ${avatarHTML(p.avatar, p.acc)}<div class="nm">${i === 0 ? '👑 ' : ''}${esc(p.name)}</div>
-      <div class="meta">${Math.min(p.pos, track)} m · ${p.correct} ${p.correct === 1 ? 'acierto' : 'aciertos'}</div>
+      ${p.group ? `<div class="pod-group" style="--gc:${groupColor(p.group)}">👥 ${esc(p.group)}</div>` : ''}<div class="meta">${Math.min(p.pos, track)} m · ${p.correct} ${p.correct === 1 ? 'acierto' : 'aciertos'}</div>
       <div class="block">${i + 1}</div></div>`;
   }).join('');
-  $('restList').innerHTML = list.slice(3).map((p, i) => `<div class="ri"><span class="muted">${i + 4}º</span>${avatarHTML(p.avatar, p.acc)}${esc(p.name)} <span class="muted">${Math.min(p.pos, track)} m</span></div>`).join('');
+  $('restList').innerHTML = list.slice(3).map((p, i) => `<div class="ri"><span class="muted">${i + 4}º</span>${avatarHTML(p.avatar, p.acc)}${esc(p.name)}${p.group ? ` <span class="gp" style="--gc:${groupColor(p.group)}">${esc(p.group)}</span>` : ''} <span class="muted">${Math.min(p.pos, track)} m</span></div>`).join('');
   Sfx.fanfare();
   setTimeout(() => confetti(6000), 1200);
 }

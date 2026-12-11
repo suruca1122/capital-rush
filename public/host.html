@@ -137,6 +137,21 @@
           <p class="help">Se aplica a todos los bloques. <b>Fácil:</b> solo preguntas básicas. <b>Progresivas:</b> empieza con preguntas fáciles y sube a avanzadas a medida que quien va en cabeza suma aciertos. <b>Avanzada:</b> solo preguntas avanzadas.</p>
         </div>
       </div>
+      <div class="row3 mg-row">
+        <div class="field">
+          <label>👥 Competición multigrupo</label>
+          <div class="seg" id="mgSeg">
+            <input type="radio" name="mg" id="mg-off" value="off" checked><label for="mg-off">No</label>
+            <input type="radio" name="mg" id="mg-on" value="on"><label for="mg-on">Sí</label>
+          </div>
+          <p class="help">Para jugar entre varias aulas o centros. Cada participante indica, además de su nombre, su <b>grupo</b>, y en la sala de espera aparecen agrupados.</p>
+        </div>
+        <div class="field mg-groups hidden">
+          <label>📋 Grupos (opcional)</label>
+          <textarea id="mgGroups" rows="4" placeholder="Un grupo por línea o separados por comas. Ej.:&#10;1º GA&#10;2º GA&#10;IES Valle del Cidacos"></textarea>
+          <p class="help">Si escribes los grupos, el alumnado <b>los elige de una lista</b> y no hay errores de escritura. Si lo dejas vacío, cada participante <b>escribe</b> su grupo y se juntan los que coinciden (sin tener en cuenta mayúsculas, tildes ni espacios).</p>
+        </div>
+      </div>
       <div class="row3 auto-row">
         <div class="field">
           <label>🤖 Avance automático</label>

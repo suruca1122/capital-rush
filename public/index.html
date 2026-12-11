@@ -25,6 +25,11 @@
     <input id="code" class="inp code" maxlength="4" autocomplete="off" autocapitalize="characters" placeholder="ABCD">
     <label class="lbl">Tu nombre</label>
     <input id="name" class="inp" maxlength="14" autocomplete="off" placeholder="Ej: Lucía">
+    <div id="groupBox" class="hidden">
+      <label class="lbl">Tu grupo <span class="muted">(aula, centro…)</span></label>
+      <select id="groupSel" class="inp"></select>
+      <input id="groupInp" class="inp" maxlength="24" autocomplete="off" placeholder="Ej: 1º GA IES Rey Don García">
+    </div>
     <label class="lbl">Elige tu avatar</label>
     <div class="preview"><span id="preview"></span></div>
     <div id="avatarGrid" class="avatar-grid"></div>
@@ -39,6 +44,7 @@
 <section id="wait" class="screen center">
   <div class="me-big" id="waitAvatar"></div>
   <h2 id="waitName"></h2>
+  <div id="waitGroup" class="wait-group hidden"></div>
   <div class="chip">✅ ¡Estás dentro!</div>
   <p class="muted big-txt">Mira la pantalla grande.<br>La carrera empieza cuando el profe lo diga…</p>
   <div class="dots"><span></span><span></span><span></span></div>

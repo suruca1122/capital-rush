@@ -29,6 +29,36 @@ $('avatarGrid').onclick = (e) => { const b = e.target.closest('button'); if (!b)
 $('accGrid').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; me.acc = b.dataset.e; renderPicker(); Sfx.unlock(); Sfx.pop(); };
 renderPicker();
 
+// ---------- Competición multigrupo ----------
+let roomInfo = null;      // { code, multigroup, closed, groups }
+function loadRoomInfo(code, then) {
+  if (code.length !== 4) { roomInfo = null; $('groupBox').classList.add('hidden'); return; }
+  socket.emit('room:info', { code }, (res) => {
+    roomInfo = res && res.ok ? { code, ...res } : null;
+    const on = !!(roomInfo && roomInfo.multigroup);
+    $('groupBox').classList.toggle('hidden', !on);
+    if (on) {
+      const prev = currentGroup() || (session && session.group) || '';
+      $('groupSel').classList.toggle('hidden', !roomInfo.closed);
+      $('groupInp').classList.toggle('hidden', roomInfo.closed);
+      if (roomInfo.closed) {
+        $('groupSel').innerHTML = '<option value="">— Elige tu grupo —</option>' + roomInfo.groups.map((g) => `<option>${esc(g)}</option>`).join('');
+        if (roomInfo.groups.includes(prev)) $('groupSel').value = prev;
+      } else {
+        // lista de sugerencias con los grupos que ya han escrito otras personas
+        let dl = document.getElementById('groupList');
+        if (!dl) { dl = document.createElement('datalist'); dl.id = 'groupList'; document.body.appendChild(dl); $('groupInp').setAttribute('list', 'groupList'); }
+        dl.innerHTML = roomInfo.groups.map((g) => `<option value="${esc(g)}">`).join('');
+        if (!$('groupInp').value && prev) $('groupInp').value = prev;
+      }
+    }
+    if (then) then();
+  });
+}
+const currentGroup = () => (roomInfo && roomInfo.multigroup ? (roomInfo.closed ? $('groupSel').value : $('groupInp').value.trim()) : '');
+$('code').addEventListener('input', () => loadRoomInfo($('code').value.trim().toUpperCase()));
+if ($('code').value.trim().length === 4) setTimeout(() => loadRoomInfo($('code').value.trim().toUpperCase()), 300);
+
 // ---------- Unirse ----------
 function join(auto = false) {
   const code = $('code').value.trim().toUpperCase();
@@ -36,22 +66,26 @@ function join(auto = false) {
   if (!auto) {
     if (code.length !== 4) return ($('joinErr').textContent = 'El código tiene 4 caracteres');
     if (!name) return ($('joinErr').textContent = 'Escribe tu nombre');
+    if (roomInfo && roomInfo.code === code && roomInfo.multigroup && !currentGroup()) return ($('joinErr').textContent = roomInfo.closed ? 'Elige tu grupo' : 'Escribe tu grupo (aula, centro…)');
   }
   const playerId = session && session.code === code ? session.playerId : null;
   $('joinBtn').disabled = true;
-  socket.emit('player:join', { code, name, avatar: me.avatar, acc: me.acc, playerId }, (res) => {
+  socket.emit('player:join', { code, name, avatar: me.avatar, acc: me.acc, playerId, group: currentGroup() }, (res) => {
     $('joinBtn').disabled = false;
     if (!res.ok) {
       if (auto) { localStorage.removeItem('cr-player'); session = null; show('join'); return; }
       $('joinErr').textContent = res.error;
+      if (res.needGroup) loadRoomInfo(code);
       return;
     }
     $('joinErr').textContent = '';
     me = { ...me, ...res.player };
-    session = { code, playerId: res.playerId, name: res.player.name, avatar: res.player.avatar, acc: res.player.acc };
+    session = { code, playerId: res.playerId, name: res.player.name, avatar: res.player.avatar, acc: res.player.acc, group: res.player.group || '' };
     localStorage.setItem('cr-player', JSON.stringify(session));
     $('waitAvatar').innerHTML = avatarHTML(me.avatar, me.acc);
     $('waitName').textContent = me.name;
+    $('waitGroup').textContent = me.group ? '👥 ' + me.group : '';
+    $('waitGroup').classList.toggle('hidden', !me.group);
     if (res.state === 'lobby') show('wait');
     else if (res.state === 'finished') showFinal(res.position, res.total);
     else if (res.state === 'reveal') { show('wait'); }

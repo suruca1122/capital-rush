@@ -138,3 +138,7 @@ h2 { font-family: var(--title); margin: 0; font-size: 1.5rem; }
 }
 /* Si a tamaño mínimo no cabe todo, la pantalla se puede desplazar */
 #question.fit, #result.fit { height: 100dvh; min-height: 0; overflow: hidden; }
+
+/* Competición multigrupo */
+#groupBox select.inp { appearance: auto; }
+.wait-group { margin-top: -6px; padding: 6px 14px; border-radius: 999px; background: #ffffff14; font-weight: 800; }

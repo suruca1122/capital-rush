@@ -44,7 +44,18 @@ function newCode() {
   return c;
 }
 
-const publicPlayer = (p) => ({ id: p.id, name: p.name, avatar: p.avatar, acc: p.acc, pos: p.pos, connected: p.connected, correct: p.correct, streak: p.streak });
+// Competición multigrupo: nombre de grupo limpio y, si ya existe con otra forma de escribirlo (mayúsculas, espacios), el mismo
+const cleanGroup = (g) => String(g || '').replace(/\s+/g, ' ').trim().slice(0, 24);
+const groupKey = (g) => cleanGroup(g).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[\s.ºª°]/g, '');
+function resolveGroup(room, g) {
+  const key = groupKey(g);
+  if (!key) return null;
+  const known = [...room.settings.groups, ...[...room.players.values()].map((p) => p.group).filter(Boolean)];
+  const same = known.find((x) => groupKey(x) === key);
+  if (same) return same;
+  return room.settings.groups.length ? null : cleanGroup(g);   // con lista cerrada, solo valen los grupos de la lista
+}
+const publicPlayer = (p) => ({ id: p.id, name: p.name, group: p.group || '', avatar: p.avatar, acc: p.acc, pos: p.pos, connected: p.connected, correct: p.correct, streak: p.streak });
 
 // ---------------- Puntuación ----------------
 // «rounds» = mínimo de aciertos para llegar al trono. Cada pregunta vale 10 puntos internos:
@@ -205,6 +216,8 @@ io.on('connection', (socket) => {
         rounds: Math.min(30, Math.max(5, Number(settings.rounds) || 10)),
         difficulty: ['basic', 'mix', 'advanced'].includes(settings.difficulty) ? settings.difficulty : 'basic',
         theme: settings.theme === 'light' ? 'light' : 'dark',
+        multigroup: !!settings.multigroup,
+        groups: settings.multigroup ? [...new Set((Array.isArray(settings.groups) ? settings.groups : []).map(cleanGroup).filter(Boolean))].slice(0, 20) : [],
         discountTypes: Object.fromEntries(['sdiscount', 'cdiscount'].map((k) => {
           const v = (settings.discountTypes || {})[k];
           return [k, ['both', 'commercial', 'rational'].includes(v) ? v : 'both'];
@@ -286,7 +299,16 @@ io.on('connection', (socket) => {
     cb({ ok: true, code, lobby: lobbyState(room), question: room.state === 'question' ? questionPayload(room) : null });
   });
 
-  socket.on('player:join', ({ code, name, avatar, acc, playerId }, cb) => {
+  // Antes de entrar, el móvil pregunta si la partida es multigrupo y qué grupos hay
+  socket.on('room:info', ({ code } = {}, cb) => {
+    if (typeof cb !== 'function') return;
+    const room = rooms.get(String(code || '').toUpperCase().trim());
+    if (!room) return cb({ ok: false });
+    const groups = [...new Set([...room.settings.groups, ...[...room.players.values()].map((p) => p.group).filter(Boolean)])];
+    cb({ ok: true, multigroup: room.settings.multigroup, closed: room.settings.groups.length > 0, groups });
+  });
+
+  socket.on('player:join', ({ code, name, avatar, acc, playerId, group }, cb) => {
     code = String(code || '').toUpperCase().trim();
     const room = rooms.get(code);
     if (!room) return cb({ ok: false, error: 'No existe ninguna partida con ese código' });
@@ -297,10 +319,16 @@ io.on('connection', (socket) => {
       if (room.state !== 'lobby') return cb({ ok: false, error: 'La partida ya ha empezado' });
       if (room.players.size >= MAX_PLAYERS) return cb({ ok: false, error: `La partida está llena (máx. ${MAX_PLAYERS})` });
       if ([...room.players.values()].some((x) => x.name.toLowerCase() === name.toLowerCase())) return cb({ ok: false, error: 'Ese nombre ya está cogido' });
-      p = { id: crypto.randomBytes(8).toString('hex'), name, avatar: String(avatar || '🦙').slice(0, 8), acc: String(acc || '').slice(0, 8), pos: 0, pts: 0, correct: 0, streak: 0, totalTime: 0, lastTime: null };
+      let g = '';
+      if (room.settings.multigroup) {
+        g = resolveGroup(room, group);
+        if (!g) return cb({ ok: false, needGroup: true, error: room.settings.groups.length ? 'Elige tu grupo' : 'Escribe tu grupo (aula, centro…)' });
+      }
+      p = { id: crypto.randomBytes(8).toString('hex'), name, group: g, avatar: String(avatar || '🦙').slice(0, 8), acc: String(acc || '').slice(0, 8), pos: 0, pts: 0, correct: 0, streak: 0, totalTime: 0, lastTime: null };
       room.players.set(p.id, p);
     } else if (room.state === 'lobby' && name) {
       p.name = name; p.avatar = String(avatar || p.avatar).slice(0, 8); p.acc = String(acc ?? p.acc).slice(0, 8);
+      if (room.settings.multigroup && group) p.group = resolveGroup(room, group) || p.group;
     }
     p.socketId = socket.id; p.connected = true;
     socket.join(code);
