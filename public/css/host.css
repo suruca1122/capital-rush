@@ -446,5 +446,5 @@
 @media (min-width: 821px) {
   .topic-row3 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
   .topic-row3 > div { grid-column: span 3; }
-  .topic-row3 > div:nth-child(n+5) { grid-column: span 4; }
+ 
 }

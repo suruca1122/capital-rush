@@ -3,7 +3,8 @@ const { excelGens } = require('./excel');
 const { rrhhGens } = require('./rrhh');
 const { marketingGens } = require('./marketing');
 const { compraventaGens } = require('./compraventa');
-const { folGens } = require('./fol');
+const { ipe1Gens } = require('./ipe1');
+const { ipe2Gens } = require('./ipe2');
 const { juridicoGens } = require('./juridico');
 const { logisticaGens } = require('./logistica');
 const { analysisTheory, analysisCalc } = require('./analisis');
@@ -481,7 +482,8 @@ const TOPICS = {
   masses: { name: 'Masas patrimoniales y análisis del balance', icon: '⚖️', color: '#b388ff', gens: [...massGens, ...massGens, analysisTheory, analysisCalc], group: 'cont' },
   iva: { name: 'Operaciones de IVA', icon: '🧾', color: '#ff5d73', gens: ivaGens, group: 'cont' },
   rrhh: { name: 'Recursos Humanos', icon: '👥', color: '#4dabf7', gens: rrhhGens, group: 'rrhh' },
-  fol: { name: 'FOL / Itinerario personal para la empleabilidad', icon: '🦺', color: '#3bc9db', gens: folGens, group: 'fol' },
+  ipe1: { name: 'IPE I · Itinerario personal para la empleabilidad I', icon: '🦺', color: '#3bc9db', gens: ipe1Gens, group: 'ipe1' },
+  ipe2: { name: 'IPE II · Itinerario personal para la empleabilidad II', icon: '💡', color: '#ffd43b', gens: ipe2Gens, group: 'ipe2' },
   juridico: { name: 'Gestión de la documentación jurídica y empresarial', icon: '🏛️', color: '#e8b86d', gens: juridicoGens, group: 'jur' },
   marketing: { name: 'Comunicación y Marketing', icon: '📣', color: '#f783ac', gens: marketingGens, group: 'mkt' },
   compraventa: { name: 'Compraventa', icon: '🛒', color: '#ffa94d', gens: compraventaGens, group: 'cv' },

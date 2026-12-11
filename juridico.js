@@ -440,7 +440,7 @@ const branchCase = classifyGen('gdje-rm', {
 
 const PLACES = {
   RM: { label: 'Registro Mercantil', why: 'Inscripción de la sociedad, legalización de libros y depósito de cuentas.' },
-  AEAT: { label: 'Agencia Tributaria', why: 'NIF, declaración censal (modelos 036 y 037) e impuestos.' },
+  AEAT: { label: 'Agencia Tributaria', why: 'NIF, declaración censal (modelo 036) e impuestos.' },
   SS: { label: 'Seguridad Social', why: 'Inscripción de la empresa, código de cuenta de cotización y altas de trabajadores y autónomos.' },
   AYT: { label: 'Ayuntamiento', why: 'Licencia de actividad o de obras, o declaración responsable de apertura.' },
   NOT: { label: 'Notaría', why: 'Escrituras públicas, actas y pólizas.' },

@@ -35,7 +35,7 @@ Llegar al trono exige, como mínimo, los aciertos elegidos, y solo se consigue c
 
 ### Contenido de las preguntas
 
-En la configuración puedes elegir cualquier combinación de temas. Los botones rápidos marcan solo un grupo (*Matemática financiera*, *Contabilidad e IVA*, *Recursos Humanos*, *FOL / Empleabilidad*, *Documentación jurídica*, *Comunicación y Marketing*, *Compraventa*, *Logística* u *Ofimática*) o *Todos*.
+En la configuración puedes elegir cualquier combinación de temas. Los botones rápidos marcan solo un grupo (*Matemática financiera*, *Contabilidad e IVA*, *Recursos Humanos*, *IPE I*, *IPE II*, *Documentación jurídica*, *Comunicación y Marketing*, *Compraventa*, *Logística* u *Ofimática*) o *Todos*.
 
 #### Matemática financiera
 Todas se generan con **datos aleatorios**, así que nunca se repiten. Los distractores son **errores típicos**: confundir simple con compuesto, comercial con racional, no pasar meses o días a años, usar 365 días…
@@ -68,10 +68,11 @@ Niveles en contabilidad e IVA:
 |---|---|
 | 👥 Recursos Humanos | **Teoría** sobre contratos (modalidades tras la reforma laboral de 2021, período de prueba, indemnizaciones, descansos, vacaciones, encadenamiento) y nóminas (estructura, devengos, deducciones, bases y tipos de cotización). **Casos prácticos:** elegir el contrato adecuado y clasificar conceptos de la nómina (percepción salarial, no salarial, deducción o cotización de la empresa). **Cálculos de nómina** con datos aleatorios: líquido, prorrata de pagas extra, IRPF, bases de cotización, cuota por contingencias comunes y desempleo. |
 
-#### FOL / Itinerario personal para la empleabilidad
+#### IPE I e IPE II · Itinerario personal para la empleabilidad
 | Tema | Contenido |
 |---|---|
-| 🦺 FOL / Itinerario personal para la empleabilidad | **Teoría** sobre prevención de riesgos (ley, EPI, primeros auxilios, delegados y comité de seguridad y salud, modalidades preventivas), jornada y permisos, Seguridad Social y prestaciones, representación y conflictos colectivos (convenio, huelga, plazos de reclamación), búsqueda de empleo (Europass, entrevista, método STAR, DAFO personal) y trabajo en equipo (mediación, arbitraje, asertividad, fases del equipo, roles de Belbin).<br>**Casos para clasificar:** tipo de riesgo (seguridad, higiénico, ergonómico o psicosocial), tipo de contingencia (accidente de trabajo, enfermedad profesional, accidente no laboral o enfermedad común), señales de seguridad, prestación de la Seguridad Social que corresponde y representación del personal según la plantilla.<br>**Cálculos con datos aleatorios** (sobre todo en nivel avanzado): vacaciones proporcionales, horas extra, tasas de paro y de actividad, baja por enfermedad común y por accidente de trabajo, duración y cuantía del paro e indemnizaciones por despido o fin de contrato.<br>También incluye preguntas de **contratos y nóminas** del bloque de Recursos Humanos. |
+| 🦺 IPE I · Itinerario personal para la empleabilidad I | **Teoría:** salud laboral y prevención de riesgos (ley, EPI, evaluación, delegados y comité de seguridad y salud, modalidades preventivas, plan de prevención), primeros auxilios (PAS, PLS, RCP, triaje, atragantamiento, quemaduras, hemorragias), jornada y permisos, cambios y extinción del contrato (modificación sustancial, movilidad, suspensión, ERTE, despido, finiquito), convenio colectivo, representación y conflictos, Seguridad Social y prestaciones, y carrera profesional (autoorientación, aprendizaje permanente, sistema de FP, acreditación de competencias, sectores).<br>**Casos para clasificar:** tipo de riesgo, tipo de contingencia, señales de seguridad, prestación que corresponde, cambio en el contrato (modificación, movilidad geográfica o funcional, suspensión o extinción) y representación del personal según la plantilla.<br>**Cálculos con datos aleatorios** (sobre todo en nivel avanzado): vacaciones proporcionales, horas extra, tasas de paro y de actividad, baja por enfermedad común y por accidente de trabajo, duración y cuantía del paro, indemnizaciones y delegados de prevención según la plantilla.<br>También incluye preguntas de **contratos y nóminas** del bloque de Recursos Humanos. |
+| 💡 IPE II · Itinerario personal para la empleabilidad II | **Teoría:** búsqueda de empleo y procesos de selección (Europass, carta de presentación, entrevista y método STAR, mercado oculto, empleo público, ETT, marca personal, networking, Garantía Juvenil), competencias personales y sociales (inteligencia emocional, empatía, resiliencia, negociación, feedback, liderazgo), equipos y conflictos, emprendimiento e innovación (intraemprendimiento, design thinking, Lean Startup, producto mínimo viable, Business Model Canvas, Scrum), cliente e idea (propuesta de valor, buyer persona, mapa de empatía), entorno y competencia (DAFO, CAME, PESTEL, cinco fuerzas de Porter), proyecto sostenible (ODS, RSC, economía circular y social), viabilidad económica y financiera (fuentes de financiación, costes, umbral de rentabilidad, tesorería) y formas jurídicas e impuestos.<br>**Casos para clasificar:** vía de acceso al empleo (mercado visible u oculto, empleo público o autoempleo), factor PESTEL, elemento del DAFO y tipo de financiación.<br>**Cálculos con datos aleatorios** (sobre todo en nivel avanzado): margen de contribución, umbral de rentabilidad en unidades y en euros, resultado previsto y unidades necesarias para un beneficio objetivo. |
 
 #### Gestión de la documentación jurídica y empresarial
 | Tema | Contenido |
@@ -179,7 +180,8 @@ questions.js     generador de preguntas de matemática financiera
 content.js       bancos de preguntas: cuentas del PGC Pymes, masas patrimoniales e IVA
 excel.js         bloque Funciones de Excel (teoría y cálculo con mini hoja)
 rrhh.js          bloque Recursos Humanos (contratos y nóminas)
-fol.js           bloque FOL / Itinerario personal para la empleabilidad
+ipe1.js          bloque IPE I · Itinerario personal para la empleabilidad I
+ipe2.js          bloque IPE II · Itinerario personal para la empleabilidad II
 juridico.js      bloque Gestión de la documentación jurídica y empresarial
 marketing.js     bloque Comunicación y Marketing
 analisis.js      análisis patrimonial, financiero y económico del balance (bloque de masas patrimoniales)

@@ -1,6 +1,6 @@
-// Bloque "FOL / Itinerario personal para la empleabilidad".
-// Prevención de riesgos, jornada y permisos, Seguridad Social, representación y conflictos,
-// búsqueda de empleo y trabajo en equipo. Incluye también contratos y nóminas (del bloque de RR. HH.).
+// Bloque "IPE I · Itinerario personal para la empleabilidad I": salud laboral y prevención de riesgos,
+// primeros auxilios, relación laboral, contrato, jornada, nómina, cambios y extinción del contrato,
+// representación, Seguridad Social, carrera profesional y sector.
 const { pick, makeOptions, bankGen, classifyGen } = require('./bank-utils');
 const rrhh = require('./rrhh');
 
@@ -76,25 +76,6 @@ const theory = bankGen('fol', [
   ['a', 'Representación', '¿Qué ocurre con un convenio colectivo cuando termina su vigencia y no hay acuerdo para uno nuevo?', 'Sigue aplicándose hasta que se firme otro (ultraactividad)', ['Deja de aplicarse al año', 'Se aplica solo el Estatuto de los Trabajadores', 'Lo sustituye un convenio de otra provincia'], 'La reforma laboral de 2021 recuperó la ultraactividad indefinida.'],
   ['a', 'Representación', '¿Qué plazo hay para presentar una demanda por despido?', '20 días hábiles desde el despido', ['1 mes natural', '1 año', '3 meses'], 'Antes de la demanda hay que presentar papeleta de conciliación, que suspende el plazo.'],
   ['a', 'Representación', '¿Qué plazo general hay para reclamar salarios no pagados?', '1 año', ['20 días hábiles', '5 años', '3 meses'], 'Es el plazo de prescripción de las acciones derivadas del contrato de trabajo sin plazo especial.'],
-  // ---- Búsqueda de empleo (fácil) ----
-  ['b', 'Empleo', '¿Qué es el CV Europass?', 'Un modelo de currículum común en la Unión Europea', ['Un permiso para trabajar en otro país', 'Un título de idiomas', 'Un contrato de trabajo europeo'], 'Facilita que el currículum se entienda igual en cualquier país europeo.'],
-  ['b', 'Empleo', '¿Qué es una autocandidatura?', 'Enviar el currículum a una empresa aunque no haya publicado ninguna oferta', ['Presentarse a unas elecciones sindicales', 'Contratarse a uno mismo como autónomo', 'Responder a una oferta publicada'], 'Conviene acompañarla de una carta de presentación adaptada a la empresa.'],
-  ['b', 'Empleo', '¿Para qué sirve la carta de presentación?', 'Para explicar por qué te interesa el puesto y qué puedes aportar, acompañando al currículum', ['Para sustituir al currículum', 'Para pedir un aumento de sueldo', 'Para darse de baja en una empresa'], 'Debe ser breve y personalizada.'],
-  ['b', 'Empleo', '¿Qué es mejor evitar en una entrevista de trabajo?', 'Hablar mal de empresas o jefes anteriores', ['Llevar preparadas preguntas sobre la empresa', 'Llegar unos minutos antes', 'Poner ejemplos de lo que has hecho'], 'Transmite una imagen negativa, aunque lo que cuentes sea cierto.'],
-  ['b', 'Empleo', '¿Qué son las "soft skills" o competencias transversales?', 'Habilidades personales como la comunicación, el trabajo en equipo o la responsabilidad', ['Los conocimientos técnicos de un programa informático', 'Los títulos oficiales', 'Los idiomas certificados'], 'Las empresas las valoran tanto como los conocimientos técnicos.'],
-  // ---- Búsqueda de empleo (avanzado) ----
-  ['a', 'Empleo', '¿En qué consiste el método STAR para responder en una entrevista por competencias?', 'Explicar la Situación, la Tarea, la Acción que hiciste y el Resultado', ['Sonreír, Tutear, Agradecer y Repetir', 'Contar solo tus estudios', 'Responder siempre con preguntas'], 'Permite demostrar una competencia con un ejemplo real y ordenado.'],
-  ['a', 'Empleo', '¿Qué es un DAFO personal?', 'Un análisis de tus Debilidades, Amenazas, Fortalezas y Oportunidades para buscar empleo', ['Un documento oficial de vida laboral', 'Un tipo de entrevista grupal', 'Un test psicotécnico'], 'Las debilidades y fortalezas son internas; las amenazas y oportunidades, del entorno.'],
-  ['a', 'Empleo', '¿Qué documento recoge todos los periodos en los que una persona ha estado de alta en la Seguridad Social?', 'El informe de vida laboral', ['El certificado de empresa', 'El currículum', 'La tarjeta sanitaria'], 'Se puede descargar gratis en la sede electrónica de la Seguridad Social.'],
-  ['a', 'Empleo', '¿Qué es una dinámica de grupo en un proceso de selección?', 'Una prueba en la que varias personas candidatas resuelven juntas una tarea mientras se observan sus competencias', ['Una entrevista con varias empresas a la vez', 'Un examen de conocimientos por escrito', 'Una fiesta de bienvenida'], 'Se observan el liderazgo, la comunicación o la capacidad de cooperar.'],
-  // ---- Equipos y conflictos (fácil) ----
-  ['b', 'Equipos', '¿En qué se diferencia la mediación del arbitraje?', 'En la mediación un tercero propone soluciones; en el arbitraje un tercero decide y su decisión es obligatoria', ['Son lo mismo', 'En la mediación decide un juez', 'En el arbitraje las partes negocian solas'], 'En la negociación, en cambio, no interviene ningún tercero.'],
-  ['b', 'Equipos', '¿Qué estilo de comunicación defiende las propias opiniones respetando las de los demás?', 'Asertivo', ['Agresivo', 'Pasivo', 'Manipulador'], 'La comunicación asertiva es la más eficaz para resolver conflictos.'],
-  ['b', 'Equipos', '¿Qué es la escucha activa?', 'Prestar atención completa, mostrar interés y comprobar que se ha entendido lo que dice la otra persona', ['Interrumpir para dar tu opinión', 'Oír mientras haces otra cosa', 'Hablar más alto que los demás'], 'Incluye parafrasear, preguntar y mantener contacto visual.'],
-  // ---- Equipos y conflictos (avanzado) ----
-  ['a', 'Equipos', '¿En qué fase de desarrollo de un equipo aparecen tensiones y luchas por el liderazgo?', 'Conflicto (tormenta)', ['Formación', 'Normalización', 'Rendimiento'], 'Según Tuckman, las fases son formación, conflicto, normalización, rendimiento y disolución.'],
-  ['a', 'Equipos', '¿Qué estilo de afrontar un conflicto busca una solución que satisfaga por completo a las dos partes?', 'Colaboración', ['Evitación', 'Competición', 'Acomodación'], 'El compromiso, en cambio, busca un punto intermedio en el que cada parte cede algo.'],
-  ['a', 'Equipos', 'Según Belbin, ¿qué rol aporta ideas nuevas y creativas al equipo?', 'Cerebro (creativo)', ['Finalizador', 'Implementador', 'Cohesionador'], 'El finalizador pule los detalles, el implementador convierte las ideas en acciones y el cohesionador cuida el ambiente.'],
 ]);
 
 // ---------------------------------------------------------------------
@@ -324,6 +305,99 @@ const calcAdvanced = [
   },
 ];
 // En nivel fácil, la mitad de las veces sale teoría en lugar de un cálculo
+// ---------------------------------------------------------------------
+// Más temario de IPE I: primeros auxilios, gestión de la prevención, cambios en el contrato,
+// convenio colectivo, carrera profesional y sector
+// ---------------------------------------------------------------------
+const theory1b = bankGen('ipe1', [
+  // ---- Primeros auxilios ----
+  ['b', 'Primeros auxilios', '¿En qué posición se coloca a una persona inconsciente que respira con normalidad?', 'En posición lateral de seguridad (PLS)', ['Boca arriba con las piernas dobladas', 'Sentada', 'Boca abajo'], 'Así se evita que se ahogue si vomita, mientras llega la ayuda.'],
+  ['b', 'Primeros auxilios', '¿Qué es lo primero que hay que hacer con una quemadura leve?', 'Enfriarla con agua a temperatura ambiente durante varios minutos', ['Ponerle hielo directamente', 'Untarla con aceite o pasta de dientes', 'Reventar las ampollas'], 'Después se cubre con un apósito limpio; nunca se aplican remedios caseros.'],
+  ['b', 'Primeros auxilios', '¿Cómo se controla primero una hemorragia externa?', 'Haciendo presión directa sobre la herida con un apósito o un paño limpio', ['Con un torniquete inmediatamente', 'Lavándola con alcohol', 'Dejando que sangre para limpiarla'], 'El torniquete se reserva para hemorragias que no se pueden controlar de otra forma.'],
+  ['b', 'Primeros auxilios', '¿Qué es un DEA?', 'Un desfibrilador externo automático, que analiza el ritmo del corazón y da una descarga si hace falta', ['Un tipo de vendaje', 'Un equipo de protección individual', 'Un medicamento para el dolor'], 'Cualquier persona puede usarlo siguiendo sus instrucciones de voz.'],
+  ['b', 'Primeros auxilios', '¿Qué debe hacer primero quien llega al lugar de un accidente?', 'Proteger: asegurarse de que no hay peligro para sí mismo ni para la víctima', ['Mover a la víctima enseguida', 'Darle agua', 'Hacer fotos'], 'Es la primera letra de la secuencia PAS: Proteger, Avisar y Socorrer.'],
+  ['a', 'Primeros auxilios', 'En la reanimación cardiopulmonar (RCP) de una persona adulta, ¿qué secuencia se recomienda?', '30 compresiones torácicas y 2 ventilaciones', ['15 compresiones y 2 ventilaciones', '5 compresiones y 1 ventilación', '2 compresiones y 30 ventilaciones'], 'Las compresiones se hacen en el centro del pecho, a un ritmo de 100 a 120 por minuto.'],
+  ['a', 'Primeros auxilios', 'En un accidente con varias víctimas, ¿qué color de triaje tiene la máxima prioridad de atención?', 'Rojo', ['Amarillo', 'Verde', 'Negro'], 'Rojo: urgencia vital; amarillo: puede esperar un poco; verde: leve; negro: fallecido o sin posibilidad de recuperación.'],
+  ['a', 'Primeros auxilios', '¿Qué se hace si una persona adulta se atraganta y no puede toser, hablar ni respirar?', 'Alternar 5 golpes en la espalda con 5 compresiones abdominales (maniobra de Heimlich)', ['Darle agua', 'Tumbarla boca arriba y esperar', 'Animarla a que trague'], 'Si pierde la consciencia, se avisa al 112 y se empieza la RCP.'],
+  ['a', 'Primeros auxilios', '¿Cómo se comprueba si una persona inconsciente respira?', 'Abriendo la vía aérea y durante no más de 10 segundos mirando, escuchando y sintiendo la respiración', ['Tomándole el pulso durante un minuto', 'Dándole agua', 'Moviéndola con fuerza'], 'Si no respira con normalidad, se avisa al 112 y se empieza la RCP.'],
+  // ---- Gestión de la prevención ----
+  ['b', 'Gestión de la prevención', '¿Quiénes representan a las personas trabajadoras en materia de prevención de riesgos?', 'Los delegados y delegadas de prevención', ['El servicio de prevención ajeno', 'La mutua', 'La Inspección de Trabajo'], 'Se eligen entre los representantes del personal.'],
+  ['b', 'Gestión de la prevención', '¿Qué organismo público vigila que las empresas cumplan la normativa de prevención?', 'La Inspección de Trabajo y Seguridad Social', ['La Agencia Tributaria', 'El SEPE', 'El Registro Mercantil'], 'Puede proponer sanciones e incluso paralizar trabajos con riesgo grave e inminente.'],
+  ['b', 'Gestión de la prevención', '¿Qué documento recoge cómo integra la empresa la prevención en su organización?', 'El plan de prevención de riesgos laborales', ['El convenio colectivo', 'El contrato de trabajo', 'La nómina'], 'Sus instrumentos esenciales son la evaluación de riesgos y la planificación de la actividad preventiva.'],
+  ['a', 'Gestión de la prevención', '¿Cuántos delegados de prevención corresponden a una empresa de 50 a 100 trabajadores?', '2', ['1', '3', '4'], 'De 101 a 500: 3; de 501 a 1.000: 4. Hasta 30 trabajadores, el delegado de personal es también delegado de prevención.'],
+  ['a', 'Gestión de la prevención', '¿Qué es un servicio de prevención ajeno?', 'Una entidad especializada externa con la que la empresa concierta la actividad preventiva', ['Un departamento interno de la empresa', 'Un servicio de la Inspección de Trabajo', 'Un seguro de accidentes'], 'Es la modalidad más habitual en las pymes.'],
+  ['a', 'Gestión de la prevención', '¿Qué es el comité de seguridad y salud?', 'Un órgano paritario de consulta formado por delegados de prevención y representantes de la empresa', ['Un tribunal que juzga accidentes', 'Un servicio médico', 'Un sindicato'], 'Es obligatorio en empresas o centros con 50 o más trabajadores.'],
+  // ---- Cambios en el contrato ----
+  ['b', 'Cambios en el contrato', '¿Qué es una dimisión?', 'La extinción del contrato por voluntad de la persona trabajadora', ['Un despido disciplinario', 'Una suspensión del contrato', 'Un cambio de puesto'], 'Hay que avisar con el preaviso que fije el convenio o la costumbre; no da derecho a paro.'],
+  ['b', 'Cambios en el contrato', '¿Qué es el finiquito?', 'El documento que liquida las cantidades pendientes al terminar la relación laboral', ['Una indemnización por despido', 'El primer sueldo', 'Un tipo de contrato'], 'Incluye, por ejemplo, salario de los días trabajados, vacaciones no disfrutadas y parte de las pagas extra.'],
+  ['b', 'Cambios en el contrato', '¿Qué ocurre durante la suspensión del contrato de trabajo?', 'Se dejan de trabajar y de cobrar salario temporalmente, pero el contrato sigue vivo', ['El contrato termina definitivamente', 'Se cobra el doble', 'Se cambia de empresa'], 'Son causas de suspensión, por ejemplo, la incapacidad temporal, el nacimiento o un ERTE.'],
+  ['b', 'Cambios en el contrato', '¿Qué es la movilidad funcional?', 'El cambio de funciones de la persona trabajadora dentro de la empresa', ['El cambio de ciudad de trabajo', 'El cambio de empresa', 'El teletrabajo'], 'Si son funciones de un grupo superior, debe cobrar el salario de ese grupo.'],
+  ['a', 'Cambios en el contrato', '¿Con cuánta antelación hay que notificar una modificación sustancial de condiciones de trabajo individual?', '15 días', ['30 días', '5 días', '3 meses'], 'Si le perjudica, la persona puede extinguir el contrato con 20 días por año, hasta 9 mensualidades.'],
+  ['a', 'Cambios en el contrato', '¿Qué indemnización corresponde si una persona no acepta un traslado a otra ciudad y extingue su contrato?', '20 días de salario por año trabajado, hasta 12 mensualidades', ['33 días por año, hasta 24 mensualidades', '12 días por año', 'Ninguna'], 'El traslado debe notificarse con al menos 30 días de antelación.'],
+  ['a', 'Cambios en el contrato', '¿Qué es un ERTE?', 'Un expediente de regulación temporal de empleo que suspende contratos o reduce jornadas por causas económicas, técnicas, organizativas, de producción o fuerza mayor', ['Un despido colectivo definitivo', 'Un contrato de formación', 'Una excedencia voluntaria'], 'Las personas afectadas pueden cobrar la prestación por desempleo.'],
+  ['a', 'Cambios en el contrato', '¿Qué consecuencia tiene un despido declarado nulo?', 'La readmisión inmediata con el pago de los salarios dejados de percibir', ['Una indemnización de 33 días por año', 'Una indemnización de 20 días por año', 'Ninguna'], 'Es nulo, por ejemplo, el despido discriminatorio o el que vulnera derechos fundamentales.'],
+  ['a', 'Cambios en el contrato', 'En un despido improcedente, ¿quién elige entre readmitir o indemnizar?', 'La empresa, salvo que la persona despedida sea representante del personal', ['Siempre la persona despedida', 'El juez', 'El sindicato'], 'Si la persona es representante legal, la opción le corresponde a ella.'],
+  // ---- Convenio y derechos ----
+  ['b', 'Convenio colectivo', '¿Puede un contrato de trabajo fijar condiciones peores que las del convenio colectivo?', 'No, solo puede mejorarlas', ['Sí, si las dos partes lo firman', 'Sí, siempre', 'Solo en empresas pequeñas'], 'El convenio fija unos mínimos que el contrato debe respetar.'],
+  ['b', 'Convenio colectivo', '¿Dónde puedes consultar el convenio colectivo que se aplica en tu trabajo?', 'En el boletín oficial correspondiente (BOE o boletín autonómico) o en REGCON', ['Solo pidiéndoselo a un juez', 'En la Agencia Tributaria', 'No se puede consultar'], 'Tu contrato y tu nómina suelen indicar qué convenio se aplica.'],
+  ['a', 'Convenio colectivo', 'Si dos normas laborales regulan lo mismo de forma distinta, ¿cuál se aplica?', 'La más favorable para la persona trabajadora, valorada en su conjunto', ['Siempre la más reciente', 'La que elija la empresa', 'La más antigua'], 'Es el principio de norma más favorable del derecho del trabajo.'],
+  ['a', 'Convenio colectivo', '¿Qué principio impide renunciar a los derechos reconocidos por la ley o el convenio?', 'El principio de irrenunciabilidad de derechos', ['El principio de jerarquía', 'El principio de buena fe', 'El principio de publicidad'], 'Una renuncia firmada a esos derechos no es válida.'],
+  // ---- Carrera profesional y sector ----
+  ['b', 'Carrera profesional', '¿Qué es la autoorientación profesional?', 'Analizar tus intereses, capacidades y valores para decidir tu itinerario formativo y profesional', ['Buscar trabajo solo por internet', 'Elegir la profesión que mejor pague', 'Esperar a que te ofrezcan un empleo'], 'El resultado es un proyecto profesional con objetivos y pasos concretos.'],
+  ['b', 'Carrera profesional', '¿Qué es el aprendizaje permanente?', 'Seguir formándose a lo largo de toda la vida para mantener y mejorar la empleabilidad', ['Repetir curso', 'Estudiar solo hasta los 18 años', 'Trabajar siempre en el mismo puesto'], 'Los cambios tecnológicos hacen que las competencias queden obsoletas si no se actualizan.'],
+  ['b', 'Carrera profesional', '¿En qué sector económico se encuadra una empresa de servicios administrativos?', 'En el sector terciario o de servicios', ['En el sector primario', 'En el sector secundario', 'En el sector público obligatoriamente'], 'Primario: agricultura, ganadería, pesca y minería; secundario: industria y construcción.'],
+  ['b', 'Carrera profesional', '¿Qué título se obtiene al superar un ciclo de grado superior de FP?', 'Técnico Superior', ['Técnico', 'Graduado universitario', 'Técnico Básico'], 'El grado medio da el título de Técnico y el grado básico, el de Técnico Básico.'],
+  ['a', 'Carrera profesional', '¿Cómo se pueden acreditar oficialmente las competencias profesionales adquiridas trabajando, sin haber estudiado?', 'Mediante el procedimiento de reconocimiento, evaluación y acreditación de competencias profesionales', ['No se pueden acreditar', 'Solo con una carta de la empresa', 'Con el informe de vida laboral'], 'Las competencias acreditadas pueden convalidar módulos de FP.'],
+  ['a', 'Carrera profesional', 'En el sistema de FP actual, ¿qué ofertas forman el grado D?', 'Los ciclos formativos de grado básico, medio y superior', ['Las acreditaciones parciales de competencia', 'Los cursos de especialización', 'Los certificados profesionales'], 'A: acreditación parcial; B: certificado de competencia; C: certificado profesional; D: ciclos formativos; E: cursos de especialización.'],
+  ['a', 'Carrera profesional', '¿Qué da acceso directo a un ciclo de grado superior?', 'El título de Bachillerato o el de Técnico de grado medio, entre otros', ['Solo el Bachillerato', 'Solo la prueba de acceso', 'El título de ESO'], 'Desde el título de Técnico Superior se puede acceder a la universidad.'],
+  ['a', 'Carrera profesional', '¿Qué son las competencias profesionales de un título de FP?', 'El conjunto de conocimientos, destrezas y actitudes que permiten desempeñar las funciones de una profesión', ['Las notas del expediente', 'Los idiomas que se hablan', 'Los años de experiencia'], 'Se recogen en el perfil profesional de cada título.'],
+]);
+
+const CHANGES = {
+  MOD: { label: 'Modificación sustancial', why: 'Cambio en la jornada, el horario, los turnos, el salario o el sistema de trabajo (art. 41 del Estatuto de los Trabajadores).' },
+  MOV: { label: 'Movilidad geográfica', why: 'Traslado o desplazamiento a un centro de trabajo de otra localidad.' },
+  SUS: { label: 'Suspensión del contrato', why: 'Se interrumpen temporalmente el trabajo y el salario, pero el contrato sigue vivo.' },
+  EXT: { label: 'Extinción del contrato', why: 'El contrato termina definitivamente.' },
+  FUN: { label: 'Movilidad funcional', why: 'Cambio de funciones dentro de la empresa.' },
+};
+const changeCase = classifyGen('ipe1-cc', {
+  tag: 'Cambios en el contrato', question: '¿Qué situación es?', cats: CHANGES, order: ['MOD', 'MOV', 'SUS', 'EXT', 'FUN'],
+  rows: [
+    ['b', 'SUS', 'Una trabajadora está de baja por incapacidad temporal.'],
+    ['b', 'EXT', 'Un trabajador presenta su dimisión.'],
+    ['b', 'MOV', 'La empresa traslada a una administrativa de Logroño a su oficina de Bilbao de forma definitiva.'],
+    ['b', 'MOD', 'La empresa cambia el horario de un trabajador de mañana a tarde.'],
+    ['b', 'FUN', 'Durante un mes, una auxiliar administrativa atiende la recepción porque falta la recepcionista.'],
+    ['b', 'EXT', 'La empresa despide a un trabajador por faltas repetidas de asistencia.'],
+    ['a', 'SUS', 'La empresa aplica un ERTE y la plantilla deja de trabajar tres meses.'],
+    ['a', 'MOD', 'La empresa implanta un sistema de turnos rotativos que antes no existía.'],
+    ['a', 'MOV', 'Un técnico es desplazado cuatro meses a una obra en otra provincia y luego vuelve a su centro.'],
+    ['a', 'SUS', 'Un trabajador es elegido diputado y pasa a excedencia forzosa.'],
+    ['a', 'EXT', 'Termina un contrato temporal de sustitución porque la persona sustituida se reincorpora.'],
+    ['a', 'FUN', 'Un trabajador realiza durante siete meses funciones de un grupo profesional superior.'],
+  ],
+});
+
+// Delegados de prevención según la plantilla
+function preventionDelegates(n) {
+  if (n <= 49) return { v: '1', why: 'De 31 a 49 trabajadores: 1 delegado de prevención, elegido por y entre los delegados de personal.' };
+  if (n <= 100) return { v: '2', why: 'De 50 a 100 trabajadores: 2 delegados de prevención.' };
+  if (n <= 500) return { v: '3', why: 'De 101 a 500 trabajadores: 3 delegados de prevención.' };
+  if (n <= 1000) return { v: '4', why: 'De 501 a 1.000 trabajadores: 4 delegados de prevención.' };
+  if (n <= 2000) return { v: '5', why: 'De 1.001 a 2.000 trabajadores: 5 delegados de prevención.' };
+  return { v: '6', why: 'De 2.001 a 3.000 trabajadores: 6 delegados de prevención.' };
+}
+const DELEG_ALL = ['1', '2', '3', '4', '5', '6'];
+const delegGen = (used, level = 'basic') => {
+  if (level !== 'advanced') return theory1b(used, level);
+  const n = pick([rnd(31, 49), rnd(50, 100), rnd(101, 500), rnd(501, 1000), rnd(1001, 2000), rnd(2001, 3000)]);
+  const r = preventionDelegates(n);
+  const { options, correctIndex } = makeOptions(r.v, DELEG_ALL.filter((x) => x !== r.v));
+  return { text: `<span class="xl-tag">Gestión de la prevención</span> Una empresa tiene <b>${num(n, 0)} trabajadores</b>. ¿Cuántos <b>delegados de prevención</b> le corresponden?`,
+    options, correctIndex, formula: 'Escala del artículo 35 de la Ley de Prevención de Riesgos Laborales', steps: r.why };
+};
+delegGen.leveled = true;
+
 const folCalc = (used, level = 'basic') => {
   if (level !== 'advanced' && Math.random() < 0.5) return theory(used, level);
   return pick(level === 'advanced' ? calcAdvanced : calcEasy)();
@@ -331,8 +405,8 @@ const folCalc = (used, level = 'basic') => {
 folCalc.leveled = true;
 
 // La teoría propia pesa más; contratos y nóminas (de RR. HH.) también entran
-const folGens = [
-  theory, theory, theory, riskCase, contingencyCase, signCase, benefitCase, repGen, folCalc, folCalc,
-  rrhh.theory, rrhh.contractCase, rrhh.conceptCase,
+const ipe1Gens = [
+  theory, theory, theory1b, theory1b, theory1b, riskCase, contingencyCase, signCase, benefitCase, changeCase,
+  repGen, delegGen, folCalc, folCalc, rrhh.theory, rrhh.contractCase, rrhh.conceptCase,
 ];
-module.exports = { folGens, theory, riskCase, contingencyCase, signCase, benefitCase, repGen, calcEasy, calcAdvanced };
+module.exports = { ipe1Gens, theory, theory1b, changeCase, delegGen, riskCase, contingencyCase, signCase, benefitCase, repGen, calcEasy, calcAdvanced };
