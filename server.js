@@ -18,6 +18,8 @@ const io = new Server(server, { pingInterval: 10000, pingTimeout: 20000 });
 
 app.use(express.static(path.join(__dirname, 'public')));
 app.get('/profe', (_, res) => res.sendFile(path.join(__dirname, 'public', 'host.html')));
+// Pantalla de aula: copia en directo de la pantalla del profesorado, solo para ver (otras aulas o centros)
+app.get('/pantalla', (_, res) => res.sendFile(path.join(__dirname, 'public', 'host.html')));
 app.get('/qr', async (req, res) => {
   try {
     const svg = await QRCode.toString(String(req.query.text || ''), { type: 'svg', margin: 1, color: { dark: '#0b0420', light: '#ffffff' } });
@@ -108,12 +110,16 @@ function nextQuestion(room) {
   room.state = 'question';
   room.qStart = Date.now();
   const duration = room.settings.time * 1000;
-  const payload = {
-    round: room.round, goal: room.settings.rounds, topic: q.topic, topicName: q.topicName, topicIcon: q.topicIcon, topicColor: q.topicColor, group: q.group, level: q.level,
-    text: q.text, options: q.options, duration, remaining: duration,
-  };
-  io.to(room.code).emit('question', payload);
+  io.to(room.code).emit('question', questionPayload(room));
   room.timer = setTimeout(() => reveal(room), duration + 300);
+}
+
+function questionPayload(room) {
+  const q = room.question, duration = room.settings.time * 1000;
+  return {
+    round: room.round, goal: room.settings.rounds, topic: q.topic, topicName: q.topicName, topicIcon: q.topicIcon, topicColor: q.topicColor, group: q.group, level: q.level,
+    text: q.text, options: q.options, duration, remaining: Math.max(0, duration - (Date.now() - room.qStart)),
+  };
 }
 
 function reveal(room) {
@@ -163,7 +169,7 @@ function reveal(room) {
     players: rank.map(publicPlayer),
     podium: finished ? rank.map((p) => ({ ...publicPlayer(p) })) : null,
   };
-  io.to(room.hostRoom).emit('reveal', payload);
+  io.to(room.hostRoom).to(room.viewRoom).emit('reveal', payload);
   for (const p of room.players.values()) {
     if (!p.socketId) continue;
     const position = rank.findIndex((x) => x.id === p.id) + 1;
@@ -180,7 +186,7 @@ function endGame(room) {
   clearTimers(room);
   room.state = 'finished';
   const rank = ranking(room);
-  io.to(room.hostRoom).emit('podium', { players: rank.map(publicPlayer), track: TRACK });
+  io.to(room.hostRoom).to(room.viewRoom).emit('podium', { players: rank.map(publicPlayer), track: TRACK });
   rank.forEach((p, i) => p.socketId && io.to(p.socketId).emit('gameover', { position: i + 1, total: rank.length, winner: publicPlayer(rank[0]) }));
 }
 
@@ -192,7 +198,7 @@ io.on('connection', (socket) => {
     const token = crypto.randomBytes(16).toString('hex');
     const topics = (settings.topics || []).filter((t) => TOPICS[t]);
     const room = {
-      code, token, hostRoom: 'host:' + code,
+      code, token, hostRoom: 'host:' + code, viewRoom: 'view:' + code,
       settings: {
         topics: topics.length ? topics : Object.keys(TOPICS),
         time: Math.min(180, Math.max(10, Number(settings.time) || 60)),
@@ -243,6 +249,12 @@ io.on('connection', (socket) => {
     const seconds = Math.max(0, Math.min(60, Math.round(Number((d || {}).seconds) || 0)));
     io.to(room.code).except(room.hostRoom).emit('prepare', { seconds, paused: !!(d || {}).paused, cancel: !!(d || {}).cancel });
   });
+  // Momentos que solo marca la pantalla del profesorado (cuenta atrás inicial, paso a la carrera): se copian en las pantallas de aula
+  socket.on('host:view', (d) => {
+    const room = hostRoom(); if (!room) return;
+    const action = (d || {}).action;
+    if (['countdown', 'race'].includes(action)) io.to(room.viewRoom).emit('view', { action });
+  });
   socket.on('host:next', () => { const room = hostRoom(); if (room && room.state === 'reveal') nextQuestion(room); });
   socket.on('host:skip', () => { const room = hostRoom(); if (room && room.state === 'question') reveal(room); });
   socket.on('host:end', () => { const room = hostRoom(); if (room && room.state !== 'lobby') endGame(room); });
@@ -263,6 +275,17 @@ io.on('connection', (socket) => {
   });
 
   // ---------- ALUMNOS ----------
+  // ---------- PANTALLA DE AULA (solo ver) ----------
+  socket.on('viewer:join', ({ code } = {}, cb) => {
+    if (typeof cb !== 'function') return;
+    code = String(code || '').trim().toUpperCase();
+    const room = rooms.get(code);
+    if (!room) return cb({ ok: false, error: 'No existe ninguna partida con ese código.' });
+    socket.join(code); socket.join(room.viewRoom);
+    socket.data = { role: 'viewer', code };
+    cb({ ok: true, code, lobby: lobbyState(room), question: room.state === 'question' ? questionPayload(room) : null });
+  });
+
   socket.on('player:join', ({ code, name, avatar, acc, playerId }, cb) => {
     code = String(code || '').toUpperCase().trim();
     const room = rooms.get(code);
@@ -309,7 +332,7 @@ io.on('connection', (socket) => {
     if (time > room.settings.time * 1000 + 500) return cb && cb({ ok: false, late: true });
     room.answers.set(d.id, { idx, time });
     cb && cb({ ok: true, time });
-    io.to(room.hostRoom).emit('answered', { id: d.id, count: room.answers.size });
+    io.to(room.hostRoom).to(room.viewRoom).emit('answered', { id: d.id, count: room.answers.size });
     const active = [...room.players.values()].filter((p) => p.connected);
     if (active.every((p) => room.answers.has(p.id))) {
       clearTimeout(room.earlyTimer);

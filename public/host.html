@@ -14,6 +14,17 @@
 <div class="bg-fx"><div class="sun"></div><div class="grid"></div></div>
 
 <!-- ============ CONFIGURACIÓN ============ -->
+<!-- ============ PANTALLA DE AULA: CÓDIGO ============ -->
+<section id="viewJoin" class="screen">
+  <div class="view-join card">
+    <div class="crown-sm">👑</div><h1 class="logo">SKILLS<br>REY DON GARCÍA</h1>
+    <h2>📺 Pantalla de aula</h2>
+    <p class="muted">Muestra en esta pantalla, en directo, la partida que dirige otro profesor o profesora. Solo para ver: no tiene botones de control.</p>
+    <form id="viewForm"><input id="viewCode" maxlength="4" placeholder="CÓDIGO" autocomplete="off" autocapitalize="characters"><button class="btn pink" type="submit">Conectar</button></form>
+    <div id="viewMsg" class="muted"></div>
+  </div>
+</section>
+
 <section id="setup" class="screen active">
   <div class="setup-wrap">
     <div class="crown-hero">👑</div>
@@ -175,6 +186,7 @@
       <div class="count-big"><span id="playerCount">0</span><small>/ 40 participantes</small></div>
       <button id="startBtn" class="btn pink big" disabled>🏁 ¡Empezar carrera!</button>
       <div id="startHint" class="muted">Se necesitan al menos 2 participantes</div>
+      <div id="viewLink" class="view-link muted"></div>
     </div>
   </div>
   <div id="lobbyPlayers" class="lobby-players"></div>
@@ -242,6 +254,7 @@
 
 <script src="/socket.io/socket.io.js"></script>
 <script src="/js/common.js"></script>
+<div id="viewSound" class="view-sound hidden">🔊 Toca o haz clic en la pantalla para activar el sonido</div>
 <script src="/js/host.js"></script>
 </body>
 </html>

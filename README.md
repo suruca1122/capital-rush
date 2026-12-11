@@ -5,6 +5,7 @@
 > **Publicarlo gratis:** pulsa el botón de arriba, entra en Render con tu cuenta de GitHub y pulsa **Deploy Blueprint**. En unos minutos tendrás una dirección tipo `https://capital-rush-xxxx.onrender.com`.
 > - Profesorado: `…onrender.com/profe`
 > - Alumnado: `…onrender.com` (o escanea el QR)
+> - Pantalla de aula (otras aulas o centros, solo ver): `…onrender.com/pantalla?c=CÓDIGO`
 
 Juego multijugador en tiempo real para repasar **matemática financiera** (interés simple y compuesto, descuento simple y compuesto) y **contabilidad e IVA** (cuentas del PGC de Pymes, masas patrimoniales y calificación de operaciones de IVA).
 Juegan de 2 a 40 personas a la vez desde el móvil o el ordenador. El profesorado proyecta la carrera en la pantalla grande.
@@ -19,6 +20,10 @@ Juegan de 2 a 40 personas a la vez desde el móvil o el ordenador. El profesorad
    - quienes aciertan **avanzan en la pista**: **cuanto antes aciertan, más avanzan** (según el orden de acierto, ver abajo);
    - quienes fallan o no responden se quedan en el sitio.
 6. **Gana quien llega antes al trono 👑.** Si llegan varias personas en la misma pregunta, gana quien ha llegado más lejos. Al final hay podio, confeti y opción de revancha.
+
+### Jugar desde varias aulas o centros a la vez
+Una misma partida admite alumnado de cualquier aula o centro (hasta 40 en total): basta con pasarles el código o el QR.
+Para que otras aulas vean la pantalla grande **en directo y sin retraso**, se abre en su ordenador **`/pantalla?c=CÓDIGO`** (la sala de espera de `/profe` muestra el enlace exacto) y se proyecta. Es una copia de solo lectura: se ven la sala de espera con el QR, las preguntas, el tiempo, las soluciones, la carrera y el podio, pero no tiene botones; la partida la sigue dirigiendo `/profe`. No hay límite de pantallas de aula y no cuentan como participantes. Si se abre con la partida empezada, se engancha a la pregunta en curso. Para oír los sonidos hay que tocar o hacer clic una vez en la pantalla.
 
 **Duración de la carrera**, que es el **mínimo de aciertos para poder ganar**: Super Sprint (5), **Sprint (10, por defecto)**, Media distancia (15), Larga distancia (20), Maratón (25) y Super Maratón (30). No hay límite de preguntas.
 

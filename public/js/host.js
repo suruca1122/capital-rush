@@ -10,6 +10,9 @@ let roomState = 'lobby';
 let timerRAF = null;
 let answeredIds = new Set();
 let lastPodium = null;
+// Pantalla de aula (/pantalla?c=CÓDIGO): copia en directo de esta pantalla, sin controles
+const VIEW = location.pathname.replace(/\/+$/, '') === '/pantalla';
+if (VIEW) document.body.classList.add('viewer');
 
 // ---------- Fondo con billetes flotantes ----------
 (function floaters() {
@@ -107,7 +110,42 @@ function tryRejoin() {
     else { readAutoSettings(); show('game'); buildLanes(); phase = 'race'; lastReveal = { finished: false, round: res.lobby.round }; setMode('race'); $('nextBtn').classList.remove('hidden'); $('skipBtn').classList.add('hidden'); }
   });
 }
-socket.on('connect', () => { if (room) socket.emit('host:rejoin', room, () => {}); else tryRejoin(); });
+socket.on('connect', () => { if (VIEW) viewJoin(); else if (room) socket.emit('host:rejoin', room, () => {}); else tryRejoin(); });
+
+// ---------- Pantalla de aula ----------
+function viewJoin(code) {
+  code = (code || (room && room.code) || new URLSearchParams(location.search).get('c') || '').trim().toUpperCase();
+  if (!code) { show('viewJoin'); return; }
+  socket.emit('viewer:join', { code }, (res) => {
+    if (!res.ok) { show('viewJoin'); $('viewCode').value = code; $('viewMsg').textContent = res.error; return; }
+    const first = !room;
+    room = { code: res.code };
+    if (first) history.replaceState(null, '', '/pantalla?c=' + res.code);
+    applyLobby(res.lobby);
+    if (res.lobby.state === 'lobby') showLobby();
+    else if (res.question) onQuestion(res.question);
+    else if (first || !$('game').classList.contains('active')) { show('game'); buildLanes(); phase = 'race'; setMode('race'); }
+  });
+}
+if (VIEW) {
+  show('viewJoin');
+  $('viewForm').onsubmit = (e) => { e.preventDefault(); $('viewMsg').textContent = ''; viewJoin($('viewCode').value); };
+  $('viewSound').classList.remove('hidden');
+  const unlock = () => { Sfx.unlock(); $('viewSound').classList.add('hidden'); document.removeEventListener('pointerdown', unlock); };
+  document.addEventListener('pointerdown', unlock);
+  socket.on('view', ({ action }) => {
+    if (action === 'countdown') countdown();
+    else if (action === 'race') goRace();
+  });
+  // Cuenta atrás «Siguiente pregunta en N» (la marca la pantalla del profesorado)
+  socket.on('prepare', (d) => {
+    if (d.cancel || !(d.seconds > 0)) { auto.big = false; showBigCount(false); return; }
+    auto.big = true; auto.remaining = d.seconds; auto.paused = !!d.paused;
+    $('nextCountNum').textContent = d.seconds; $('raceCountNum').textContent = d.seconds;
+    showBigCount(true);
+    if (d.seconds <= 3 && !d.paused) Sfx.tock();
+  });
+}
 
 function joinUrl() {
   const local = ['localhost', '127.0.0.1', '::1'].includes(location.hostname);
@@ -122,6 +160,7 @@ function showLobby() {
   $('joinUrl').textContent = url.replace(/^https?:\/\//, '');
   $('roomCode').textContent = room.code;
   $('qr').src = '/qr?text=' + encodeURIComponent(`${url}/?c=${room.code}`);
+  $('viewLink').innerHTML = `📺 Otras aulas pueden ver esta pantalla en directo en <b>${location.origin.replace(/^https?:\/\//, '')}/pantalla?c=${room.code}</b>`;
   renderLobby();
 }
 
@@ -138,6 +177,7 @@ function applyLobby(l) {
 
 socket.on('lobby', (l) => {
   applyLobby(l);
+  if (VIEW && l.state === 'lobby' && room && !$('lobby').classList.contains('active')) { $('podium').classList.remove('active'); showLobby(); return; }
   if ($('lobby').classList.contains('active')) renderLobby();
   if ($('game').classList.contains('active')) updateLaneLabels();
 });
@@ -167,6 +207,7 @@ function renderLobby() {
 
 $('startBtn').onclick = async () => {
   Sfx.unlock();
+  socket.emit('host:view', { action: 'countdown' });
   await countdown();
   socket.emit('host:start', (res) => { if (!res.ok) alert(res.error); });
 };
@@ -350,7 +391,8 @@ $('pauseBtn').onclick = () => {
 };
 
 // ---------- Pregunta ----------
-socket.on('question', (q) => {
+socket.on('question', (q) => onQuestion(q));
+function onQuestion(q) {
   if (q.round === 1 || !$('game').classList.contains('active') || $('lanes').children.length !== players.length) { show('game'); buildLanes(); }
   autoStop(false);
   $('countdown').classList.add('hidden');
@@ -381,7 +423,7 @@ socket.on('question', (q) => {
   setTimeout(fitQuestion, 450);
   startTimer(q.duration, q.remaining);
   Sfx.whoosh();
-});
+}
 
 // Ajusta el tamaño de la letra de la pregunta al espacio disponible: crece todo lo que quepa (para que se lea
 // desde lejos) y se reduce si no cabe. Busca el mayor factor de escala con el que todo entra con holgura.
@@ -407,6 +449,10 @@ function fitQuestion() {
   }
   // 2) Después, la pregunta y las opciones
   const opts = [...document.querySelectorAll('.q-opt')];
+  // Mientras se ajusta, las palabras no se pueden partir: si una no cabe entera, se reduce la letra
+  const spans = opts.map((e) => e.querySelector(':scope > span:nth-child(3)')).filter(Boolean);
+  spans.forEach((s) => (s.style.overflowWrap = 'normal'));
+  const wordsOk = () => spans.every((s) => s.scrollWidth <= s.clientWidth + 1);
   const fits = (k) => {
     main.style.setProperty('--qs', k);
     const gap = Math.max(14, k * 18);                // separación mínima entre enunciado y opciones
@@ -415,7 +461,7 @@ function fitQuestion() {
     const inner = txt.firstElementChild;
     const textOk = txt.scrollHeight <= txt.clientHeight + 1 && (!inner || inner.getBoundingClientRect().height <= txt.clientHeight - gap);
     const wideOk = opts.every((e) => e.scrollWidth <= e.clientWidth + 1);   // nada cortado por la derecha
-    return ob <= mb - 12 && textOk && wideOk;
+    return ob <= mb - 12 && textOk && wideOk && wordsOk();
   };
   // Topes: el enunciado no pasa del 7,5 % de la altura de la pantalla ni las opciones del 6 %
   const max = Math.min((window.innerHeight * 0.075) / BASE_TEXT, (window.innerHeight * 0.06) / BASE_OPT);
@@ -423,6 +469,7 @@ function fitQuestion() {
   // Comprobación final con el valor aplicado: si aun así no cabe, se reduce un poco más
   for (let i = 0; i < 12 && !fits(k) && k > 0.35; i++) k = Math.round(k * 0.95 * 1000) / 1000;
   main.style.setProperty('--qs', k);
+  spans.forEach((s) => (s.style.overflowWrap = ''));   // último recurso con la letra mínima: partir antes que cortar
 }
 window.addEventListener('resize', () => { if ($('game').classList.contains('active')) fitQuestion(); });
 
@@ -470,7 +517,7 @@ socket.on('reveal', (r) => {
   $('exFormula').innerHTML = r.formula;
   $('exSteps').innerHTML = r.steps;
   const n = r.order.length, of = r.players.length;
-  $('exFast').innerHTML = n ? `✅ <b>${n} de ${of}</b> ${n === 1 ? 'ha acertado' : 'han acertado'}. Pulsa <b>Siguiente</b> para ver la carrera.` : '😱 ¡Nadie ha acertado!';
+  $('exFast').innerHTML = n ? `✅ <b>${n} de ${of}</b> ${n === 1 ? 'ha acertado' : 'han acertado'}.${VIEW ? '' : ' Pulsa <b>Siguiente</b> para ver la carrera.'}` : '😱 ¡Nadie ha acertado!';
   $('explain').classList.remove('hidden');
   requestAnimationFrame(fitQuestion);
   setTimeout(fitQuestion, 450);   // de nuevo, cuando la pantalla ha terminado de recolocarse
@@ -485,6 +532,7 @@ function goRace() {
   const r = lastReveal;
   autoStop(false);
   phase = 'race';
+  if (!VIEW) socket.emit('host:view', { action: 'race' });
   $('raceSub').textContent = `tras la pregunta ${r.round}`;
   setMode('race');
   $('nextBtn').classList.add('hidden');
@@ -556,6 +604,7 @@ $('skipBtn').onclick = () => socket.emit('host:skip');
 $('endBtn').onclick = () => { if (confirm('¿Terminar la carrera ahora? Ganará quien vaya primero.')) { autoStop(); socket.emit('host:end'); } };
 $('muteBtn').onclick = () => { $('muteBtn').textContent = Sfx.toggle() ? '🔇' : '🔊'; };
 document.addEventListener('keydown', (e) => {
+  if (VIEW) return;
   if ((e.key === ' ' || e.key === 'Enter' || e.key === 'ArrowRight') && !$('nextBtn').classList.contains('hidden') && $('game').classList.contains('active')) {
     e.preventDefault(); $('nextBtn').click();
   }
