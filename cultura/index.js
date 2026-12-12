@@ -26,6 +26,24 @@ const EDITION = {
   nameHtml: '¿QUIÉN<br>SABE MÁS?',      // logotipo grande, en dos líneas
   small: 'CULTURA GENERAL',
   docTitle: '¿Quién sabe más?',
+  // Textos propios de esta edición: en lugar de un rey o una reina, gana la persona más sabia.
+  // El servidor los aplica a host.html, index.html, common.js, host.js y player.js (por orden; el 👑 → 🧠 va al final).
+  replace: [
+    ['Gana quien llegue antes al <b>trono 👑</b>.', 'Gana quien llegue antes a la <b>meta</b> y se convierte en <b>la persona más sabia 🧠</b>.'],
+    ['llegar al trono', 'llegar a la meta'],
+    ['👑 TRONO', '🧠 META'],
+    ['¡LARGA VIDA AL REY O A LA REINA!', '¡LA MENTE MÁS SABIA!'],
+    ['¡Quien llegue antes al trono se llevará la corona! 👑', '¡Quien llegue antes a la meta será la persona más sabia! 🧠'],
+    ['👑 ¡LA CORONA ES TUYA! 👑', '🧠 ¡ERES LA MENTE MÁS SABIA! 🧠'],
+    ['¡Al podio de la corte!', '¡Al podio del saber!'],
+    ["const icons = ['👑', '💰', '📈', '🪙', '📒', '🧾', '%'];", "const icons = ['🧠', '📚', '🌍', '🎬', '🎵', '⚽', '❓'];"],
+    // Complementos del avatar y confeti (common.js): fuera el dinero, dentro el saber
+    ["{ e: '👑', label: 'Corona', cls: 'hat' }", "{ e: '🎓', label: 'Birrete', cls: 'hat' }"],
+    ["{ e: '💰', label: 'Pasta', cls: 'hand' }", "{ e: '📚', label: 'Libros', cls: 'hand' }"],
+    ["{ e: '💸', label: 'Billetes', cls: 'hand' }", "{ e: '💡', label: 'Idea', cls: 'hand' }"],
+    ["['💸', '💰', '🪙', '⭐']", "['🧠', '📚', '💡', '⭐']"],
+    ['👑', '🧠'],
+  ],
 };
 
 module.exports = { TOPICS, EDITION };

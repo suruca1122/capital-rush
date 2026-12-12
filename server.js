@@ -23,6 +23,7 @@ function page(file) {
   if (!PAGES[file]) {
     let html = fs.readFileSync(path.join(__dirname, 'public', file), 'utf8');
     if (EDITION.key !== 'admin') {
+      for (const [from, to] of EDITION.replace || []) html = html.split(from).join(to);
       html = html.replace(/<title>Skills Rey Don García/g, '<title>' + EDITION.docTitle)
         .replace(/SKILLS<br>REY DON GARCÍA/g, EDITION.nameHtml)
         .replace(/SKILLS REY DON GARCÍA/g, EDITION.name)
@@ -33,9 +34,12 @@ function page(file) {
   }
   return PAGES[file];
 }
-const sendPage = (file) => (_, res) => res.type('html').send(page(file));
+const sendPage = (file, type = 'html') => (_, res) => res.type(type).send(page(file));
 app.get(['/', '/index.html'], sendPage('index.html'));
 app.get(['/profe', '/pantalla', '/host.html'], sendPage('host.html'));
+app.get('/js/common.js', sendPage('js/common.js', 'js'));
+app.get('/js/host.js', sendPage('js/host.js', 'js'));
+app.get('/js/player.js', sendPage('js/player.js', 'js'));
 app.use(express.static(path.join(__dirname, 'public')));
 // Banderas en SVG (paquete flag-icons, licencia MIT) para el bloque de banderas
 app.use('/flags', express.static(path.join(__dirname, 'node_modules', 'flag-icons', 'flags', '4x3'), { maxAge: '7d' }));

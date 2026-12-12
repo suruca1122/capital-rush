@@ -121,7 +121,7 @@ El mismo programa tiene una segunda edición, llamada **¿Quién sabe más?**, c
 | ⚽ Deportes · 🌍 Geografía · 🍳 Gastronomía · 📺 Televisión · 🎬 Cine y series · 📚 Literatura · 🤔 Curiosidades · 🍇 La Rioja · 🗣️ Idiomas · 🎵 Música · 🏺 Historia · 🐾 Animales | Unas 50 preguntas por tema: la mitad fáciles y la mitad avanzadas, todas con explicación. Se han elegido datos que no caducan o que indican el año. |
 | 🚩 Banderas | 3 de cada 4 preguntas muestran una bandera (108 países) y hay que decir de qué país es; las opciones incorrectas son de la misma región. El resto son preguntas sobre banderas. Las banderas son imágenes SVG del paquete [flag-icons](https://github.com/lipis/flag-icons) (licencia MIT), que se ven igual en todos los sistemas. |
 
-En esta edición el tiempo por pregunta propuesto es de 30 s.
+En esta edición el tiempo por pregunta propuesto es de 30 s. En lugar de la corona y el trono, el símbolo es un cerebro 🧠: se corre hacia la **meta** y quien llega antes es **la mente más sabia**. Los complementos de dinero del avatar y el confeti de billetes se cambian por birrete, libros y bombillas.
 
 ### Nivel de las preguntas y orden de los bloques
 - **🟢 Fácil**, **🟡 Progresivas** o **🔴 Avanzada**: el nivel elegido se aplica a **todos** los bloques.
