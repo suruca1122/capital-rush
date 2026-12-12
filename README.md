@@ -113,6 +113,16 @@ Niveles en contabilidad e IVA:
 
 Dentro de una misma partida no se repite ninguna cuenta, operación ni pregunta de teoría.
 
+### Edición «Cultura general»
+El mismo programa tiene una segunda edición con preguntas de cultura general. Se activa con la variable de entorno `EDICION=cultura`; sin ella se usa la edición de Administración y Gestión. Todo lo demás (carrera, multigrupo, pantalla de aula, podios…) funciona igual.
+
+| Tema | Preguntas |
+|---|---|
+| ⚽ Deportes · 🌍 Geografía · 🍳 Gastronomía · 📺 Televisión · 🎬 Cine y series · 📚 Literatura · 🤔 Curiosidades · 🍇 La Rioja · 🗣️ Idiomas · 🎵 Música · 🏺 Historia · 🐾 Animales | Unas 50 preguntas por tema: la mitad fáciles y la mitad avanzadas, todas con explicación. Se han elegido datos que no caducan o que indican el año. |
+| 🚩 Banderas | 3 de cada 4 preguntas muestran una bandera (108 países) y hay que decir de qué país es; las opciones incorrectas son de la misma región. El resto son preguntas sobre banderas. Las banderas son imágenes SVG del paquete [flag-icons](https://github.com/lipis/flag-icons) (licencia MIT), que se ven igual en todos los sistemas. |
+
+En esta edición el tiempo por pregunta propuesto es de 30 s.
+
 ### Nivel de las preguntas y orden de los bloques
 - **🟢 Fácil**, **🟡 Progresivas** o **🔴 Avanzada**: el nivel elegido se aplica a **todos** los bloques.
 - En **Progresivas**, el nivel sube según los aciertos de quien va en cabeza, respecto al mínimo. Hasta un tercio del mínimo, todas son fáciles. En el tercio central son cada vez más avanzadas. A partir de dos tercios, todas son avanzadas. Por ejemplo, en un Sprint: hasta el 3.er acierto, fáciles; del 4.º al 6.º, mezcladas; desde el 7.º, avanzadas.
@@ -183,6 +193,8 @@ Así funciona desde cualquier red, incluidos los datos móviles.
 
 > En el plan gratuito, el servidor "se duerme" tras 15 minutos sin uso. Ábrelo un minuto antes de clase para despertarlo.
 
+Para publicar también la edición de cultura general, crea **otro** Web Service con el mismo repositorio y añade en *Environment* la variable `EDICION` con el valor `cultura`. Cada servicio tendrá su propia URL.
+
 También funciona en cualquier servicio que ejecute Node.js con WebSockets, como Railway, Fly.io o un VPS.
 
 ## Estructura
@@ -200,6 +212,7 @@ analisis.js      análisis patrimonial, financiero y económico del balance (blo
 compraventa.js   bloque Compraventa (márgenes, facturas, punto muerto, contrato y empresas)
 logistica.js     bloque Logística (fichas de almacén, stocks, lote económico, ABC, costes)
 bank-utils.js    utilidades comunes para bancos de preguntas y preguntas de clasificar
+cultura/         edición Cultura general (EDICION=cultura): un archivo por tema e index.js
 public/
   host.html      pantalla del profesorado (proyector)
   index.html     app del alumnado (móvil)

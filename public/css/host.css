@@ -499,3 +499,6 @@ body.viewer #againBtn, body.viewer #newBtn, body.viewer #podViewBtn { display: n
 .gpod .meta b { color: var(--text); }
 .gpod .block { box-shadow: 0 0 0 4px var(--gc), 0 0 40px color-mix(in srgb, var(--gc) 45%, transparent); }
 @media (max-width: 820px) { .gpod .gfaces .av, .gpod.p1 .gfaces .av { font-size: 22px; } }
+/* Edición cultura: bandera centrada y grande en el proyector */
+.q-text > div:has(.q-flag) { width: 100%; }
+.q-text .q-flag { height: 5.2em; margin-top: 0.3em; }

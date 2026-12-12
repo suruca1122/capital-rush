@@ -90,7 +90,11 @@
       <div class="field">
         <div class="topic-head">
           <label>Temas</label>
-          <div class="quick">
+          <div class="quick hidden" id="quickCult">
+            <button type="button" class="chip" data-q="all">✅ Todos</button>
+            <button type="button" class="chip" data-q="none">⬜ Ninguno</button>
+          </div>
+          <div class="quick" id="quickAdmin">
             <button type="button" class="chip" data-q="fin">📈 Matemática financiera</button>
             <button type="button" class="chip" data-q="cont">📒 Contabilidad e IVA</button>
             <button type="button" class="chip" data-q="rrhh">👥 Recursos Humanos</button>
@@ -105,6 +109,8 @@
           </div>
         </div>
         <p class="help">Marca los <b>bloques de preguntas</b> que entrarán en la carrera (el borde de color indica que está marcado). Haz clic en una casilla para marcarla o desmarcarla, o usa los botones de la derecha para dejar marcado solo un grupo o todos. Durante la carrera se hace una pregunta de cada bloque marcado, por turnos, sin repetir bloque hasta haber pasado por todos.</p>
+        <div id="cultTopics" class="hidden"><div id="topicPickCult" class="topic-pick"></div></div>
+        <div id="adminTopics">
         <div class="topic-group-title">Matemática financiera</div>
         <div id="topicPickFin" class="topic-pick"></div>
         <p class="help dtype-help" id="dtypeHelp">En los bloques de descuento, elige si las preguntas serán de <b>descuento comercial</b>, de <b>descuento racional</b> o de los dos tipos. Cada bloque tiene su propio selector, que solo aparece cuando el bloque está marcado.</p>
@@ -136,6 +142,7 @@
           <div><div class="topic-group-title">Logística</div><div id="topicPickLg" class="topic-pick"></div></div>
           <div><div class="topic-group-title">Ofimática</div><div id="topicPickOfi" class="topic-pick"></div></div>
         </div>
+        </div>
       </div>
       <div class="row3">
         <div class="field">
@@ -149,7 +156,7 @@
             <option value="120">2 min</option>
             <option value="180">3 min</option>
           </select>
-          <p class="help">Tiempo que tiene el alumnado para responder cada pregunta. Si todo el grupo responde antes, se pasa a la solución sin esperar. En matemática financiera conviene <b>60 s o más</b>, porque hay que calcular.</p>
+          <p class="help">Tiempo que tiene el alumnado para responder cada pregunta. Si todo el grupo responde antes, se pasa a la solución sin esperar.<span id="timeFin"> En matemática financiera conviene <b>60 s o más</b>, porque hay que calcular.</span></p>
         </div>
         <div class="field">
           <label>🏁 Duración de la carrera</label>
@@ -223,7 +230,7 @@
         </div>
       </div>
       <button id="createBtn" class="btn pink big">🚀 Crear partida</button>
-      <p class="muted small">En matemática financiera se usa el año comercial de 360 días. Cada pregunta indica su nivel (🟢 fácil o 🔴 avanzada) en el proyector y en los móviles.</p>
+      <p class="muted small" id="finNote">En matemática financiera se usa el año comercial de 360 días. Cada pregunta indica su nivel (🟢 fácil o 🔴 avanzada) en el proyector y en los móviles.</p>
     </div>
   </div>
 </section>

@@ -139,3 +139,6 @@ code.xl { font-family: Consolas, 'Cascadia Mono', 'Courier New', monospace; font
 .xl-sheet td.hd { font-weight: 800; background: #217346; color: #fff; }
 .xl-ask { display: block; margin-top: 0.4em; }
 .xl-ask code.xl { white-space: normal; word-break: break-all; }
+
+/* Imagen dentro de la pregunta (bandera) */
+.q-flag { display: block; height: 3.4em; width: auto; aspect-ratio: 4 / 3; margin: 0.15em auto 0.35em; border-radius: 0.18em; box-shadow: 0 0 0 2px #ffffff40, 0 8px 24px #0008; object-fit: cover; }

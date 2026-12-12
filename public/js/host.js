@@ -47,9 +47,23 @@ fetch('/api/info').then((r) => r.json()).then((d) => {
   $('topicPickCv').innerHTML = entries.filter(([, t]) => t.group === 'cv').map(tile).join('');
   $('topicPickLg').innerHTML = entries.filter(([, t]) => t.group === 'lg').map(tile).join('');
   $('topicPickOfi').innerHTML = entries.filter(([, t]) => t.group === 'ofi').map(tile).join('');
+  // Edición de cultura general: una sola cuadrícula con todos los temas
+  if (d.edition && d.edition.key !== 'admin') {
+    $('adminTopics').classList.add('hidden'); $('quickAdmin').classList.add('hidden'); $('finNote').classList.add('hidden');
+    $('cultTopics').classList.remove('hidden'); $('quickCult').classList.remove('hidden');
+    $('topicPickCult').innerHTML = entries.map(tile).join('');
+    $('timeFin').classList.add('hidden'); $('time').value = '30';   // preguntas de cultura: no hay que calcular
+  }
+  applyEdition(d.edition);
   document.querySelectorAll('.topic-pick input').forEach((i) => i.addEventListener('change', updateDtypeRow));
   updateDtypeRow();
 });
+// Nombre de la edición en los logotipos y en la pestaña del navegador
+function applyEdition(e) {
+  if (!e) return;
+  document.querySelectorAll('.logo small').forEach((s) => { s.innerHTML = e.small; });
+  document.title = document.title.replace(/^Skills Rey Don García/, e.docTitle);
+}
 
 // El selector de tipo de descuento solo se muestra si hay algún tema de descuento marcado
 // Cada tema de descuento tiene su propio selector, visible solo si el tema está marcado

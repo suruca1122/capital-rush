@@ -5,7 +5,7 @@ const path = require('path');
 const crypto = require('crypto');
 const QRCode = require('qrcode');
 const { Server } = require('socket.io');
-const { generateQuestion, TOPICS, shuffle } = require('./questions');
+const { generateQuestion, TOPICS, EDITION, shuffle } = require('./questions');
 
 const PORT = process.env.PORT || 3000;
 const TRACK = 1000;           // longitud de la pista (metros)
@@ -17,6 +17,8 @@ const server = http.createServer(app);
 const io = new Server(server, { pingInterval: 10000, pingTimeout: 20000 });
 
 app.use(express.static(path.join(__dirname, 'public')));
+// Banderas en SVG (paquete flag-icons, licencia MIT) para el bloque de banderas
+app.use('/flags', express.static(path.join(__dirname, 'node_modules', 'flag-icons', 'flags', '4x3'), { maxAge: '7d' }));
 app.get('/profe', (_, res) => res.sendFile(path.join(__dirname, 'public', 'host.html')));
 // Pantalla de aula: copia en directo de la pantalla del profesorado, solo para ver (otras aulas o centros)
 app.get('/pantalla', (_, res) => res.sendFile(path.join(__dirname, 'public', 'host.html')));
@@ -31,7 +33,7 @@ app.get('/api/info', (_, res) => {
   for (const list of Object.values(os.networkInterfaces())) {
     for (const n of list || []) if (n.family === 'IPv4' && !n.internal) ips.push(n.address);
   }
-  res.json({ ips, port: PORT, topics: Object.fromEntries(Object.entries(TOPICS).map(([k, t]) => [k, { name: t.name, icon: t.icon, color: t.color, group: t.group }])) });
+  res.json({ ips, port: PORT, edition: EDITION, topics: Object.fromEntries(Object.entries(TOPICS).map(([k, t]) => [k, { name: t.name, icon: t.icon, color: t.color, group: t.group }])) });
 });
 
 // ---------------------------------------------------------------------

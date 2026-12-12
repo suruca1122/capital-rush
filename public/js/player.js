@@ -229,6 +229,13 @@ socket.on('result', (r) => {
   if (r.finished) setTimeout(() => showFinal(r.position, r.total, r.groupResult), 5000);
 });
 
+// Nombre de la edición (administración o cultura general)
+fetch('/api/info').then((r) => r.json()).then((d) => {
+  const e = d.edition; if (!e) return;
+  document.querySelectorAll('.logo small').forEach((s) => { s.innerHTML = e.small; });
+  document.title = document.title.replace(/^Skills Rey Don García/, e.docTitle);
+}).catch(() => {});
+
 socket.on('gameover', (g) => showFinal(g.position, g.total, g.groupResult));
 
 function showFinal(position, total, gr) {

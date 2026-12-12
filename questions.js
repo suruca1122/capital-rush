@@ -472,7 +472,7 @@ const compoundDiscount = [
   },
 ];
 
-const TOPICS = {
+const ADMIN_TOPICS = {
   simple: { name: 'Interés simple', icon: '📈', color: '#00e5ff', gens: simple },
   compound: { name: 'Interés compuesto', icon: '🚀', color: '#ff2bd6', gens: compound },
   sdiscount: { name: 'Descuento simple', icon: '✂️', color: '#ffd400', gens: simpleDiscount },
@@ -490,6 +490,13 @@ const TOPICS = {
   logistica: { name: 'Logística', icon: '📦', color: '#a9e34b', gens: logisticaGens, group: 'lg' },
   excel: { name: 'Funciones de Excel', icon: '📊', color: '#21d07a', gens: excelGens, group: 'ofi' },
 };
+
+// Edición: «admin» (por defecto, ciclos de Administración) o «cultura» (cultura general).
+// Se elige con la variable de entorno EDICION; el resto del programa es el mismo.
+const CULTURA = process.env.EDICION === 'cultura';
+const TOPICS = CULTURA ? require('./cultura').TOPICS : ADMIN_TOPICS;
+const EDITION = CULTURA ? require('./cultura').EDITION
+  : { key: 'admin', small: 'FAMILIA DE ADMINISTRACIÓN Y GESTIÓN<br>IES REY DON GARCÍA', docTitle: 'Skills Rey Don García' };
 
 // Probamos cada generador una vez para saber cuáles son "avanzados"
 for (const t of Object.values(TOPICS)) {
@@ -525,4 +532,4 @@ function generateQuestion({ topic: key, level = 'basic', avoid = [], used = new 
   };
 }
 
-module.exports = { generateQuestion, TOPICS, shuffle };
+module.exports = { generateQuestion, TOPICS, EDITION, shuffle };
