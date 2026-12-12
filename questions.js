@@ -493,7 +493,11 @@ const ADMIN_TOPICS = {
 
 // Edición: «admin» (por defecto, ciclos de Administración) o «cultura» (cultura general).
 // Se elige con la variable de entorno EDICION; el resto del programa es el mismo.
-const CULTURA = process.env.EDICION === 'cultura';
+// Se acepta con o sin tilde, en mayúsculas o minúsculas y con espacios sobrantes (EDICION=cultura, EDICIÓN=Cultura…)
+const EDICION_RAW = Object.entries(process.env).find(([k]) => k.normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toUpperCase() === 'EDICION');
+const EDICION_VAL = (EDICION_RAW ? EDICION_RAW[1] : '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toLowerCase();
+const CULTURA = EDICION_VAL.startsWith('cultura');
+console.log(`Edición: ${CULTURA ? 'cultura general' : 'administración'} (EDICION=${EDICION_RAW ? JSON.stringify(EDICION_RAW[1]) : 'sin definir'})`);
 const TOPICS = CULTURA ? require('./cultura').TOPICS : ADMIN_TOPICS;
 const EDITION = CULTURA ? require('./cultura').EDITION
   : { key: 'admin', small: 'FAMILIA DE ADMINISTRACIÓN Y GESTIÓN<br>IES REY DON GARCÍA', docTitle: 'Skills Rey Don García' };
