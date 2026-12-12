@@ -509,6 +509,9 @@ function onQuestion(q) {
   setTimeout(fitQuestion, 450);
   startTimer(q.duration, q.remaining);
   Sfx.whoosh();
+  // Preguntas de melodías: la pantalla la toca sola al aparecer (y se puede repetir con el botón)
+  const mel = $('qText').querySelector('.q-melody');
+  if (mel && q.remaining > 5000) setTimeout(() => { if ($('qText').contains(mel)) Sfx.melody(mel.dataset.mel, +mel.dataset.bpm || 120); }, 900);
 }
 
 // Ajusta el tamaño de la letra de la pregunta al espacio disponible: crece todo lo que quepa (para que se lea

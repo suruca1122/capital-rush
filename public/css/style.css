@@ -149,3 +149,8 @@ code.xl { font-family: Consolas, 'Cascadia Mono', 'Courier New', monospace; font
 .obj-credit { display: block; margin-top: 0.2em; font-size: 0.55em; opacity: 0.65; }
 /* Retos de ingenio: ilusiones ópticas dibujadas en SVG */
 .q-illu { display: block; width: 100%; max-width: 15em; height: auto; margin: 0.3em auto 0.2em; }
+.q-melody { display: block; margin: 0.4em auto 0.1em; padding: 0.35em 1em; font: inherit; font-size: 0.9em; font-weight: 700; color: #fff; background: linear-gradient(135deg, #f783ac, #b388ff); border: 0; border-radius: 999px; cursor: pointer; box-shadow: 0 4px 16px #0006; }
+.q-melody:active { transform: scale(0.96); }
+.q-logo { display: block; width: 7em; height: 7em; margin: 0.3em auto 0.2em; overflow: hidden; border-radius: 0.5em; background: #fff; box-shadow: 0 0 0 3px #ffffff40, 0 8px 24px #0008; }
+.q-logo svg, .logo-full svg { display: block; width: 100%; height: 100%; }
+.logo-full { display: block; width: 4.5em; height: 4.5em; margin: 0.4em auto 0; padding: 0.3em; border-radius: 0.4em; background: #fff; }

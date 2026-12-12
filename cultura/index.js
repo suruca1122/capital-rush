@@ -1,12 +1,13 @@
 // Edición «Cultura general»: se activa con la variable de entorno EDICION=cultura.
 const { flagGen, facts: flagFacts } = require('./banderas');
 const ingenio = require('./ingenio');
+const logos = require('./logos');
 
 const T = (name, icon, color, gens) => ({ name, icon, color, gens, group: 'cult' });
 
 const TOPICS = {
   deportes: T('Deportes', '⚽', '#39ff88', [require('./deportes')]),
-  geografia: T('Geografía', '🌍', '#00e5ff', [require('./geografia')]),
+  geografia: T('Geografía sorprendente', '🌍', '#00e5ff', [require('./geografia')]),
   gastronomia: T('Gastronomía', '🍳', '#ff9f1c', [require('./gastronomia')]),
   television: T('Televisión', '📺', '#b388ff', [require('./television')]),
   cine: T('Cine y series', '🎬', '#ff2bd6', [require('./cine')]),
@@ -16,9 +17,10 @@ const TOPICS = {
   // 3 de cada 4 preguntas de banderas muestran una bandera para adivinar el país
   banderas: T('Banderas', '🚩', '#ff5d73', [flagGen, flagGen, flagGen, flagFacts]),
   idiomas: T('Idiomas', '🗣️', '#4dabf7', [require('./idiomas')]),
-  musica: T('Música', '🎵', '#f783ac', [require('./musica')]),
-  historia: T('Historia', '🏺', '#ffa94d', [require('./historia')]),
-  animales: T('Animales', '🐾', '#a9e34b', [require('./animales')]),
+  // 1 de cada 4 preguntas de música es «¿qué melodía suena?» (la toca la pantalla)
+  musica: T('Música de todas las épocas', '🎵', '#f783ac', [require('./musica'), require('./musica'), require('./musica'), require('./melodias')]),
+  historia: T('Historia curiosa', '🏺', '#ffa94d', [require('./historia')]),
+  animales: T('Animales increíbles', '🐾', '#a9e34b', [require('./animales')]),
   objeto: T('¿Qué objeto es?', '🔍', '#63e6be', [require('./objetos')]),
   inventos: T('Inventos y tecnología', '💡', '#ffe066', [require('./inventos')]),
   antesyahora: T('Antes y ahora', '⏳', '#d0bfff', [require('./antesyahora')]),
@@ -26,6 +28,9 @@ const TOPICS = {
   frases: T('¿Quién lo dijo?', '💬', '#74c0fc', [require('./frases')]),
   // mitad acertijos y trampas mentales, mitad retos visuales (ilusiones, contar cuadrados, Stroop)
   ingenio: T('Retos de ingenio', '🧩', '#c0eb75', [ingenio.bank, ingenio.bank, ingenio.bank, ingenio.illusionGen, ingenio.squaresGen, ingenio.stroopGen]),
+  leyes: T('Leyes absurdas', '⚖️', '#ffc078', [require('./leyes')]),
+  // 3 de cada 4 preguntas muestran un logotipo incompleto; la otra es sobre la historia de los logos
+  logos: T('Logos misteriosos', '🏷️', '#e599f7', [logos.logoGen, logos.logoGen, logos.logoGen, logos.facts]),
 };
 
 const EDITION = {

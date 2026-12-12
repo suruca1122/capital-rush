@@ -57,9 +57,34 @@ const Sfx = (() => {
     wrong: () => { tone(220, 0.25, 'sawtooth', 0.08, 0, 110); },
     whoosh: () => tone(200, 0.5, 'sawtooth', 0.04, 0, 1600),
     reveal: () => { tone(392, 0.1, 'square', 0.06); tone(523, 0.1, 'square', 0.06, 0.08); tone(659, 0.3, 'square', 0.06, 0.16); },
+    // Melodía en notación «NOTA+octava:pulsos» (R = silencio), p. ej. "C4:1 D#4:0.5 R:0.5"
+    melody: (notes, bpm = 120) => {
+      const beat = 60 / bpm, SEMI = { C: -9, D: -7, E: -5, F: -4, G: -2, A: 0, B: 2 };
+      let t = 0.05;
+      String(notes).trim().split(/\s+/).forEach((tok) => {
+        const [n, d] = tok.split(':'), dur = (parseFloat(d) || 1) * beat;
+        const m = /^([A-G])(#?)(\d)$/.exec(n);
+        if (m) {
+          const semis = SEMI[m[1]] + (m[2] ? 1 : 0) + (parseInt(m[3], 10) - 4) * 12;
+          const f = 440 * Math.pow(2, semis / 12);
+          tone(f, Math.max(0.12, dur * 0.95), 'triangle', 0.22, t);
+          tone(f * 2, Math.max(0.08, dur * 0.5), 'sine', 0.04, t);
+        }
+        t += dur;
+      });
+      return t;
+    },
     fanfare: () => { [523, 659, 784, 1047, 784, 1047].forEach((f, i) => tone(f, i === 5 ? 0.6 : 0.15, 'square', 0.07, i * 0.14)); },
   };
 })();
+
+// Botón «Escuchar» de las preguntas de melodías (pantalla y móviles)
+document.addEventListener('click', (e) => {
+  const b = e.target.closest && e.target.closest('.q-melody');
+  if (!b) return;
+  e.preventDefault(); e.stopPropagation();
+  Sfx.unlock(); Sfx.melody(b.dataset.mel, +b.dataset.bpm || 120);
+});
 
 // ---------- Confeti ----------
 function confetti(duration = 4000) {
