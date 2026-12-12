@@ -1,0 +1,99 @@
+Fotos de «¿Qué objeto es?»
+===========================
+Origen: Open Images Dataset V4–V7 (Google), conjunto de validación. https://storage.googleapis.com/openimages/web/index.html
+Todas las fotos se publicaron en Flickr con licencia Creative Commons Atribución 2.0 Genérica (CC BY 2.0):
+https://creativecommons.org/licenses/by/2.0/deed.es
+Cambios: cada foto se ha recortado en cuadrado alrededor del objeto y se ha reducido a 480×480 píxeles.
+
+archivo | objeto | autoría | título original | enlace
+fresa.jpg | Una fresa | IvanWalsh.com | Chinese Strawberry Farm | https://www.flickr.com/photos/ivanwalsh/4695424475
+pina.jpg | Una piña | Camera Eye Photography | 13:365 Pineapple Express | https://www.flickr.com/photos/camera_is_a_mirror_with_memory/16273171042
+sandia.jpg | Una sandía | OakleyOriginals | Watermelons | https://www.flickr.com/photos/oakleyoriginals/3805975015
+platano.jpg | Un plátano | Yvette  Tan | “Nanny Ogg knew how to start spelling 'banana', but didn't know how you stopped.” - Terry Pratchett | https://www.flickr.com/photos/glossmania/21355355036
+uvas.jpg | Unas uvas | agerpoint | White grapes | https://www.flickr.com/photos/agerpoint/7336418324
+manzana.jpg | Una manzana | Black Zero | A Green Apple, it costs Rs 110 per piece. | https://www.flickr.com/photos/zillay/6633779563
+melocoton.jpg | Un melocotón | Bob Doran | Fuzzy peach | https://www.flickr.com/photos/humblog/9603393898
+pera.jpg | Una pera | Avia Venefica | Pear - Colored Pencil - Avia Venefica | https://www.flickr.com/photos/avenefica/6070188534
+granada.jpg | Una granada | Victor | Reza a tradição que amanhã é dia dela !!!! Use e abuse dela sempre que possível !!! Eh um excelente anti oxidante #romã | https://www.flickr.com/photos/v1ctor/16022405878
+zanahoria.jpg | Una zanahoria | David Santaolalla | Las zanahorias de la abuela. | https://www.flickr.com/photos/santaolalla/6315247165
+calabaza.jpg | Una calabaza | Sarah Sammis | PB016022 | https://www.flickr.com/photos/pussreboots/15684478685
+pimiento.jpg | Un pimiento | Alan Cleaver | Red pepper | https://www.flickr.com/photos/alancleaver/2380333595
+seta.jpg | Una seta | Keith McDuffee | Untitled | https://www.flickr.com/photos/gudlyf/7192740812
+pepino.jpg | Un pepino | A Thomas McPunk | 1st harvest cucumber | https://www.flickr.com/photos/126763824@N06/14939916042
+alcachofa.jpg | Una alcachofa | csouza_79 | Artichokes | https://www.flickr.com/photos/10290911@N06/5141327229/
+patata.jpg | Una patata | David Santaolalla | Al corro de la patata | https://www.flickr.com/photos/santaolalla/8272182215
+pizza.jpg | Una pizza | kaythaney | Fuel for the evening (and then some). | https://www.flickr.com/photos/kaythaney/9030862076
+hamburguesa.jpg | Una hamburguesa | Dale Cruse | My first double double animal style. #foodporn | https://www.flickr.com/photos/dalecruse/13315665875
+donut.jpg | Un dónut | Piutus | mmm ... donuts! | https://www.flickr.com/photos/alreadytaken/2240536960
+cruasan.jpg | Un cruasán | Wenjie, Zhang  | A Certain Slant of Light | Breakfast at Escriba III | https://www.flickr.com/photos/z_wenjie/5730494228
+pretzel.jpg | Un pretzel | Melinda | Alton Brown's Pretzel Recipe | https://www.flickr.com/photos/melindasutton/6217529284
+gofre.jpg | Un gofre | alamosbasement | Sunday mornings = fresh waffles (and enough to freeze for the rest of the week). love my foreman grill with waffle iron plates. :-) | https://www.flickr.com/photos/alamosbasement/8377388488
+palomitas.jpg | Palomitas | David Flores | Popcorn day | https://www.flickr.com/photos/magdav/3300003467
+queso.jpg | Un queso | Kim | handmade soap - castile shampoo bars | https://www.flickr.com/photos/mommyknows/7468313382
+huevo.jpg | Un huevo | yoppy | Untitled | https://www.flickr.com/photos/spilt-milk/15519364851
+magdalena.jpg | Una magdalena | Hope Wilbanks | blueberry muffin | https://www.flickr.com/photos/hopewilbanks/5512933256
+despertador.jpg | Un despertador | John Christian Fjellestad | Alarm clock | https://www.flickr.com/photos/jkfjellestad/8063839208
+paraguas.jpg | Un paraguas | Zach Flanders | British Dave | https://www.flickr.com/photos/zachflanders/25835238
+vela.jpg | Una vela | firemedic58 | Candle | https://www.flickr.com/photos/50841708@N00/331143525
+cepillo-de-dientes.jpg | Un cepillo de dientes | sunshinecity | Untitled | https://www.flickr.com/photos/sunshinecity/450509150
+bombilla.jpg | Una bombilla | Ramunas Geciauskas | Idea Bulb | https://www.flickr.com/photos/qisur/4351196974
+tetera.jpg | Una tetera | cosmicsmudge | Teapot | https://www.flickr.com/photos/cosmicsmudge/223143304
+hervidor-de-agua.jpg | Un hervidor de agua | summonedbyfells | Robert Burns Copper Kettle | https://www.flickr.com/photos/summonedbyfells/7783665828
+sarten.jpg | Una sartén | Arnold Gatilao | Jus! | https://www.flickr.com/photos/arndog/1101241841
+cuchara.jpg | Una cuchara | prozacblues | hand-carved huon pine spoon | https://www.flickr.com/photos/prozacblues/33803062
+tenedor.jpg | Un tenedor | dimercaprol1 | image | https://www.flickr.com/photos/angshub/8929623879
+rollo-de-papel-higienico.jpg | Un rollo de papel higiénico | J. Ott | Fat Spiral | https://www.flickr.com/photos/thousandshipz/4519556125
+maquina-de-coser.jpg | Una máquina de coser | Lisa Yarost | freshly sewn | https://www.flickr.com/photos/lisa_yarost/1173042305
+farol.jpg | Un farol | aimee.craze | lamp | https://www.flickr.com/photos/43885388@N00/357776598
+jarron.jpg | Un jarrón | Grupo Galatea | Crátera de cáliz  figuras rojas V adC y IV adC Altes Museum, Berlín | https://www.flickr.com/photos/grupogalatea/303686919
+llave-inglesa.jpg | Una llave inglesa | Mark | ceramic tool belt | https://www.flickr.com/photos/mkis/4007972473
+escalera.jpg | Una escalera | Joel Penner | Hades, God Of the Underworld | https://www.flickr.com/photos/featheredtar/2299016245
+regla.jpg | Una regla | Mad House Photography | measure | https://www.flickr.com/photos/mad_house_photography/4311409835
+calculadora.jpg | Una calculadora | Michael Pedersen | Calculator | https://www.flickr.com/photos/46289172@N04/4368341082
+boligrafo.jpg | Un bolígrafo | sonictk | Parker Vacumatic | https://www.flickr.com/photos/sonictk/336250435
+sobre.jpg | Un sobre | Sinchen.Lin | printic | https://www.flickr.com/photos/linsinchen/12519283504
+libro.jpg | Un libro | Rafael Nepô | DesNamorados-28 | https://www.flickr.com/photos/rafaelnepo/14421389794
+telefono-movil.jpg | Un teléfono móvil | @Daman | PICT1355 | https://www.flickr.com/photos/damanb/8045544499
+camara-de-fotos.jpg | Una cámara de fotos | Marc Lacoste | Lubitel 2 | https://www.flickr.com/photos/croco/252716102
+auriculares.jpg | Unos auriculares | Max | headphones | https://www.flickr.com/photos/bitninja/18222952
+raton-de-ordenador.jpg | Un ratón de ordenador | Kate Haskell | Who got an awesome new mouse out of the blue because her boss is awesome? This gal! | https://www.flickr.com/photos/fuzzcat/8291741616
+teclado-de-ordenador.jpg | Un teclado de ordenador | Amir Yalon | Layout | https://www.flickr.com/photos/yxejamir/3863772225
+reloj.jpg | Un reloj | MIKI Yoshihito | Casio Baby-G Puppy's. | https://www.flickr.com/photos/mujitra/4082989888/
+microfono.jpg | Un micrófono | Jeena Paradies | Microfon | https://www.flickr.com/photos/jeena/7991491858
+portatil.jpg | Un portátil | wizardjournal | apple macbook pro | https://www.flickr.com/photos/85799360@N06/7906051834
+guitarra.jpg | Una guitarra | Larry Jacobsen | Crushed2 | https://www.flickr.com/photos/ljguitar/389896112
+violin.jpg | Un violín | Daniel Timm | Geige | https://www.flickr.com/photos/maxilution/15303284953
+saxofon.jpg | Un saxofón | christina rutz | sax | https://www.flickr.com/photos/paparutzi/344140925
+piano.jpg | Un piano | adegie | yamaha ydp s30 | https://www.flickr.com/photos/26080843@N04/3003593032
+tambor.jpg | Un tambor | zeevveez | תוף ועליו מגן דוד | https://www.flickr.com/photos/zeevveez/4785571227
+acordeon.jpg | Un acordeón | Jitze Couperus | For Oktoberfest, you gotta have a squeezebox and a baritone | https://www.flickr.com/photos/jitze1942/7928557814
+flauta.jpg | Una flauta | Donald Judge | 10.5.14 1 JMO Cambridge 047 | https://www.flickr.com/photos/donaldjudge/14164283854
+arpa.jpg | Un arpa | Samuel Mann | Stringless harp | https://www.flickr.com/photos/21218849@N03/3186318571
+trombon.jpg | Un trombón | Andy Newcombe | HMS President | https://www.flickr.com/photos/jazztourist/5530772288
+balon-de-futbol.jpg | Un balón de fútbol | Joe Bar | At Work - Sigma 18-35mm f/1.8 | https://www.flickr.com/photos/jbar_photos/11446251563
+osito-de-peluche.jpg | Un osito de peluche | Crystal | Travel | https://www.flickr.com/photos/crystalflickr/141116539
+bicicleta.jpg | Una bicicleta | salamancaenbici.com | CANDADO_1 | https://www.flickr.com/photos/92473534@N03/8405566772
+gafas-de-sol.jpg | Unas gafas de sol | Anil Chudasama | Raybun.......#instagram #timepass #photographer #shoot #click #byanil | https://www.flickr.com/photos/anilchudasama01/16943006542
+dado.jpg | Un dado | Jeff Turner | Untitled | https://www.flickr.com/photos/respres/6780216748
+globo-aerostatico.jpg | Un globo aerostático | Martin Pettitt | Balloon Flight 16-09-2008 17-10-51 16-09-2008 17-33-19 | https://www.flickr.com/photos/mdpettitt/2892592197
+monopatin.jpg | Un monopatín | Luiz Oliveiraa | 15092013-IMG_0048 | https://www.flickr.com/photos/brancobempreto/9867071864
+patines.jpg | Unos patines | Samantha Marx | This is why I'm excited today | https://www.flickr.com/photos/spam/3742157036
+balon-de-rugby.jpg | Un balón de rugby | Niko Pettersen | PHX-CC-IMG_4980 | https://www.flickr.com/photos/nikopettersen/3002100464
+caracol.jpg | Un caracol | Randy Robertson | Snail's Pace | https://www.flickr.com/photos/randysonofrobert/2763801867
+mariposa.jpg | Una mariposa | JefferyRayCoffman | Papilio glaucus Linnaeus | https://www.flickr.com/photos/jeffcoffman/2783494217
+mariquita.jpg | Una mariquita | Hamed Saber | The Lady in Red | https://www.flickr.com/photos/hamed/154621901
+cebra.jpg | Una cebra | Spencer Wright | Damara Zebra (Equus burchelli), Colchester Zoo | https://www.flickr.com/photos/spencer77/6112568367
+buho.jpg | Un búho | Cesar Hugo STORERO | Retrato | https://www.flickr.com/photos/hugostorero/15986552764
+erizo.jpg | Un erizo | Ben Tullis | Draenog neis | https://www.flickr.com/photos/tullis/3933258275
+estrella-de-mar.jpg | Una estrella de mar | Alex Onkelix | Seestern | https://www.flickr.com/photos/onkelix/19126531205
+medusa.jpg | Una medusa | Goldie | Swimming Jellyfish | https://www.flickr.com/photos/gkaitz/405573218
+cangrejo.jpg | Un cangrejo | Cambodia4kids.org Beth Kanter | Crab digging | https://www.flickr.com/photos/cambodia4kidsorg/4984821234
+pinguino.jpg | Un pingüino | Stefan W | Pinguin. / Penguin. | https://www.flickr.com/photos/stefan-w/3244260730
+loro.jpg | Un loro | Mike LaChance | Untitled | https://www.flickr.com/photos/mjl816/16545240185
+rana.jpg | Una rana | mistagrrr | Umm-humm | https://www.flickr.com/photos/mistagrrr/6006937493
+lagarto.jpg | Un lagarto | &#x27;villian | Anole | https://www.flickr.com/photos/27113916@N00/135866965
+arana.jpg | Una araña | Jason Scragz | Tarantula (in trendy tone-mapped HDR) | https://www.flickr.com/photos/scragz/134980837
+oruga.jpg | Una oruga | Sam Bald | Fuzzy Caterpillar | https://www.flickr.com/photos/28931095@N03/3114534598
+rosa.jpg | Una rosa | Scott Wylie | Fujifilm Summer - Orange Rose | https://www.flickr.com/photos/scotbot/14456008873/
+arbol-de-navidad.jpg | Un árbol de Navidad | amanderson2 | Light Show Grand Palais Brussels | https://www.flickr.com/photos/amanderson/11456817023
+lirio.jpg | Un lirio | lady_lbrty | Easter lily | https://www.flickr.com/photos/bethanyjbrady/2384984297
