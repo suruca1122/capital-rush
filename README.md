@@ -113,8 +113,8 @@ Niveles en contabilidad e IVA:
 
 Dentro de una misma partida no se repite ninguna cuenta, operación ni pregunta de teoría.
 
-### Edición «Cultura general»
-El mismo programa tiene una segunda edición con preguntas de cultura general. Se activa con la variable de entorno `EDICION=cultura`; sin ella se usa la edición de Administración y Gestión. Todo lo demás (carrera, multigrupo, pantalla de aula, podios…) funciona igual.
+### Edición «¿Quién sabe más?» · Cultura general
+El mismo programa tiene una segunda edición, llamada **¿Quién sabe más?**, con preguntas de cultura general. Se activa con la variable de entorno `EDICION=cultura`; sin ella se usa la edición de Administración y Gestión. Todo lo demás (carrera, multigrupo, pantalla de aula, podios…) funciona igual.
 
 | Tema | Preguntas |
 |---|---|

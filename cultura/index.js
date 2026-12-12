@@ -22,8 +22,10 @@ const TOPICS = {
 
 const EDITION = {
   key: 'cultura',
+  name: '¿QUIÉN SABE MÁS?',            // logotipo en una línea
+  nameHtml: '¿QUIÉN<br>SABE MÁS?',      // logotipo grande, en dos líneas
   small: 'CULTURA GENERAL<br>IES REY DON GARCÍA',
-  docTitle: 'Skills Rey Don García · Cultura general',
+  docTitle: '¿Quién sabe más?',
 };
 
 module.exports = { TOPICS, EDITION };

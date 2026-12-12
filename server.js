@@ -16,12 +16,29 @@ const app = express();
 const server = http.createServer(app);
 const io = new Server(server, { pingInterval: 10000, pingTimeout: 20000 });
 
+// En otras ediciones (cultura general) las páginas salen ya con su nombre, sin parpadeo del nombre original
+const fs = require('fs');
+const PAGES = {};
+function page(file) {
+  if (!PAGES[file]) {
+    let html = fs.readFileSync(path.join(__dirname, 'public', file), 'utf8');
+    if (EDITION.key !== 'admin') {
+      html = html.replace(/<title>Skills Rey Don García/g, '<title>' + EDITION.docTitle)
+        .replace(/SKILLS<br>REY DON GARCÍA/g, EDITION.nameHtml)
+        .replace(/SKILLS REY DON GARCÍA/g, EDITION.name)
+        .replace(/FAMILIA DE ADMINISTRACIÓN Y GESTIÓN<br>IES REY DON GARCÍA/g, EDITION.small);
+    }
+    PAGES[file] = html;
+  }
+  return PAGES[file];
+}
+const sendPage = (file) => (_, res) => res.type('html').send(page(file));
+app.get(['/', '/index.html'], sendPage('index.html'));
+app.get(['/profe', '/pantalla', '/host.html'], sendPage('host.html'));
 app.use(express.static(path.join(__dirname, 'public')));
 // Banderas en SVG (paquete flag-icons, licencia MIT) para el bloque de banderas
 app.use('/flags', express.static(path.join(__dirname, 'node_modules', 'flag-icons', 'flags', '4x3'), { maxAge: '7d' }));
-app.get('/profe', (_, res) => res.sendFile(path.join(__dirname, 'public', 'host.html')));
-// Pantalla de aula: copia en directo de la pantalla del profesorado, solo para ver (otras aulas o centros)
-app.get('/pantalla', (_, res) => res.sendFile(path.join(__dirname, 'public', 'host.html')));
+// /profe y /pantalla (pantalla de aula: copia en directo de la del profesorado, solo para ver) usan host.html
 app.get('/qr', async (req, res) => {
   try {
     const svg = await QRCode.toString(String(req.query.text || ''), { type: 'svg', margin: 1, color: { dark: '#0b0420', light: '#ffffff' } });
@@ -424,7 +441,7 @@ setInterval(() => {
 }, 10 * 60e3);
 
 server.listen(PORT, () => {
-  console.log(`\n👑 SKILLS REY DON GARCÍA en marcha`);
+  console.log(`\n👑 ${EDITION.key === 'admin' ? 'SKILLS REY DON GARCÍA' : EDITION.name} en marcha`);
   console.log(`   Profesor:  http://localhost:${PORT}/profe`);
   for (const list of Object.values(os.networkInterfaces())) for (const n of list || []) if (n.family === 'IPv4' && !n.internal) console.log(`   Alumnos:   http://${n.address}:${PORT}`);
   console.log('');
