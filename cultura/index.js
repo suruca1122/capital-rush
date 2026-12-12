@@ -1,5 +1,6 @@
 // Edición «Cultura general»: se activa con la variable de entorno EDICION=cultura.
 const { flagGen, facts: flagFacts } = require('./banderas');
+const ingenio = require('./ingenio');
 
 const T = (name, icon, color, gens) => ({ name, icon, color, gens, group: 'cult' });
 
@@ -18,6 +19,13 @@ const TOPICS = {
   musica: T('Música', '🎵', '#f783ac', [require('./musica')]),
   historia: T('Historia', '🏺', '#ffa94d', [require('./historia')]),
   animales: T('Animales', '🐾', '#a9e34b', [require('./animales')]),
+  objeto: T('¿Qué objeto es?', '🔍', '#63e6be', [require('./objetos')]),
+  inventos: T('Inventos y tecnología', '💡', '#ffe066', [require('./inventos')]),
+  antesyahora: T('Antes y ahora', '⏳', '#d0bfff', [require('./antesyahora')]),
+  dilemas: T('Situaciones imposibles', '🤯', '#ff8787', [require('./dilemas')]),
+  frases: T('¿Quién lo dijo?', '💬', '#74c0fc', [require('./frases')]),
+  // mitad acertijos y trampas mentales, mitad retos visuales (ilusiones, contar cuadrados, Stroop)
+  ingenio: T('Retos de ingenio', '🧩', '#c0eb75', [ingenio.bank, ingenio.bank, ingenio.bank, ingenio.illusionGen, ingenio.squaresGen, ingenio.stroopGen]),
 };
 
 const EDITION = {

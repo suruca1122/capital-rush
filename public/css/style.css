@@ -142,3 +142,9 @@ code.xl { font-family: Consolas, 'Cascadia Mono', 'Courier New', monospace; font
 
 /* Imagen dentro de la pregunta (bandera) */
 .q-flag { display: block; height: 3.4em; width: auto; aspect-ratio: 4 / 3; margin: 0.15em auto 0.35em; border-radius: 0.18em; box-shadow: 0 0 0 2px #ffffff40, 0 8px 24px #0008; object-fit: cover; }
+/* ¿Qué objeto es?: recorte ampliado de un dibujo */
+.q-zoom { display: block; width: 7em; height: 7em; margin: 0.3em auto 0.2em; overflow: hidden; border-radius: 0.5em; background: #fff; box-shadow: 0 0 0 3px #ffffff40, 0 8px 24px #0008; }
+.q-zoom img { display: block; width: 100%; height: 100%; }
+.obj-full { display: block; height: 4.5em; width: 4.5em; margin: 0.4em auto 0; }
+/* Retos de ingenio: ilusiones ópticas dibujadas en SVG */
+.q-illu { display: block; width: 100%; max-width: 15em; height: auto; margin: 0.3em auto 0.2em; }
