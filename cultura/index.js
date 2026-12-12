@@ -24,7 +24,7 @@ const EDITION = {
   key: 'cultura',
   name: '¿QUIÉN SABE MÁS?',            // logotipo en una línea
   nameHtml: '¿QUIÉN<br>SABE MÁS?',      // logotipo grande, en dos líneas
-  small: 'CULTURA GENERAL<br>IES REY DON GARCÍA',
+  small: 'CULTURA GENERAL',
   docTitle: '¿Quién sabe más?',
 };
 

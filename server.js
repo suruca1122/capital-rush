@@ -26,7 +26,8 @@ function page(file) {
       html = html.replace(/<title>Skills Rey Don García/g, '<title>' + EDITION.docTitle)
         .replace(/SKILLS<br>REY DON GARCÍA/g, EDITION.nameHtml)
         .replace(/SKILLS REY DON GARCÍA/g, EDITION.name)
-        .replace(/FAMILIA DE ADMINISTRACIÓN Y GESTIÓN<br>IES REY DON GARCÍA/g, EDITION.small);
+        .replace(/FAMILIA DE ADMINISTRACIÓN Y GESTIÓN<br>IES REY DON GARCÍA/g, EDITION.small)
+        .replace(/Ej: 1º GA IES Rey Don García/g, 'Ej: 1º Bachillerato A');
     }
     PAGES[file] = html;
   }
