@@ -108,7 +108,7 @@ const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, 
 
 function objGen(used, level = 'basic') {
   const adv = level === 'advanced';
-  const items = OBJECTS.map((o) => ({ ...o, id: 'obj:' + level + ':' + o.file }));
+  const items = OBJECTS.map((o) => ({ ...o, id: 'obj:' + o.file }));
   const o = pickUnused(items, used);
   const z = adv ? 4 : 2.5;
   const [ox, oy] = pick(adv ? o.hard : o.easy);

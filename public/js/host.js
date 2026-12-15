@@ -53,6 +53,7 @@ fetch('/api/info').then((r) => r.json()).then((d) => {
     $('cultTopics').classList.remove('hidden'); $('quickCult').classList.remove('hidden');
     $('topicPickCult').innerHTML = entries.map(tile).join('');
     $('timeFin').classList.add('hidden'); $('time').value = '30';   // preguntas de cultura: no hay que calcular
+    $('difficulty').closest('.field').classList.add('hidden');   // sin niveles: se mezclan todas
   }
   applyEdition(d.edition);
   document.querySelectorAll('.topic-pick input').forEach((i) => i.addEventListener('change', updateDtypeRow));

@@ -25,6 +25,8 @@ const fmtSec = (ms) => (ms / 1000).toFixed(1).replace('.', ',') + ' s';
 const LETTERS = ['A', 'B', 'C', 'D'];
 const LEVELS = { basic: { label: 'Fácil', icon: '🟢', cls: 'lv-basic' }, advanced: { label: 'Avanzada', icon: '🔴', cls: 'lv-adv' } };
 function setLevel(el, level) {
+  el.style.display = level ? '' : 'none';   // cultura general: preguntas mezcladas, sin etiqueta de nivel
+  if (!level) return;
   const l = LEVELS[level] || LEVELS.basic;
   el.className = el.className.replace(/\blv-\S+/g, '').trim() + ' ' + l.cls;
   el.textContent = `${l.icon} ${l.label}`;

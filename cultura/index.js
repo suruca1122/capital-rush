@@ -42,6 +42,7 @@ const EDITION = {
   // Textos propios de esta edición: en lugar de un rey o una reina, gana la persona más sabia.
   // El servidor los aplica a host.html, index.html, common.js, host.js y player.js (por orden; el 👑 → 🧠 va al final).
   replace: [
+    ['<li><b>Nivel:</b> Fácil, Progresivas (empieza fácil y sube a avanzado) o Avanzada.</li>', '<li><b>Preguntas:</b> se mezclan fáciles y difíciles de todos los temas marcados.</li>'],
     ['Gana quien llegue antes al <b>trono 👑</b>.', 'Gana quien llegue antes a la <b>meta</b> y se convierte en <b>la persona más sabia 🧠</b>.'],
     ['llegar al trono', 'llegar a la meta'],
     ['👑 TRONO', '🧠 META'],

@@ -148,6 +148,8 @@ function nextTopic(room) {
 // Nivel de la pregunta. En "progresivas" (valor interno mix) depende de los aciertos del alumno que más lleva, respecto al mínimo:
 //   primer tercio -> fáciles · segundo tercio -> cada vez más avanzadas · último tercio -> avanzadas
 function levelFor(room) {
+  // Cultura general: no hay elección de nivel; cada pregunta sale al azar de fáciles y avanzadas mezcladas
+  if (EDITION.key !== 'admin') return Math.random() < 0.5 ? 'basic' : 'advanced';
   const d = room.settings.difficulty;
   if (d === 'basic' || d === 'advanced') return d;
   const best = Math.max(0, ...[...room.players.values()].map((p) => p.correct));
@@ -174,7 +176,7 @@ function nextQuestion(room) {
 function questionPayload(room) {
   const q = room.question, duration = room.settings.time * 1000;
   return {
-    round: room.round, goal: room.settings.rounds, topic: q.topic, topicName: q.topicName, topicIcon: q.topicIcon, topicColor: q.topicColor, group: q.group, level: q.level,
+    round: room.round, goal: room.settings.rounds, topic: q.topic, topicName: q.topicName, topicIcon: q.topicIcon, topicColor: q.topicColor, group: q.group, level: EDITION.key === 'admin' ? q.level : null,
     text: q.text, options: q.options, duration, remaining: Math.max(0, duration - (Date.now() - room.qStart)),
   };
 }
@@ -393,7 +395,7 @@ io.on('connection', (socket) => {
       const q = room.question;
       const duration = room.settings.time * 1000;
       socket.emit('question', {
-        round: room.round, goal: room.settings.rounds, topic: q.topic, topicName: q.topicName, topicIcon: q.topicIcon, topicColor: q.topicColor, group: q.group, level: q.level,
+        round: room.round, goal: room.settings.rounds, topic: q.topic, topicName: q.topicName, topicIcon: q.topicIcon, topicColor: q.topicColor, group: q.group, level: EDITION.key === 'admin' ? q.level : null,
         text: q.text, options: q.options, duration, remaining: Math.max(0, duration - (Date.now() - room.qStart)),
         alreadyAnswered: room.answers.has(p.id),
       });

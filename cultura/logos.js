@@ -9,7 +9,7 @@ const svg = (o, vb) => `<svg viewBox="${vb}" xmlns="http://www.w3.org/2000/svg" 
 
 function logoGen(used, level = 'basic') {
   const adv = level === 'advanced';
-  const items = LOGOS.map((o) => ({ ...o, id: 'logo:' + level + ':' + o.slug }));
+  const items = LOGOS.map((o) => ({ ...o, id: 'logo:' + o.slug }));
   const o = pickUnused(items, used);
   const w = adv ? 9 : 14;
   const [x, y] = pick(adv ? o.hard : o.easy);
