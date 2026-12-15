@@ -2,6 +2,7 @@
 const { flagGen, facts: flagFacts } = require('./banderas');
 const ingenio = require('./ingenio');
 const logos = require('./logos');
+const precio = require('./precio');
 
 const T = (name, icon, color, gens) => ({ name, icon, color, gens, group: 'cult' });
 
@@ -31,6 +32,8 @@ const TOPICS = {
   leyes: T('Leyes absurdas', '⚖️', '#ffc078', [require('./leyes')]),
   // 3 de cada 4 preguntas muestran un logotipo incompleto; la otra es sobre la historia de los logos
   logos: T('Logos misteriosos', '🏷️', '#e599f7', [logos.logoGen, logos.logoGen, logos.logoGen, logos.facts]),
+  // 3 de cada 4 preguntas muestran la foto de un producto para adivinar su precio; la otra es un precio curioso
+  precio: T('El precio justo', '💶', '#8ce99a', [precio.precioGen, precio.precioGen, precio.precioGen, precio.facts]),
 };
 
 const EDITION = {
