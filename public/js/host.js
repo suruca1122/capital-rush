@@ -746,10 +746,10 @@ function renderGroupPodium(groups) {
     return `<div class="pod gpod p${i + 1}" style="--gc:${groupColor(g.group)}">
       <div class="gfaces">${faces(g)}</div>
       <div class="nm">${i === 0 ? '🏆 ' : ''}<span class="gname">${esc(g.group || 'Sin grupo')}</span></div>
-      <div class="meta"><b>${g.metres} m</b> · ${g.correct} ${g.correct === 1 ? 'acierto' : 'aciertos'}<br>${g.count} ${g.count === 1 ? 'participante' : 'participantes'} · media ${g.avg} m</div>
+      <div class="meta"><b>media ${g.avg} m</b><br>${g.count} ${g.count === 1 ? 'participante' : 'participantes'} · ${g.metres} m en total · ${g.correct} ${g.correct === 1 ? 'acierto' : 'aciertos'}</div>
       <div class="block">${i + 1}</div></div>`;
   }).join('');
-  $('restList').innerHTML = groups.slice(3).map((g, i) => `<div class="ri"><span class="muted">${i + 4}º</span><span class="gp" style="--gc:${groupColor(g.group)}">${esc(g.group || 'Sin grupo')}</span> <span class="muted">${g.metres} m · ${g.count} part. · media ${g.avg} m</span></div>`).join('');
+  $('restList').innerHTML = groups.slice(3).map((g, i) => `<div class="ri"><span class="muted">${i + 4}º</span><span class="gp" style="--gc:${groupColor(g.group)}">${esc(g.group || 'Sin grupo')}</span> <span class="muted"><b>media ${g.avg} m</b> · ${g.count} part. · ${g.metres} m en total</span></div>`).join('');
 }
 function renderSoloPodium(list) {
   document.querySelector('#podium .winner-title').innerHTML = SOLO_TITLE;

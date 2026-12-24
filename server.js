@@ -97,7 +97,8 @@ function ranking(room) {
 }
 
 // Clasificación por grupos (competición multigrupo con podio de grupos):
-// suma de los metros de todos sus participantes; desempata la suma de aciertos y luego el mejor puesto individual.
+// gana la MEDIA de metros por participante (justo aunque los grupos tengan distinto número de miembros);
+// desempata la media de aciertos y luego el mejor puesto individual.
 function groupRanking(room) {
   if (!room.settings.multigroup || !room.settings.groupPodium) return null;
   const rank = ranking(room);
@@ -109,13 +110,14 @@ function groupRanking(room) {
     g.metres += Math.min(p.pos, TRACK); g.correct += p.correct;
     g.members.push({ name: p.name, avatar: p.avatar, acc: p.acc });
   });
-  const list = [...m.values()].sort((a, b) => b.metres - a.metres || b.correct - a.correct || a.best - b.best);
-  return list.map((g) => ({ group: g.group, metres: g.metres, correct: g.correct, count: g.members.length, avg: Math.round(g.metres / g.members.length), members: g.members }));
+  for (const g of m.values()) { g.avgExact = g.metres / g.members.length; g.correctAvg = g.correct / g.members.length; }
+  const list = [...m.values()].sort((a, b) => b.avgExact - a.avgExact || b.correctAvg - a.correctAvg || a.best - b.best);
+  return list.map((g) => ({ group: g.group, metres: g.metres, correct: g.correct, count: g.members.length, avg: Math.round(g.avgExact), members: g.members }));
 }
 function groupResult(groups, p) {
   if (!groups || groups.length < 2) return null;
   const i = groups.findIndex((g) => g.group === (p.group || ''));
-  return i < 0 ? null : { name: p.group, position: i + 1, total: groups.length, metres: groups[i].metres };
+  return i < 0 ? null : { name: p.group, position: i + 1, total: groups.length, metres: groups[i].metres, avg: groups[i].avg };
 }
 
 function lobbyState(room) {
