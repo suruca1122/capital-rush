@@ -44,6 +44,7 @@ const TOPICS = {
   jerga: T('Jerga de generaciones', '🗨️', '#ffa8a8', [require('./jerga')]),
   antes: T('¿Qué fue antes?', '🕰️', '#a9e34b', [require('./antes')]),
   palabras: T('¿Existe esta palabra?', '🔤', '#91a7ff', [require('./palabras')]),
+  eastwood: T('Clint Eastwood', '🤠', '#e9c46a', [require('./eastwood')]),
 };
 
 const EDITION = {
