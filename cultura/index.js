@@ -34,7 +34,7 @@ const TOPICS = {
   logos: T('Logos misteriosos', '🏷️', '#e599f7', [logos.logoGen, logos.logoGen, logos.logoGen, logos.facts]),
   // 3 de cada 4 preguntas muestran la foto de un producto para adivinar su precio; la otra es un precio curioso
   precio: T('El precio justo', '💶', '#8ce99a', [precio.precioGen, precio.precioGen, precio.precioGen, precio.facts]),
-  cronica: T('Crónica social', '💍', '#faa2c1', [require('./cronica')]),
+  cronica: T('Corazón', '💖', '#faa2c1', [require('./cronica')]),
 };
 
 const EDITION = {
