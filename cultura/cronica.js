@@ -1,4 +1,4 @@
-// Cultura general · Corazón (crónica social)
+// Cultura general · Famosos y corazón (crónica social)
 // Sociedad y corazón: realeza, famosos y sus bodas, galas y premios, influencers y redes, realities y programas del corazón.
 // Solo hechos públicos y conocidos (bodas, títulos, programas, premios...), sin rumores ni vida privada delicada.
 const { bankGen } = require('../bank-utils');
