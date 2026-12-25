@@ -41,6 +41,9 @@ const TOPICS = {
   refranes: T('Refranes y expresiones', '📜', '#d0bfff', [require('./refranes')]),
   videojuegos: T('Videojuegos', '🎮', '#74c0fc', [require('./videojuegos')]),
   siluetas: T('Siluetas de países', '🗺️', '#ffc078', [require('./siluetas')]),
+  jerga: T('Jerga de generaciones', '🗨️', '#ffa8a8', [require('./jerga')]),
+  antes: T('¿Qué fue antes?', '⏳', '#a9e34b', [require('./antes')]),
+  palabras: T('¿Existe esta palabra?', '🔤', '#91a7ff', [require('./palabras')]),
 };
 
 const EDITION = {

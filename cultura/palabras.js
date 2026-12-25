@@ -1,0 +1,61 @@
+// Cultura general · ¿Existe esta palabra?
+// ¿Recoge el Diccionario de la lengua española (RAE-ASALE) esta palabra? ¿Qué significa?
+// Las palabras sorprendentes se comprobaron en dle.rae.es (diciembre de 2026).
+const { bankGen } = require('../bank-utils');
+
+const Q = (w) => `¿Recoge el diccionario de la RAE la palabra «${w}»?`;
+
+module.exports = bankGen('pal', [
+  // ---- Fácil ----
+  ['b', '¿Existe?', Q('almóndiga'), 'Sí, como forma antigua y popular de «albóndiga»', ['No, es una falta de ortografía', 'Sí, es un tipo de almendra', 'No, solo se usa en Argentina'], 'El diccionario la marca como «desusada» y de uso popular. Lo recomendable es decir «albóndiga».'],
+  ['b', '¿Existe?', Q('murciégalo'), 'Sí: es otra forma de decir «murciélago»', ['No, es un error', 'Sí, pero es un animal distinto', 'No, se la inventó un humorista'], '«Murciégalo» es incluso la forma más antigua: viene de «mur» (ratón) y «ciego». Hoy la normal es «murciélago».'],
+  ['b', '¿Existe?', Q('asín'), 'Sí, como forma popular de «así»', ['No, nunca', 'Sí, es un pueblo de Zaragoza solamente', 'No, es una marca'], 'Está en el diccionario, aunque se considera vulgar. En la escritura cuidada se usa «así».'],
+  ['b', '¿Existe?', Q('toballa'), 'Sí, como forma antigua de «toalla»', ['No, es un error', 'Sí, es un tipo de bolso', 'No, es catalán'], 'El diccionario la recoge como «desusada».'],
+  ['b', '¿Existe?', Q('cocreta'), 'No: lo correcto es «croqueta»', ['Sí, como forma popular de «croqueta»', 'Sí, es una croqueta de cocido', 'Sí, desde 2014'], 'Aunque mucha gente la dice en broma, «cocreta» no está en el diccionario.'],
+  ['b', '¿Existe?', Q('papichulo'), 'Sí: hombre que, por su atractivo físico, es objeto de deseo', ['No, es solo una palabra de canciones', 'Sí, significa «padre cariñoso»', 'No, es un anglicismo'], 'Entró en el diccionario en 2014.'],
+  ['b', '¿Existe?', Q('postureo'), 'Sí: actitud de quien hace algo más por aparentar que por convicción', ['No, es jerga de internet', 'Sí, es una postura de yoga', 'No, solo «postura»'], 'Entró en el diccionario en 2017. Muy útil para hablar de las redes sociales.'],
+  ['b', '¿Existe?', Q('wasap'), 'Sí: mensaje enviado por WhatsApp; y también «wasapear»', ['No, porque es una marca', 'Sí, pero solo escrita «whatsapp»', 'No, se dice «mensaje»'], 'La RAE adaptó la palabra a la ortografía española en 2014.'],
+  ['b', '¿Existe?', Q('selfi'), 'Sí: autorretrato hecho con el móvil', ['No, solo en inglés: «selfie»', 'Sí, pero significa «egoísta»', 'No, se dice «autofoto» obligatoriamente'], 'La RAE recomienda la forma adaptada «selfi» (también vale «autofoto»).'],
+  ['b', '¿Existe?', Q('crocanti'), 'Sí: helado cubierto de chocolate y trocitos de almendra', ['No, es una marca', 'Sí, es un tipo de galleta', 'No, es italiano'], 'Es una palabra que muchos creen una marca, pero está en el diccionario.'],
+  ['b', '¿Existe?', Q('cagaprisas'), 'Sí: persona impaciente que siempre tiene prisa', ['No, es una palabra malsonante inventada', 'Sí, es un tipo de pájaro', 'No, solo se usa en Cataluña'], 'Es coloquial, pero está en el diccionario.'],
+  ['b', '¿Existe?', Q('bocachancla'), 'Sí: persona que habla más de lo que aconseja la discreción', ['No, es un insulto inventado', 'Sí, es un tipo de zapatilla', 'No, se dice «bocazas»'], 'Es coloquial y propia de España. Sinónimos: «bocazas», «boceras».'],
+  ['b', 'Correcta', '¿Cuál de estas palabras es correcta?', 'Prever', ['Preveer', 'Prevér', 'Prevér y preveer'], '«Prever» se conjuga como «ver»: prevé, preveía. «Preveer» es un error muy frecuente.'],
+  ['b', 'Correcta', '¿Cuál de estas palabras es correcta?', 'Cónyuge', ['Cónyugue', 'Cónyugüe', 'Cónyuje'], 'Se escribe y se pronuncia sin «u»: cón-yu-ge.'],
+  ['b', 'Correcta', '¿Cuál de estas palabras es correcta?', 'Dentífrico', ['Dentrífico', 'Dentrífrico', 'Dentifrico'], 'Viene de «diente» y «fricar» (frotar): sirve para frotar los dientes.'],
+  ['b', 'Correcta', '¿Cuál de estas palabras es correcta?', 'Meteorología', ['Metereología', 'Meteorolojía', 'Metereolojía'], 'Viene de «meteoro». «Metereología» es un error muy común, incluso en la tele.'],
+  ['b', 'Correcta', '¿Cuál de estas palabras es correcta?', 'Aeropuerto', ['Aereopuerto', 'Areopuerto', 'Aeropuerto y aereopuerto'], 'Se forma con «aero-», como «aeronave» o «aeróbic».'],
+  ['b', 'Correcta', '¿Cuál es el pasado correcto de «andar»: «ayer yo … mucho»?', 'Anduve', ['Andé', 'Andí', 'Andaba y andé'], '«Andar» es irregular: anduve, anduviste, anduvo.'],
+  ['b', 'Correcta', '¿Cuál de estas palabras es correcta?', 'Infligir un castigo', ['Inflingir un castigo', 'Infringir un castigo', 'Inflinjir un castigo'], '«Infligir» es causar un daño o castigo. «Infringir» es incumplir una ley. «Inflingir» no existe.'],
+  ['b', 'Significado', '¿Qué significa «procrastinar»?', 'Dejar para más tarde lo que hay que hacer', ['Trabajar muy rápido', 'Hablar sin parar', 'Comer a deshoras'], 'Viene del latín «cras», que significa «mañana».'],
+  ['b', 'Significado', '¿Qué significa «tiquismiquis»?', 'Persona maniática que pone pegas por cosas sin importancia', ['Persona muy alegre', 'Cosquillas', 'Un juego infantil'], 'También se llaman así los reparos de poca importancia.'],
+  ['b', 'Significado', '¿Qué significa «cantamañanas»?', 'Persona informal y fantasiosa en la que no se puede confiar', ['Persona que se levanta pronto', 'Cantante de radio por la mañana', 'Gallo'], 'Se dice de quien promete mucho y no cumple.'],
+  ['b', 'Significado', '¿Qué es un «matasuegras»?', 'Un tubo de papel enrollado que se estira al soplar, típico de las fiestas', ['Un insecticida', 'Un tipo de cuchillo', 'Un juego de mesa'], 'Es el famoso juguete de cotillón de las fiestas de Nochevieja.'],
+  ['b', 'Significado', '¿Qué significa «pelagatos»?', 'Persona insignificante o sin dinero ni posición', ['Peluquero de mascotas', 'Persona que odia a los gatos', 'Ladrón muy hábil'], 'Se dice con desprecio de alguien a quien no se da importancia.'],
+  ['b', 'Significado', '¿Qué es un «chupóptero»?', 'Persona que vive a costa de otros', ['Un insecto', 'Un helicóptero pequeño', 'Un caramelo'], 'Es coloquial y se forma con «chupar» y la terminación de «díptero» (como las moscas).'],
+  // ---- Avanzado ----
+  ['a', '¿Existe?', Q('haiga'), 'Sí, pero como sustantivo: un coche muy grande y ostentoso', ['Sí, como forma correcta del verbo «haber»', 'No, en ningún caso', 'Sí, es un tipo de poema japonés'], 'Como verbo es incorrecto («haya»). Pero «un haiga» es un cochazo: viene de la frase atribuida a nuevos ricos, «el más grande que haiga».'],
+  ['a', '¿Existe?', Q('amigovio'), 'Sí: persona con la que se tiene una relación con menos compromiso que un noviazgo', ['No, es una palabra de redes', 'Sí, significa «amigo de un novio»', 'No, solo «amigo» y «novio» por separado'], 'Es coloquial en Argentina, México, Paraguay y Uruguay. Fusiona «amigo» y «novio».'],
+  ['a', '¿Existe?', Q('vagamundo'), 'Sí, como forma poco usada de «vagabundo»', ['No, es un error', 'Sí, es un viajero que recorre el mundo', 'No, es portugués'], 'El diccionario la recoge como poco usada y coloquial.'],
+  ['a', '¿Existe?', Q('sinsorgo'), 'Sí: persona insustancial y de poca formalidad', ['No, es euskera', 'Sí, es alguien sin dinero', 'No, es una marca de refrescos'], 'Por ejemplo: «no seas sinsorgo y haz lo que has prometido».'],
+  ['a', '¿Existe?', Q('fistro'), 'No: es una palabra inventada por el humorista Chiquito de la Calzada', ['Sí, significa «persona graciosa»', 'Sí, desde 2014', 'Sí, es un término médico'], 'Aunque todo el mundo la conoce, la RAE no la ha incluido en el diccionario.'],
+  ['a', '¿Existe?', Q('cederrón'), 'Sí: es la adaptación al español de CD-ROM', ['No, se escribe CD-ROM', 'Sí, es un ciervo grande', 'No, es un error'], 'También existe «güisqui» por «whisky» o «jáquer» por «hacker».'],
+  ['a', '¿Existe?', Q('jáquer'), 'Sí: es la adaptación al español de «hacker»', ['No, se escribe solo «hacker»', 'Sí, es un deporte', 'No, es alemán'], 'La RAE adaptó la palabra en 2014; también recoge «pirata informático».'],
+  ['a', '¿Existe?', Q('güisqui'), 'Sí: es la adaptación al español de «whisky»', ['No, se escribe solo «whisky»', 'Sí, pero es un refresco', 'No, es un error de los bares'], 'El diccionario recoge «whisky» y la forma adaptada «güisqui».'],
+  ['a', 'Las dos', '¿Qué dice el diccionario de «murciélago» y «murciégalo»?', 'Que existen las dos', ['Que solo existe «murciélago»', 'Que solo existe «murciégalo»', 'Que son dos animales distintos'], 'La más usada hoy es «murciélago», pero «murciégalo» también aparece.'],
+  ['a', 'Significado', '¿Qué significa «zascandil»?', 'Persona inquieta, enredadora y poco formal', ['Un tipo de zapato', 'Un ruido fuerte', 'Persona muy tranquila'], 'Se dice de quien va de un lado a otro sin hacer nada de provecho.'],
+  ['a', 'Significado', '¿Qué significa «gaznápiro»?', 'Persona torpe y simplona', ['Un ave acuática', 'Un instrumento musical', 'Persona muy elegante'], 'Es un insulto suave y antiguo, como «palurdo».'],
+  ['a', 'Significado', '¿Qué significa «mequetrefe»?', 'Persona entrometida, bulliciosa y de poco provecho', ['Un dulce navideño', 'Un juego de cartas', 'Un pez de río'], 'Se suele aplicar a alguien joven y presumido que no inspira respeto.'],
+  ['a', 'Significado', '¿Qué significa «chisgarabís»?', 'Persona entrometida, bulliciosa y de poca importancia', ['Un trabalenguas', 'Un tipo de lluvia', 'Una canción infantil'], 'Es casi sinónimo de «mequetrefe».'],
+  ['a', 'Significado', '¿Qué significa «baladí»?', 'De poca importancia', ['Muy valioso', 'Relacionado con el baile', 'Que viene de Bagdad'], 'Viene del árabe y significaba «del país, local», por eso «de poco valor».'],
+  ['a', 'Significado', '¿Qué significa «lenguaraz»?', 'Que habla con descaro y atrevimiento', ['Que sabe muchos idiomas', 'Que tiene la lengua grande', 'Que habla muy bajo'], 'Es sinónimo de «deslenguado» o «malhablado».'],
+  ['a', 'Significado', '¿Qué es un «petimetre»?', 'Persona que cuida en exceso su aspecto y sigue mucho la moda', ['Una medida pequeña', 'Un niño pequeño', 'Un sastre'], 'Viene del francés «petit maître» (pequeño señor). Es del siglo XVIII.'],
+  ['a', 'Significado', '¿Qué significa «morrocotudo»?', 'De mucha importancia o dificultad', ['Que tiene morros grandes', 'Aburrido', 'Muy barato'], 'Por ejemplo: «un susto morrocotudo».'],
+  ['a', 'Significado', '¿Qué significa «galimatías»?', 'Lenguaje o asunto confuso y difícil de entender', ['Una enfermedad', 'Un plato griego', 'Un juego de dados'], 'Por ejemplo: «este manual de instrucciones es un galimatías».'],
+  ['a', 'Significado', '¿Cuál es el significado original de «bizarro»?', 'Valiente', ['Raro', 'Feo', 'Antiguo'], 'Muchos lo usan como «raro» por influencia del inglés «bizarre», pero en español significa sobre todo «valiente» y «generoso».'],
+  ['a', 'Significado', '¿Cuál es el significado original de «álgido»?', 'Muy frío', ['Muy caliente', 'Muy alto', 'Muy rápido'], 'Hoy se usa sobre todo como «momento culminante», y el diccionario ya lo admite, pero su origen es «muy frío».'],
+  ['a', 'Significado', '¿Qué es un «perendengue»?', 'Un adorno, como un pendiente', ['Un baile regional', 'Una herramienta del campo', 'Un pájaro tropical'], 'También se usa en plural para hablar de adornos de poco valor.'],
+  ['a', 'Origen', '¿De dónde viene la palabra «murciélago»?', 'De «mur» (ratón) y «ciego»: «ratón ciego»', ['Del árabe «murcia»', 'Del nombre de la ciudad de Murcia', 'Del latín «muro alado»'], 'Por eso la forma antigua era «murciégalo», que luego cambió el orden de las sílabas.'],
+  ['a', 'Origen', '¿De qué idioma viene la palabra «ojalá»?', 'Del árabe: «si Dios quiere»', ['Del latín', 'Del griego', 'Del euskera'], 'Hay unas 4.000 palabras de origen árabe en español: almohada, aceite, azúcar…'],
+  ['a', 'Origen', '¿Qué palabra española procede de una lengua de los pueblos originarios de América?', 'Chocolate', ['Almohada', 'Ventana', 'Jardín'], '«Chocolate», «tomate» y «aguacate» vienen del náhuatl, la lengua de los aztecas.'],
+  ['a', 'Origen', '¿Qué palabra española viene del nombre de una persona?', 'Sándwich', ['Tenedor', 'Croqueta', 'Bocadillo'], 'Por el conde de Sandwich, que según se cuenta pedía la comida entre dos panes para no dejar de jugar a las cartas.'],
+]);
