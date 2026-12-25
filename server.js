@@ -134,13 +134,21 @@ function clearTimers(room) {
 
 // Rotación de bloques: se pregunta una vez de cada bloque seleccionado, en orden aleatorio,
 // antes de volver a repetir ninguno (y nunca el mismo bloque dos veces seguidas).
+// Además, cada partida empieza por un bloque distinto de los que abrieron las partidas anteriores
+// (se recuerdan los últimos bloques iniciales, tantos como bloques marcados menos uno).
+const recentStarts = [];
 function nextTopic(room) {
   if (!room.topicBag.length) {
     const bag = shuffle(room.settings.topics);
-    if (bag.length > 1 && bag[0] === room.lastTopic) {
-      const j = 1 + Math.floor(Math.random() * (bag.length - 1));
-      [bag[0], bag[j]] = [bag[j], bag[0]];
+    const firstOfGame = room.lastTopic === null;
+    if (bag.length > 1) {
+      const avoid = firstOfGame
+        ? new Set(recentStarts.filter((t) => bag.includes(t)).slice(-(bag.length - 1)))
+        : new Set([room.lastTopic]);
+      const j = bag.findIndex((t) => !avoid.has(t));
+      if (j > 0) [bag[0], bag[j]] = [bag[j], bag[0]];
     }
+    if (firstOfGame) { recentStarts.push(bag[0]); if (recentStarts.length > 60) recentStarts.shift(); }
     room.topicBag = bag;
   }
   room.lastTopic = room.topicBag.shift();
