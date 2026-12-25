@@ -134,7 +134,7 @@ El mismo programa tiene una segunda edición, llamada **¿Quién sabe más?**, c
 | 🎮 Videojuegos | 50 preguntas de personajes, sagas, consolas, creadores, jerga y récords, de Pong a Fortnite. |
 | 🗺️ Siluetas de países | Se ve la silueta de uno de 74 países y hay que adivinar cuál es. Fácil: las opciones son de otros continentes; avanzado: del mismo. Mapas de Natural Earth (dominio público). |
 | 🗨️ Jerga de generaciones | 50 preguntas: palabras de padres y abuelos («guateque», «chachi», «carroza») y de ahora («crush», «cringe», «salseo»), y cómo se dice lo mismo en cada época. |
-| ⏳ ¿Qué fue antes? | Se generan al azar con 69 hechos con fecha: hay que elegir el más antiguo (o el más reciente) de cuatro. En avanzado las fechas están más cerca. La solución los ordena con su año. |
+| 🕰️ ¿Qué fue antes? | Se generan al azar con 69 hechos con fecha: hay que elegir el más antiguo (o el más reciente) de cuatro. En avanzado las fechas están más cerca. La solución los ordena con su año. |
 | 🔤 ¿Existe esta palabra? | 50 preguntas: ¿recoge el diccionario de la RAE «almóndiga», «haiga» o «cocreta»?, palabras correctas e incorrectas, significados de palabras raras y su origen. Comprobadas en dle.rae.es. |
 | 🤯 Situaciones imposibles | Para que haya una respuesta correcta: dilemas y paradojas famosos (el tranvía, Teseo, Monty Hall…), situaciones extremas con lo que recomiendan los equipos de emergencias, y situaciones «imposibles» con explicación lógica. |
 | 🧩 Retos de ingenio | Acertijos, series, trampas mentales y preguntas con truco, y retos visuales que se dibujan en cada partida: ilusiones ópticas (Müller-Lyer, Ebbinghaus, Ponzo, vertical-horizontal) en las que unas veces las medidas son iguales y otras no, contar cuadrados y el efecto Stroop. |
