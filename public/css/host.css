@@ -502,7 +502,8 @@ body.viewer #againBtn, body.viewer #newBtn, body.viewer #podViewBtn { display: n
 /* Edición cultura: bandera centrada y grande en el proyector */
 .q-text > div:has(.q-flag) { width: 100%; }
 .q-text .q-flag { height: 5.2em; margin-top: 0.3em; }
-.q-text > div:has(.q-zoom), .q-text > div:has(.q-illu), .q-text > div:has(.q-melody), .q-text > div:has(.q-logo) { width: 100%; }
+.q-text > div:has(.q-zoom), .q-text > div:has(.q-illu), .q-text > div:has(.q-melody), .q-text > div:has(.q-logo), .q-text > div:has(.q-shape), .q-text > div:has(.q-emoji) { width: 100%; }
 .q-text .q-logo { width: 9em; height: 9em; }
+.q-text .q-shape { width: 9em; height: 9em; }
 .q-text .q-zoom { width: 9em; height: 9em; }
 .q-text .q-illu { max-width: 16em; }

@@ -35,6 +35,12 @@ const TOPICS = {
   // 3 de cada 4 preguntas muestran la foto de un producto para adivinar su precio; la otra es un precio curioso
   precio: T('El precio justo', '💶', '#8ce99a', [precio.precioGen, precio.precioGen, precio.precioGen, precio.facts]),
   cronica: T('Famosos y corazón', '💖', '#faa2c1', [require('./cronica')]),
+  emojis: T('Adivina con emojis', '😎', '#ffe066', [require('./emojis')]),
+  cualmas: T('¿Cuál es más…?', '📈', '#63e6be', [require('./cualmas')]),
+  bulos: T('¿Verdad o bulo?', '🕵️', '#ff8787', [require('./bulos')]),
+  refranes: T('Refranes y expresiones', '📜', '#d0bfff', [require('./refranes')]),
+  videojuegos: T('Videojuegos', '🎮', '#74c0fc', [require('./videojuegos')]),
+  siluetas: T('Siluetas de países', '🗺️', '#ffc078', [require('./siluetas')]),
 };
 
 const EDITION = {

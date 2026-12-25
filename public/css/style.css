@@ -153,4 +153,10 @@ code.xl { font-family: Consolas, 'Cascadia Mono', 'Courier New', monospace; font
 .q-melody:active { transform: scale(0.96); }
 .q-logo { display: block; width: 7em; height: 7em; margin: 0.3em auto 0.2em; overflow: hidden; border-radius: 0.5em; background: #fff; box-shadow: 0 0 0 3px #ffffff40, 0 8px 24px #0008; }
 .q-logo svg, .logo-full svg { display: block; width: 100%; height: 100%; }
+/* Siluetas de países: forma amarilla sobre azul oscuro */
+.q-shape { display: block; width: 7em; height: 7em; margin: 0.3em auto 0.2em; border-radius: 0.5em; background: #1e2a4a; box-shadow: 0 0 0 3px #ffffff40, 0 8px 24px #0008; }
+.q-shape svg { display: block; width: 100%; height: 100%; }
+.q-shape path { fill: #ffd43b; }
+/* Emojis grandes (Adivina con emojis) */
+.q-emoji { display: block; font-size: 2.2em; letter-spacing: 0.08em; margin: 0.25em auto 0.1em; line-height: 1.2; }
 .logo-full { display: block; width: 4.5em; height: 4.5em; margin: 0.4em auto 0; padding: 0.3em; border-radius: 0.4em; background: #fff; }
