@@ -500,7 +500,7 @@ const CULTURA = EDICION_VAL.startsWith('cultura');
 console.log(`Edición: ${CULTURA ? 'cultura general' : 'administración'} (EDICION=${EDICION_RAW ? JSON.stringify(EDICION_RAW[1]) : 'sin definir'})`);
 const TOPICS = CULTURA ? require('./cultura').TOPICS : ADMIN_TOPICS;
 const EDITION = CULTURA ? require('./cultura').EDITION
-  : { key: 'admin', small: 'FAMILIA DE ADMINISTRACIÓN Y GESTIÓN<br>IES REY DON GARCÍA', docTitle: 'Skills Rey Don García' };
+  : { key: 'admin', small: 'FAMILIA DE ADMINISTRACIÓN Y GESTIÓN<br>IES REY DON GARCÍA', docTitle: 'Quiz-Rey' };
 
 // Probamos cada generador una vez para saber cuáles son "avanzados"
 for (const t of Object.values(TOPICS)) {

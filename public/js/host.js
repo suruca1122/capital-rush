@@ -63,7 +63,7 @@ fetch('/api/info').then((r) => r.json()).then((d) => {
 function applyEdition(e) {
   if (!e) return;
   document.querySelectorAll('.logo small').forEach((s) => { s.innerHTML = e.small; });
-  document.title = document.title.replace(/^Skills Rey Don García/, e.docTitle);
+  document.title = document.title.replace(/^Quiz-Rey/, e.docTitle);
 }
 
 // El selector de tipo de descuento solo se muestra si hay algún tema de descuento marcado

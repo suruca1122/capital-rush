@@ -24,9 +24,9 @@ function page(file) {
     let html = fs.readFileSync(path.join(__dirname, 'public', file), 'utf8');
     if (EDITION.key !== 'admin') {
       for (const [from, to] of EDITION.replace || []) html = html.split(from).join(to);
-      html = html.replace(/<title>Skills Rey Don García/g, '<title>' + EDITION.docTitle)
-        .replace(/SKILLS<br>REY DON GARCÍA/g, EDITION.nameHtml)
-        .replace(/SKILLS REY DON GARCÍA/g, EDITION.name)
+      html = html.replace(/<title>Quiz-Rey/g, '<title>' + EDITION.docTitle)
+        .replace(/small-logo">QUIZ-REY/g, 'small-logo">' + EDITION.name)
+        .replace(/QUIZ-REY/g, EDITION.nameHtml)
         .replace(/FAMILIA DE ADMINISTRACIÓN Y GESTIÓN<br>IES REY DON GARCÍA/g, EDITION.small)
         .replace(/Ej: 1º GA IES Rey Don García/g, 'Ej: 1º Bachillerato A');
     }
@@ -458,7 +458,7 @@ setInterval(() => {
 }, 10 * 60e3);
 
 server.listen(PORT, () => {
-  console.log(`\n👑 ${EDITION.key === 'admin' ? 'SKILLS REY DON GARCÍA' : EDITION.name} en marcha`);
+  console.log(`\n👑 ${EDITION.key === 'admin' ? 'QUIZ-REY' : EDITION.name} en marcha`);
   console.log(`   Profesor:  http://localhost:${PORT}/profe`);
   for (const list of Object.values(os.networkInterfaces())) for (const n of list || []) if (n.family === 'IPv4' && !n.internal) console.log(`   Alumnos:   http://${n.address}:${PORT}`);
   console.log('');

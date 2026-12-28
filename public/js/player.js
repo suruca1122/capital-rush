@@ -233,7 +233,7 @@ socket.on('result', (r) => {
 fetch('/api/info').then((r) => r.json()).then((d) => {
   const e = d.edition; if (!e) return;
   document.querySelectorAll('.logo small').forEach((s) => { s.innerHTML = e.small; });
-  document.title = document.title.replace(/^Skills Rey Don García/, e.docTitle);
+  document.title = document.title.replace(/^Quiz-Rey/, e.docTitle);
 }).catch(() => {});
 
 socket.on('gameover', (g) => showFinal(g.position, g.total, g.groupResult));
