@@ -45,6 +45,8 @@ const TOPICS = {
   antes: T('¿Qué fue antes?', '🕰️', '#a9e34b', [require('./antes')]),
   palabras: T('¿Existe esta palabra?', '🔤', '#91a7ff', [require('./palabras')]),
   eastwood: T('Clint Eastwood', '🤠', '#e9c46a', [require('./eastwood')]),
+  musica80: T('Música de los 80', '📼', '#da77f2', [require('./musica80')]),
+  musica2010: T('Música de 2010 a hoy', '🎧', '#3bc9db', [require('./musica2010')]),
 };
 
 const EDITION = {
